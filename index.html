@@ -226,4 +226,16 @@ function approveBooking(id){ approvePayment(id); }
 function denyBooking(id){ denyPayment(id); }
 function approve(id){ approvePayment(id); }
 function deny(id){ denyPayment(id); }
-function approvePaymentBtn(id){ approvePayment(id); } </script></body></html>
+function approvePaymentBtn(id){ approvePayment(id); }function showPayApproveDirect(){
+  if(typeof currentAdmin!=='undefined' && currentAdmin!=='SUPER'){ alert('❌ Only SUPER can approve payments'); return; }
+  var ids = ['adminDash','adminMoney','adminApprove','adminPayApprove','adminNursesSec','adminAlarm','adminLinks','adminWithdrawSec','adminPasswordSec','adminGpsSec'];
+  ids.forEach(function(id){ var el=document.getElementById(id); if(el) el.classList.add('hidden'); });
+  var el=document.getElementById('adminPayApprove');
+  if(el) el.classList.remove('hidden');
+  if(typeof loadPayApprovals==='function') loadPayApprovals();
+  else {
+    var dst=document.getElementById('adminPayApproveBox');
+    if(dst) dst.innerHTML='<p>Payments box loaded. If empty, tap Approve Bookings.</p>';
+  }
+  window.scrollTo(0,0);
+} </script></body></html>
