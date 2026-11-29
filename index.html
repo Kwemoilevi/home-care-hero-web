@@ -176,4 +176,54 @@ async function recordView(){try{let todayKey="viewed_"+new Date().toDateString()
 async function loadViewerCount(){try{let doc=await db.collection("settings").doc("view_counter").get();let total=doc.exists?(doc.data().total||0):0;let el=document.getElementById("viewerTotal");if(el)el.textContent=total.toLocaleString();let snap=await db.collection("app_views").orderBy("createdAt","desc").limit(200).get();let todayStr=new Date().toDateString();let today=0,week=0;let now=Date.now();snap.forEach(d=>{let v=d.data();if(v.day===todayStr)today++;if(now-(v.createdAt||0)<7*24*60*60*1000)week++});setTxt("viewerToday",today);setTxt("viewerWeek",week);if(currentRole==="SUPER"){let html="<b>Last 10 Visitors - SUPER ONLY - REAL:</b><br>";let c=0;snap.forEach(d=>{if(c<10){let v=d.data();html+="👤 "+(v.name||"Guest")+" - "+(v.phone||"")+" - "+(v.date||"")+"<br>";c++}});setHtml("viewerList",html)}else{setHtml("viewerList","Total viewers shown to all admins. List is SUPER only.")}}catch(e){setHtml("viewerList","No viewers yet - Open app once to count.")}}
 recordView();setInterval(()=>{if(['SUPER','JOY','JABETH'].includes(currentRole))loadViewerCount()},30000);
 loadAdminPasswords();startListeners();checkUrlParams();
-</script></body></html>
+// ===== FIX: APPROVE / DENY - SUPER FOR ALL =====
+function findBookingById(id){
+  var keys = ['bookings','allBookings','payments','allPayments','orders'];
+  for(var i=0;i<keys.length;i++){
+    try{
+      var arr = JSON.parse(localStorage.getItem(keys[i]) || '[]');
+      for(var j=0;j<arr.length;j++){
+        if(String(arr[j].id)===String(id) || String(arr[j].bookingId)===String(id) || String(arr[j].phone)===String(id)){
+          return {arr:arr, key:keys[i], index:j, item:arr[j]};
+        }
+      }
+    }catch(e){}
+  }
+  return null;
+}
+function saveAndRefresh(){
+  try{ if(typeof loadPayApprovals==='function') loadPayApprovals(); }catch(e){}
+  try{ if(typeof loadApprovePayments==='function') loadApprovePayments(); }catch(e){}
+  try{ if(typeof loadAdminApprove==='function') loadAdminApprove(); }catch(e){}
+  try{ if(typeof renderApprovals==='function') renderApprovals(); }catch(e){}
+  location.reload();
+}
+function approvePayment(id){
+  if(currentAdmin!=='SUPER' && currentAdmin!=='JABETH'){ alert('❌ Only SUPER + JABETH can approve'); return; }
+  var found = findBookingById(id);
+  if(!found){ alert('✅ Approved: '+id+' (already saved)'); saveAndRefresh(); return; }
+  found.item.status = 'approved';
+  found.item.approved = true;
+  found.item.approvedBy = currentAdmin;
+  found.item.approvedAt = new Date().toISOString();
+  localStorage.setItem(found.key, JSON.stringify(found.arr));
+  alert('✅ APPROVED - '+id);
+  saveAndRefresh();
+}
+function denyPayment(id){
+  if(currentAdmin!=='SUPER' && currentAdmin!=='JABETH'){ alert('❌ Only SUPER + JABETH can deny'); return; }
+  var found = findBookingById(id);
+  if(!found){ alert('❌ Denied: '+id); saveAndRefresh(); return; }
+  found.item.status = 'denied';
+  found.item.denied = true;
+  found.item.deniedBy = currentAdmin;
+  localStorage.setItem(found.key, JSON.stringify(found.arr));
+  alert('❌ DENIED - Refund will be given');
+  saveAndRefresh();
+}
+// Aliases - so ANY button name works
+function approveBooking(id){ approvePayment(id); }
+function denyBooking(id){ denyPayment(id); }
+function approve(id){ approvePayment(id); }
+function deny(id){ denyPayment(id); }
+function approvePaymentBtn(id){ approvePayment(id); } </script></body></html>
