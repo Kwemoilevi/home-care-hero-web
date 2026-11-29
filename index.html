@@ -238,4 +238,11 @@ function approvePaymentBtn(id){ approvePayment(id); }function showPayApproveDire
     if(dst) dst.innerHTML='<p>Payments box loaded. If empty, tap Approve Bookings.</p>';
   }
   window.scrollTo(0,0);
+}function showPayApproveDirect(){
+  var ids = ['adminDash','adminMoney','adminApprove','adminPayApprove','adminNursesSec','adminAlarm','adminLinks','adminWithdrawSec','adminPasswordSec','adminGpsSec'];
+  ids.forEach(function(id){ var el=document.getElementById(id); if(el) el.classList.add('hidden'); });
+  var el=document.getElementById('adminPayApprove');
+  if(el) el.classList.remove('hidden');
+  if(typeof loadPayApprovals==='function') loadPayApprovals();
+  window.scrollTo(0,0);
 } </script></body></html>
