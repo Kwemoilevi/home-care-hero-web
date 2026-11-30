@@ -4,14 +4,21 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://js.stripe.com/v3/"></script>
-<style>*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f1f5f9;padding-bottom:90px}header{background:#0f766e;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:#fff;padding:8px;position:sticky;top:70px;z-index:9}nav button{border:0;background:#e2e8f0;padding:8px 12px;border-radius:20px;font-weight:700;cursor:pointer}.card{background:#fff;margin:12px;padding:16px;border-radius:14px;box-shadow:0 2px 8px #0001}h2{margin:0 0 10px}input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}.btn{width:100%;padding:14px;border:0;border-radius:12px;background:#0f766e;color:#fff;font-weight:800;cursor:pointer}.btn2{background:#2563eb}.btn3{background:#f59e0b;color:#111}.btn4{background:#dc2626}.hidden{display:none!important}.badge{display:inline-block;background:#dcfce7;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}.badgeP{display:inline-block;background:#fef3c7;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}.item{border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin:8px 0}.small{font-size:14px;color:#475569}.msg{background:#fef3c7;padding:10px;border-radius:10px;margin-top:8px;font-weight:700}#authPage{position:fixed;inset:0;background:#0f766e;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}.gateBox{background:#fff;width:100%;max-width:430px;padding:20px;border-radius:16px}#adminGateModal{position:fixed;inset:0;background:#0f766e;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px}.bottom-admin{position:fixed;bottom:4px;left:0;right:0;text-align:center;z-index:200}.bottom-admin button{border:0;background:transparent;color:#cbd5e1;opacity:.22;font-size:10px;padding:10px 20px;letter-spacing:3px;cursor:pointer}.workspace{display:flex;gap:12px}.aside{width:220px;min-width:220px;background:#0f766e;color:#fff;border-radius:14px;padding:14px}.aside button{width:100%;padding:10px;margin:5px 0;border:0;border-radius:10px;background:#fff;color:#0f766e;font-weight:800;cursor:pointer;text-align:left}.splitBox{background:#eff6ff;border:2px solid #2563eb;border-radius:14px;padding:12px;margin:10px 0}.pctBox{background:#f0fdfa;border:2px solid #0f766e;border-radius:14px;padding:12px;margin:10px 0}img.nursePic{width:100%;height:180px;object-fit:cover;border-radius:12px}@media(max-width:700px){.workspace{flex-direction:column}.aside{width:100%;min-width:0}}</style></head><body>
+<style>*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f1f5f9;padding-bottom:90px}header{background:#0f766e;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:#fff;padding:8px;position:sticky;top:70px;z-index:9}nav button{border:0;background:#e2e8f0;padding:8px 12px;border-radius:20px;font-weight:700;cursor:pointer}.card{background:#fff;margin:12px;padding:16px;border-radius:14px;box-shadow:0 2px 8px #0001}h2{margin:0 0 10px}input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}.btn{width:100%;padding:14px;border:0;border-radius:12px;background:#0f766e;color:#fff;font-weight:800;cursor:pointer}.btn2{background:#2563eb}.btn3{background:#f59e0b;color:#111}.btn4{background:#dc2626}.hidden{display:none!important}.badge{display:inline-block;background:#dcfce7;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}.badgeP{display:inline-block;background:#fef3c7;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}.item{border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin:8px 0}.small{font-size:14px;color:#475569}.msg{background:#fef3c7;padding:10px;border-radius:10px;margin-top:8px;font-weight:700}#authPage{position:fixed;inset:0;background:#0f766e;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}.gateBox{background:#fff;width:100%;max-width:430px;padding:20px;border-radius:16px}#adminGateModal{position:fixed;inset:0;background:#0f766e;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px}.bottom-admin{position:fixed;bottom:4px;left:0;right:0;text-align:center;z-index:200}.bottom-admin button{border:0;background:transparent;color:#cbd5e1;opacity:.22;font-size:10px;padding:10px 20px;letter-spacing:3px;cursor:pointer}.workspace{display:flex;gap:12px}.aside{width:220px;min-width:220px;background:#0f766e;color:#fff;border-radius:14px;padding:14px}.aside button{width:100%;padding:10px;margin:5px 0;border:0;border-radius:10px;background:#fff;color:#0f766e;font-weight:800;cursor:pointer;text-align:left}.splitBox{background:#eff6ff;border:2px solid #2563eb;border-radius:14px;padding:12px;margin:10px 0}.pctBox{background:#f0fdfa;border:2px solid #0f766e;border-radius:14px;padding:12px;margin:10px 0}.resetBox{background:#fff7ed;border:3px solid #f59e0b;border-radius:12px;padding:12px;margin-top:12px}#whoPopup{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px}.whoCard{background:#fff;width:100%;max-width:400px;padding:22px;border-radius:18px;text-align:center}img.nursePic{width:100%;height:180px;object-fit:cover;border-radius:12px}@media(max-width:700px){.workspace{flex-direction:column}.aside{width:100%;min-width:0}}</style></head><body>
+
+<!-- POPUP - SELECTION - SHOWS FIRST -->
+<div id="whoPopup"><div class="whoCard"><h2>🏠 Home Care Hero</h2><p><b>Who are you?</b><br><span class="small">Pick one to continue</span></p><button class="btn" style="padding:18px;font-size:18px" onclick="chooseWho('CLIENT')">🧑‍🦱 I AM A CLIENT<br><span style="font-size:13px;font-weight:400">I want to book a nurse</span></button><button class="btn btn2" style="padding:18px;font-size:18px;margin-top:12px" onclick="chooseWho('NURSE')">👩‍⚕️ I WANT WORK - NURSE<br><span style="font-size:13px;font-weight:400">I want a nursing job</span></button><p class="small" style="margin-top:12px">You picked: <b id="whoPickedLabel">None yet</b></p></div></div>
 
 <div id="authPage"><div class="gateBox" style="text-align:center">
 <h2>🏠 Home Care Hero</h2><p class="small">Trusted Nurses To Your Home<br><b>Easy - 3 steps only</b></p>
 <div style="text-align:left"><p><b>1. Create account with phone<br>2. Deposit money<br>3. Book a nurse</b></p>
-<p><b>Who are you?</b></p><button class="btn" onclick="pickWho('CLIENT')">I AM A NURSE - Client</button><button class="btn btn2" style="margin-top:8px" onclick="pickWho('NURSE')">I WANT WORK - Nurse</button>
+<p><b>You are: <span id="whoLabelTop">CLIENT</span></b> <a href="#" onclick="showWhoPopup();return false;">Change</a></p>
 <div id="createForm" style="text-align:left"><input id="authName" placeholder="Your Full Name"><input id="authPhone" placeholder="Your Phone - e.g. 0771218437"><input id="authPass" type="password" placeholder="Make a Password"><input id="authPass2" type="password" placeholder="Type Password Again"><button class="btn" onclick="createAccount()">✅ CREATE MY ACCOUNT</button><p class="small" style="text-align:center">Already have account?</p><button class="btn btn2" onclick="switchAuth('login')">🔐 I HAVE ACCOUNT - LOGIN</button></div>
 <div id="loginForm" class="hidden" style="text-align:left"><p><b>Welcome back!</b></p><input id="loginPhone" placeholder="Your Phone"><input id="loginPass" type="password" placeholder="Your Password"><button class="btn btn2" onclick="loginAccount()">🔐 LOGIN - ENTER APP</button><button class="btn" style="background:#e2e8f0;color:#111;margin-top:8px" onclick="switchAuth('create')">Back To Create Account</button></div>
+
+<!-- RESET BUTTON - ALWAYS VISIBLE UNDER LOGIN - NOT HIDDEN -->
+<div class="resetBox"><p style="margin:0;text-align:center;font-size:18px"><b>🔄 Forgot Password? RESET HERE</b></p><p class="small" style="text-align:center">Always here - under Login. Type phone + NEW password 2x, tap Reset.</p><input id="resetPhone" placeholder="Your Phone for Reset - e.g. 0771218437"><input id="resetNewPass" type="password" placeholder="Type NEW Password"><input id="resetNewPass2" type="password" placeholder="Type NEW Password Again"><button class="btn btn3" style="border:3px solid #111" onclick="resetUserPassword()">🔄 RESET MY PASSWORD - TAP HERE</button><p id="resetMsg" class="msg" style="display:none"></p></div>
+
 <p id="authMsg" class="msg" style="display:none"></p><p class="small">No email needed. Phone only. Easy.</p></div></div></div>
 
 <header><h1 style="margin:0;font-size:22px">🏠 Home Care Hero</h1><p style="margin:4px 0 0">Trusted Nurses To Your Home</p></header>
@@ -69,7 +76,7 @@
 <script>
 function setTxt(id,t){try{var e=document.getElementById(id);if(e)e.textContent=t}catch(e){}}
 function setHtml(id,h){try{var e=document.getElementById(id);if(e)e.innerHTML=h}catch(e){}}
-function showMsg(id,txt){var e=document.getElementById(id);if(!e)return;e.style.display='block';e.textContent=txt;setTimeout(()=>e.style.display='none',4000)}
+function showMsg(id,txt){var e=document.getElementById(id);if(!e)return;e.style.display='block';e.textContent=txt;setTimeout(()=>e.style.display='none',5000)}
 const firebaseConfig={apiKey:"AIzaSyCjPdtPSwfey4H5hxw9xpd_71WIpVF4ne8",authDomain:"home-care-hero.firebaseapp.com",projectId:"home-care-hero",storageBucket:"home-care-hero.firebasestorage.app",messagingSenderId:"38632827016",appId:"1:38632827016:web:0ebcae8c98541d2fb3e573d",measurementId:"G-ZV0Q9NKR90"};
 firebase.initializeApp(firebaseConfig);const db=firebase.firestore();
 const STRIPE_PK="pk_test_51UbhqB58uL2N1MMsq3auvKJu1twys1Jv1VEnzPZ4KWY0GoeelpgNFFt1S0WqKy04IFuV1UaV4g0sM8U33Gy0X0QCuT0N";
@@ -92,12 +99,14 @@ async function confirmAdminPassword(){
   try{let d=await db.collection('settings').doc('admin_passwords').get();if(d.exists&&d.data()[selectedAdmin])realPass=String(d.data()[selectedAdmin]);}catch(e){}
   if(p!==realPass) return showMsg('adminPassMsg','Wrong password for '+selectedAdmin);
   currentAdmin=selectedAdmin;currentUser={phone:ADMIN_USERS[selectedAdmin].phone,name:ADMIN_USERS[selectedAdmin].name,role:'admin',adminRole:selectedAdmin,balance:0};
-  document.getElementById('adminGateModal').classList.add('hidden');document.getElementById('authPage').style.display='none';
+  document.getElementById('adminGateModal').classList.add('hidden');document.getElementById('authPage').style.display='none';document.getElementById('whoPopup').style.display='none';
   document.getElementById('navAdmin').classList.remove('hidden');document.getElementById('navApprovals').classList.remove('hidden');
   setupAdminWorkspace();show('admin');alert("Welcome "+ADMIN_USERS[selectedAdmin].name);
 }
 let currentUser=null,currentAdmin=null,currentRole=null,who='CLIENT',allNurses=[],allBookings=[],allUsers=[],allPayments=[];
-function pickWho(w){who=w}
+function pickWho(w){who=w;setTxt('whoLabelTop',w);setTxt('whoPickedLabel',w)}
+function chooseWho(w){who=w;setTxt('whoLabelTop',w);setTxt('whoPickedLabel',w);document.getElementById('whoPopup').style.display='none';}
+function showWhoPopup(){document.getElementById('whoPopup').style.display='flex';}
 function switchAuth(m){document.getElementById('createForm').classList.toggle('hidden',m==='login');document.getElementById('loginForm').classList.toggle('hidden',m!=='login')}
 function togglePass(id){let e=document.getElementById(id);e.type=e.type==='password'?'text':'password'}
 async function createAccount(){
@@ -107,14 +116,29 @@ async function createAccount(){
 }
 async function loginAccount(){
   let phone=document.getElementById('loginPhone').value.trim(),p=document.getElementById('loginPass').value;
-  try{let q=await db.collection('users').where('phone','==',phone).get();if(q.empty) return showMsg('authMsg','No account - Create one');let d=null;q.forEach(doc=>d={id:doc.id,...doc.data()});if(d.pass!==p) return showMsg('authMsg','Wrong password');currentUser=d;currentAdmin=null;currentRole=d.role;finishLogin();}catch(e){showMsg('authMsg',e.message)}
+  try{let q=await db.collection('users').where('phone','==',phone).get();if(q.empty) return showMsg('authMsg','No account for '+phone+' - Create one');let d=null;q.forEach(doc=>d={id:doc.id,...doc.data()});if(String(d.pass)!==String(p)) return showMsg('authMsg','Wrong password - Use RESET box below to set new password');currentUser=d;currentAdmin=null;currentRole=d.role;finishLogin();}catch(e){showMsg('authMsg',e.message)}
 }
+window.resetUserPassword = async function(){
+  try{
+    let phone=(document.getElementById('resetPhone').value||'').trim() || (document.getElementById('loginPhone').value||'').trim();
+    let p1=document.getElementById('resetNewPass').value.trim();
+    let p2=document.getElementById('resetNewPass2').value.trim();
+    if(!phone) return showMsg('resetMsg','❌ Type your phone in Reset box');
+    if(!p1||p1.length<4) return showMsg('resetMsg','❌ New password must be at least 4');
+    if(p1!==p2) return showMsg('resetMsg','❌ New passwords do not match');
+    let q=await db.collection('users').where('phone','==',phone).get();
+    if(q.empty){let phone2='+256'+phone.replace(/^0/,'');let q2=await db.collection('users').where('phone','==',phone2).get();if(q2.empty) return showMsg('resetMsg','❌ No account for '+phone+' - Tap Back To Create Account');q=q2;}
+    await db.collection('users').doc(q.docs[0].id).update({pass:p1});
+    showMsg('resetMsg','✅ Password RESET! Now login with: '+p1);document.getElementById('loginPass').value=p1;document.getElementById('loginPhone').value=phone;alert("✅ Password RESET! Now tap LOGIN with your NEW password");
+  }catch(e){ showMsg('resetMsg','Reset failed: '+e.message); }
+};
+function fixPaymentText(p){let method=p.paymentMethod||p.method||p.type||p.payMethod||'Payment';let name=p.name||p.clientName||p.phone||p.clientPhone||'Guest';let amt=p.amt||p.amount||p.total||0;return name+" - UGX "+amt+" - "+method+" - "+(p.status||'');}
 function finishLogin(){
-  document.getElementById('authPage').style.display='none';document.getElementById('navAdmin').classList.add('hidden');document.getElementById('navApprovals').classList.add('hidden');
+  document.getElementById('authPage').style.display='none';document.getElementById('whoPopup').style.display='none';document.getElementById('navAdmin').classList.add('hidden');document.getElementById('navApprovals').classList.add('hidden');
   setTxt('topUser',currentUser.name);setTxt('homeName',currentUser.name);setTxt('walletUser',currentUser.name);setTxt('topBal','Balance: UGX '+(currentUser.balance||0).toLocaleString());
   if(currentUser.role==='NURSE') show('nurse');else show('home');startListeners();loadViewerCount();
 }
-function logoutUser(){currentUser=null;currentAdmin=null;currentRole=null;document.getElementById('authPage').style.display='flex';document.getElementById('navAdmin').classList.add('hidden');document.getElementById('navApprovals').classList.add('hidden');}
+function logoutUser(){currentUser=null;currentAdmin=null;currentRole=null;document.getElementById('authPage').style.display='flex';document.getElementById('whoPopup').style.display='flex';document.getElementById('navAdmin').classList.add('hidden');document.getElementById('navApprovals').classList.add('hidden');}
 function show(id,btn){['home','book','wallet','nurse','myAccount','track','pharmacy','rate','admin','approvals'].forEach(x=>{let e=document.getElementById(x);if(e)e.classList.add('hidden')});let t=document.getElementById(id);if(t)t.classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='admin')setupAdminWorkspace();if(id==='approvals')loadApprovals();if(id==='wallet')initStripeCard();window.scrollTo(0,0)}
 function showAdminSection(s){['adminDash','adminMoney','adminApprove','adminPayApprove','adminNursesSec','adminAlarm','adminLinks','adminWithdraw','adminPassSec','adminGpsSec'].forEach(x=>document.getElementById(x).classList.add('hidden'));let m={dash:'adminDash',money:'adminMoney',approve:'adminApprove',payApprove:'adminPayApprove',nurses:'adminNursesSec',alarm:'adminAlarm',links:'adminLinks',withdraw:'adminWithdraw',password:'adminPassSec',gps:'adminGpsSec'}[s];if(m)document.getElementById(m).classList.remove('hidden');if(s==='money')renderAdminMoney();if(s==='approve')renderApproveBookings();if(s==='payApprove')loadPayApprovals();if(s==='nurses')renderApproveNurses();if(s==='links')renderAdminLinks();if(s==='gps')renderAdminGps();}
 function setupAdminWorkspace(){
@@ -183,19 +207,40 @@ async function joinNurse(){
   try{await db.collection('users').doc(currentUser._id).update({role:'NURSE',who:'NURSE'})}catch(e){}
 }
 function renderAdminSplit(){
-  if(!currentAdmin) return;let total=allBookings.reduce((a,b)=>a+(b.amount||b.total||0),0);
-  let nurseTot=allBookings.reduce((a,b)=>a+(b.nurseShare||Math.round((b.amount||b.total||0)*0.8)),0),superTot=allBookings.reduce((a,b)=>a+(b.superShare||Math.round((b.amount||b.total||0)*0.16)),0),joyTot=allBookings.reduce((a,b)=>a+(b.joyShare||Math.round((b.amount||b.total||0)*0.02)),0),jabethTot=allBookings.reduce((a,b)=>a+(b.jabethShare||0),0);
-  setHtml('adminSplitBox',`<h3>💰 Automatic Split - 20% Deduction</h3><p>Total Bookings: <b>UGX ${total.toLocaleString()}</b></p><p>Nurses (80%): <b>UGX ${nurseTot.toLocaleString()}</b></p><p>SUPER (16%): <b>UGX ${superTot.toLocaleString()}</b></p><p>JOY (2%): <b>UGX ${joyTot.toLocaleString()}</b></p><p>JABETH (2%): <b>UGX ${jabethTot.toLocaleString()}</b></p>`);
+  if(!currentAdmin) return;
+  let total=allBookings.reduce((a,b)=>a+(b.amount||b.total||0),0);
+  let nurseTot=allBookings.reduce((a,b)=>a+(b.nurseShare||Math.round((b.amount||b.total||0)*0.8)),0);
+  let superTot=allBookings.reduce((a,b)=>a+(b.superShare||Math.round((b.amount||b.total||0)*0.16)),0);
+  let joyTot=allBookings.reduce((a,b)=>a+(b.joyShare||Math.round((b.amount||b.total||0)*0.02)),0);
+  let jabethTot=allBookings.reduce((a,b)=>a+(b.jabethShare||0),0);
+  if(currentAdmin==='SUPER'){
+    setHtml('adminSplitBox',`<h3>💰 Automatic Split - 20% Deduction - SUPER ONLY</h3><p>Total Bookings: <b>UGX ${total.toLocaleString()}</b></p><p>Nurses (80%): <b>UGX ${nurseTot.toLocaleString()}</b></p><p>SUPER (16%): <b>UGX ${superTot.toLocaleString()}</b></p><p>JOY (2%): <b>UGX ${joyTot.toLocaleString()}</b></p><p>JABETH (2%): <b>UGX ${jabethTot.toLocaleString()}</b></p>`);
+    return;
+  }
+  if(currentAdmin==='JOY'){
+    let pendingNurses=allNurses.filter(n=>String(n.status||'').toLowerCase().includes('pend')).length;
+    let approvedNurses=allNurses.filter(n=>String(n.status||'').toLowerCase().includes('approv')).length;
+    setHtml('adminSplitBox',`<h3>💛 My Money - JOY ONLY</h3><p>My Share (2%): <b>UGX ${joyTot.toLocaleString()}</b></p><p class="small">You do NOT see SUPER / JABETH / Nurses money.</p><h3>👩‍⚕️ My Tasks - Nurses</h3><p>⏳ Waiting Nurses: <b>${pendingNurses}</b></p><p>✅ Approved Nurses: <b>${approvedNurses}</b></p><button class="btn" style="background:#16a34a" onclick="showAdminSection('nurses')">Go To Approve Nurses</button>`);
+    return;
+  }
+  if(currentAdmin==='JABETH'){
+    let pendingBooks=allBookings.filter(b=>String(b.status||'').toLowerCase().includes('pend')).length;
+    let approvedBooks=allBookings.filter(b=>String(b.status||'').toLowerCase().includes('approv')).length;
+    setHtml('adminSplitBox',`<h3>💙 My Money - JABETH ONLY</h3><p>My Share (2%): <b>UGX ${jabethTot.toLocaleString()}</b></p><p class="small">You do NOT see SUPER / JOY / Nurses money.</p><h3>📝 My Tasks - Bookings</h3><p>⏳ Waiting Bookings: <b>${pendingBooks}</b></p><p>✅ Approved Bookings: <b>${approvedBooks}</b></p><button class="btn btn2" onclick="showAdminSection('approve')">Go To Approve Bookings</button>`);
+    return;
+  }
 }
 function renderAdminMoney(){
   if(!currentAdmin) return;
   let myShare=currentAdmin==='SUPER'?allBookings.reduce((a,b)=>a+(b.superShare||Math.round((b.amount||b.total||0)*0.16)),0):currentAdmin==='JOY'?allBookings.reduce((a,b)=>a+(b.joyShare||Math.round((b.amount||b.total||0)*0.02)),0):allBookings.reduce((a,b)=>a+(b.jabethShare||0),0);
+  if(currentAdmin!=='SUPER'){
+    setHtml('adminMoneyTable',`<div class="item"><b>My Share (${currentAdmin}): UGX ${myShare.toLocaleString()}</b><br><span class="small">Only SUPER sees all money. You see only yours.</span></div>`);
+    setTxt('moneyExplain','Your share only.');setHtml('adminMoneySummary',`<p><b>My Share: UGX ${myShare.toLocaleString()}</b></p>`);return;
+  }
   let nurseTot=allBookings.reduce((a,b)=>a+(b.nurseShare||Math.round((b.amount||b.total||0)*0.8)),0);
-  setHtml('adminMoneyTable',`<div class="item"><b>My Share (${currentAdmin}): UGX ${myShare.toLocaleString()}</b><br>Total Bookings: ${allBookings.length}<br>Nurses Total: UGX ${nurseTot.toLocaleString()}</div><h3>All Payments</h3>`+allPayments.map(p=>`<div class="item">${p.name||p.phone||'Guest'} - UGX ${p.amt||0} - ${p.paymentMethod} - ${p.status}</div>`).join(''));
-  setTxt('moneyExplain',currentAdmin==='SUPER'?'SUPER sees ALL payments.':'Your share only. SUPER manages all payments.');
-  setHtml('adminMoneySummary',`<p><b>My Share: UGX ${myShare.toLocaleString()}</b></p>`);
+  setHtml('adminMoneyTable',`<div class="item"><b>My Share (SUPER): UGX ${myShare.toLocaleString()}</b><br>Total Bookings: ${allBookings.length}<br>Nurses Total: UGX ${nurseTot.toLocaleString()}</div><h3>All Payments</h3>`+allPayments.map(p=>`<div class="item">${fixPaymentText(p)}</div>`).join(''));
+  setTxt('moneyExplain','SUPER sees ALL payments.');setHtml('adminMoneySummary',`<p><b>My Share: UGX ${myShare.toLocaleString()}</b></p>`);
 }
-// ===== FIX: APPROVED DISAPPEARS FROM PENDING, MOVES TO APPROVED PLACE =====
 function renderApproveBookings(){
   if(currentAdmin!=='SUPER'&&currentAdmin!=='JABETH'){setHtml('adminApproveBox','<p class="small">Only SUPER + JABETH can approve bookings.</p>');return;}
   let pending=allBookings.filter(b=>{let s=String(b.status||'').toLowerCase(); return s.includes('pend')||s===''||s.includes('deposit');});
@@ -265,7 +310,7 @@ window.approveWithdraw = async function(id,amt,phone){
 };
 async function loadPayApprovals(){
   if(currentAdmin!=='SUPER'){setHtml('adminPayApproveBox','Only SUPER can approve payments');return;}
-  let s=await db.collection('payments').where('status','==','Pending - SUPER to Approve').get();let h='';s.forEach(d=>{let p=d.data();h+=`<div class="item">${p.name||p.phone||'Guest'} - UGX ${p.amt} - ${p.paymentMethod} - Tx: ${p.tx||p.stripeId||''}<br><button class="btn" style="background:#16a34a" onclick="approvePayment('${d.id}',${p.amt},'${p.phone}')">✅ APPROVE - ADD MONEY</button><button class="btn btn4" style="margin-top:6px" onclick="denyPayment('${d.id}')">❌ DENY</button></div>`});
+  let s=await db.collection('payments').where('status','==','Pending - SUPER to Approve').get();let h='';s.forEach(d=>{let p=d.data();h+=`<div class="item">${fixPaymentText(p)}<br><button class="btn" style="background:#16a34a" onclick="approvePayment('${d.id}',${p.amt||p.amount||0},'${p.phone||''}')">✅ APPROVE - ADD MONEY</button><button class="btn btn4" style="margin-top:6px" onclick="denyPayment('${d.id}')">❌ DENY</button></div>`});
   let w=await db.collection('withdrawals').where('status','==','Pending - SUPER to Approve').get();w.forEach(d=>{let x=d.data();h+=`<div class="item">WITHDRAW: ${x.name} - UGX ${x.amt} - ${x.method} - ${x.moMo||''}<br><button class="btn btn3" onclick="approveWithdraw('${d.id}',${x.amt},'${x.phone}')">✅ APPROVE WITHDRAW</button></div>`});
   setHtml('adminPayApproveBox',h||'No pending payments');
 }
