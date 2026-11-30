@@ -4,7 +4,9 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://js.stripe.com/v3/"></script>
-<style>*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f1f5f9;padding-bottom:90px}header{background:#0f766e;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:#fff;padding:8px;position:sticky;top:70px;z-index:9}nav button{border:0;background:#e2e8f0;padding:8px 12px;border-radius:20px;font-weight:700;cursor:pointer}.card{background:#fff;margin:12px;padding:16px;border-radius:14px;box-shadow:0 2px 8px #0001}h2{margin:0 0 10px}input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}.btn{width:100%;padding:14px;border:0;border-radius:12px;background:#0f766e;color:#fff;font-weight:800;cursor:pointer}.btn2{background:#2563eb}.btn3{background:#f59e0b;color:#111}.btn4{background:#dc2626}.hidden{display:none!important}.badge{display:inline-block;background:#dcfce7;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}.badgeP{display:inline-block;background:#fef3c7;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}.item{border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin:8px 0}.small{font-size:14px;color:#475569}.msg{background:#fef3c7;padding:10px;border-radius:10px;margin-top:8px;font-weight:700}#authPage{position:fixed;inset:0;background:#0f766e;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}.gateBox{background:#fff;width:100%;max-width:430px;padding:20px;border-radius:16px}#adminGateModal{position:fixed;inset:0;background:#0f766e;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px}.bottom-admin{position:fixed;bottom:4px;left:0;right:0;text-align:center;z-index:200}.bottom-admin button{border:0;background:transparent;color:#cbd5e1;opacity:.22;font-size:10px;padding:10px 20px;letter-spacing:3px;cursor:pointer}.workspace{display:flex;gap:12px}.aside{width:220px;min-width:220px;background:#0f766e;color:#fff;border-radius:14px;padding:14px}.aside button{width:100%;padding:10px;margin:5px 0;border:0;border-radius:10px;background:#fff;color:#0f766e;font-weight:800;cursor:pointer;text-align:left}.splitBox{background:#eff6ff;border:2px solid #2563eb;border-radius:14px;padding:12px;margin:10px 0}.pctBox{background:#f0fdfa;border:2px solid #0f766e;border-radius:14px;padding:12px;margin:10px 0}.resetBox{background:#fff7ed;border:3px solid #f59e0b;border-radius:12px;padding:12px;margin-top:12px}#whoPopup{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px}.whoCard{background:#fff;width:100%;max-width:400px;padding:22px;border-radius:18px;text-align:center}img.nursePic{width:100%;height:180px;object-fit:cover;border-radius:12px}@media(max-width:700px){.workspace{flex-direction:column}.aside{width:100%;min-width:0}}</style></head><body>
+<style>*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f1f5f9;padding-bottom:90px}header{background:#0f766e;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:#fff;padding:8px;position:sticky;top:70px;z-index:9}nav button{border:0;background:#e2e8f0;padding:8px 12px;border-radius:20px;font-weight:700;cursor:pointer}.card{background:#fff;margin:12px;padding:16px;border-radius:14px;box-shadow:0 2px 8px #0001}h2{margin:0 0 10px}input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}.btn{width:100%;padding:14px;border:0;border-radius:12px;background:#0f766e;color:#fff;font-weight:800;cursor:pointer}.btn2{background:#2563eb}.btn3{background:#f59e0b;color:#111}.btn4{background:#dc2626}.hidden{display:none!important}.badge{display:inline-block;background:#dcfce7;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}.badgeP{display:inline-block;background:#fef3c7;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}.item{border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin:8px 0}.small{font-size:14px;color:#475569}.msg{background:#fef3c7;padding:10px;border-radius:10px;margin-top:8px;font-weight:700}#authPage{position:fixed;inset:0;background:#0f766e;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}.gateBox{background:#fff;width:100%;max-width:430px;padding:20px;border-radius:16px}#adminGateModal{position:fixed;inset:0;background:#0f766e;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px}.bottom-admin{position:fixed;bottom:4px;left:0;right:0;text-align:center;z-index:200}.bottom-admin button{border:0;background:transparent;color:#cbd5e1;opacity:.22;font-size:10px;padding:10px 20px;letter-spacing:3px;cursor:pointer}.workspace{display:flex;gap:12px}.aside{width:220px;min-width:220px;background:#0f766e;color:#fff;border-radius:14px;padding:14px}.aside button{width:100%;padding:10px;margin:5px 0;border:0;border-radius:10px;background:#fff;color:#0f766e;font-weight:800;cursor:pointer;text-align:left}.splitBox{background:#eff6ff;border:2px solid #2563eb;border-radius:14px;padding:12px;margin:10px 0}.pctBox{background:#f0fdfa;border:2px solid #0f766e;border-radius:14px;padding:12px;margin:10px 0}.resetBox{background:#fff7ed;border:3px solid #f59e0b;border-radius:12px;padding:12px;margin-top:12px}.realBox{background:#f0fdf4;border:3px solid #16a34a;border-radius:14px;padding:12px;margin:10px 0}.fakeBox{background:#fef2f2;border:2px dashed #dc2626;border-radius:12px;padding:12px;margin:10px 0}#whoPopup{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px}.whoCard{background:#fff;width:100%;max-width:400px;padding:22px;border-radius:18px;text-align:center}#alarmBanner{position:fixed;top:0;left:0;right:0;background:#dc2626;color:#fff;z-index:5000;padding:14px;text-align:center;font-weight:800;display:none;animation:flashAlarm 0.6s infinite}@keyframes flashAlarm{0%{background:#dc2626}50%{background:#7f1d1d}100%{background:#dc2626}}.alarmOn{animation:flashAlarm 0.6s infinite}img.nursePic{width:100%;height:180px;object-fit:cover;border-radius:12px}@media(max-width:700px){.workspace{flex-direction:column}.aside{width:100%;min-width:0}}</style></head><body>
+
+<div id="alarmBanner">🔔🔔 NEW ORDER! TAP TO STOP ALARM <button onclick="stopAlarm()" style="background:#fff;color:#dc2626;border:0;padding:10px 18px;border-radius:10px;font-weight:800;margin-left:8px">STOP ALARM</button></div>
 
 <div id="whoPopup"><div class="whoCard"><h2>🏠 Home Care Hero</h2><p><b>Who are you?</b><br><span class="small">Pick one to continue</span></p><button class="btn" style="padding:18px;font-size:18px" onclick="chooseWho('CLIENT')">🧑‍🦱 I AM A CLIENT<br><span style="font-size:13px;font-weight:400">I want to book a nurse</span></button><button class="btn btn2" style="padding:18px;font-size:18px;margin-top:12px" onclick="chooseWho('NURSE')">👩‍⚕️ I WANT WORK - NURSE<br><span style="font-size:13px;font-weight:400">I want a nursing job</span></button><p class="small" style="margin-top:12px">You picked: <b id="whoPickedLabel">None yet</b></p></div></div>
 
@@ -32,8 +34,9 @@
 <button class="btn btn2" onclick="show('wallet')">GO TO PAY - Deposit</button><input id="bookName" placeholder="Your Name"><input id="bookPhone" placeholder="Your Phone"><input id="bookLocation" placeholder="Where are you? e.g. Kampala, Ntinda"><input id="bookAmount" type="number" placeholder="Amount e.g. 50000"><input id="bookNursePhone" placeholder="Nurse Phone (if you know one)"><select id="bookService"><option>General Nursing</option><option>Elderly Care</option><option>Post-Surgery</option><option>Physiotherapy</option><option>Wound Care</option><option>Broken Bones</option></select><input id="bookTime" placeholder="When? e.g. Tomorrow 10am"><textarea id="bookNotes" placeholder="What help do you need?"></textarea><input id="bookClientLat" placeholder="Your GPS Lat"><input id="bookLng" placeholder="Your GPS Lng"><button class="btn" onclick="getMyLocationForBooking()">📍 Get My GPS</button><button class="btn" style="background:#16a34a" onclick="saveBooking()">📝 BOOK NOW</button><p id="bookMsg" class="msg" style="display:none"></p><h3>📋 My Bookings</h3><div id="bookingsList"></div></div>
 
 <div id="wallet" class="card hidden"><h2>💰 Pay / Wallet</h2><p>You: <b id="walletUser">Guest</b> | Balance: <b id="bal">UGX 0</b></p>
+<div class="realBox"><b>💰 REAL Money = Only Approved Payments</b><br><span class="small">Bookings typed by clients are NOT money until you approve their payment.</span></div>
 <h3>Deposit</h3><a href="https://store.pesapal.com/homecareheropayment" target="_blank"><button class="btn btn2">PAY WITH PESAPAL - TAP HERE</button></a>
-<h3 style="margin-top:14px">Pay With Card - Stripe</h3><input id="stripeAmt" type="number" placeholder="Amount e.g. 50000"><input id="stripeEmail" placeholder="Email for receipt (optional)"><div id="card-element" style="border:1px solid #cbd5e1;padding:12px;border-radius:10px"></div><p id="card-errors" style="color:#dc2626"></p><button class="btn" style="background:#635bff" id="stripePayBtn" onclick="payWithStripe()">PAY WITH CARD NOW</button><p class="small">Test Card: 4242 4242 4242 4242</p>
+<h3 style="margin-top:14px">Pay With Card - Stripe (TEST MODE - Not Real Money Yet)</h3><input id="stripeAmt" type="number" placeholder="Amount e.g. 50000"><input id="stripeEmail" placeholder="Email for receipt (optional)"><div id="card-element" style="border:1px solid #cbd5e1;padding:12px;border-radius:10px"></div><p id="card-errors" style="color:#dc2626"></p><button class="btn" style="background:#635bff" id="stripePayBtn" onclick="payWithStripe()">PAY WITH CARD NOW</button><p class="small">Test Card: 4242 4242 4242 4242 = TEST ONLY, no real money moves</p>
 <input id="depAmt" type="number" placeholder="Amount you paid"><select id="depMethod"><option>Pesapal</option><option>Stripe</option><option>MTN MoMo</option><option>Airtel Money</option></select><input id="depTx" placeholder="Transaction ID / Code"><button class="btn" onclick="realDeposit()">✅ I HAVE PAID - ADD MY MONEY</button><p id="depMsg" class="msg" style="display:none"></p>
 <h3>💸 WITHDRAW CASH - For Clients + Nurses + Admins</h3><input id="withAmt" type="number" placeholder="Amount"><input id="withPhone" placeholder="Your MoMo Number"><select id="withMethod"><option>MTN MoMo</option><option>Airtel Money</option><option>Bank Transfer</option><option>Stripe Payout</option></select><button class="btn btn3" onclick="requestWithdraw()">💸 WITHDRAW CASH</button><p id="withMsg" class="msg" style="display:none"></p><h3>📋 My Withdraw History</h3><div id="myWithdrawList"></div></div>
 
@@ -54,9 +57,9 @@
 <div class="adminMain"><div id="adminDash"><h2>Dashboard - <span id="dashName">SUPER</span></h2><p class="small" id="dashPhone"></p><p class="small" id="dashRole"></p><div class="card" style="background:#eff6ff;border:2px solid #2563eb;margin:0"><h3 style="margin:0">👁️ App Viewers - LIVE</h3><p>People Visited App: <b id="viewerTotal">0</b></p><p class="small">Today: <b id="viewerToday">0</b> • This Week: <b id="viewerWeek">0</b> • This Month: <b id="viewerMonth">0</b></p><button class="btn btn2" onclick="loadViewerCount()">Refresh Viewers</button></div><div id="adminSplitBox" class="splitBox"></div><div id="adminMoneySummary"></div></div>
 <div id="adminMoney" class="hidden"><h2>💰 <span id="moneyTitle">My Money</span></h2><div id="adminMoneyTable"></div><p class="small" id="moneyExplain"></p></div>
 <div id="adminApprove" class="hidden"><h2>✅ Approve Bookings - SUPER + JABETH</h2><div id="adminApproveBox"></div></div>
-<div id="adminPayApprove" class="hidden"><h2>💳 Approve Payments - SUPER For All</h2><p class="small">All payments waiting - SUPER only can approve / deny. <b>After you tap APPROVE WITHDRAW, send the money manually via MoMo - app cannot send MoMo automatically.</b></p><button class="btn btn2" onclick="loadPayApprovals()">🔄 Refresh Payments</button><div id="adminPayApproveBox"></div></div>
+<div id="adminPayApprove" class="hidden"><h2>💳 Approve Payments - SUPER For All</h2><p class="small">All payments waiting - SUPER only can approve / deny. <b>After you tap APPROVE WITHDRAW, send the money manually via MoMo.</b></p><button class="btn btn2" onclick="loadPayApprovals()">🔄 Refresh Payments</button><div id="adminPayApproveBox"></div></div>
 <div id="adminNursesSec" class="hidden"><h2>👩‍⚕️ Approve Nurses - JOY + SUPER ONLY</h2><div id="adminNurseApproveBox"></div></div>
-<div id="adminAlarm" class="hidden"><h2>🔔 Test Alarm</h2><div style="background:#fef2f2;border:3px solid #dc2626;border-radius:14px;padding:14px"><button class="btn btn2" onclick="enableAlarm()">🔔 Turn On Alarm</button><button class="btn btn3" onclick="testAlarm()">Test Alarm Sound</button><button class="btn" style="background:#16a34a" onclick="testAlarmApprove()">✅ TEST ALARM APPROVE</button><p id="alarmApproveMsg" class="small">Status: Waiting...</p></div></div>
+<div id="adminAlarm" class="hidden"><h2>🔔 Test Alarm - RELIABLE</h2><div style="background:#fef2f2;border:3px solid #dc2626;border-radius:14px;padding:14px"><p class="small">Old alarm was a tiny beep file - browsers block it. New alarm = loud siren + vibrate + flashing + notification, loops until you tap STOP.<br><b>IMPORTANT: Keep this tab OPEN in background for auto-alarm. If phone is locked / tab closed, no website can alarm - use WhatsApp / SMS for that.</b></p><p>Alarm Status: <b id="alarmStatusLabel">OFF - Tap Turn On</b></p><button class="btn btn2" onclick="enableAlarm()">🔔 Turn On Alarm + Allow Notifications</button><button class="btn btn3" style="margin-top:8px" onclick="testAlarm()">🔊 TEST LOUD SIREN - 10 SECONDS</button><button class="btn" style="background:#16a34a;margin-top:8px" onclick="testAlarmApprove()">✅ TEST ALARM APPROVE</button><button class="btn btn4" style="margin-top:8px" onclick="stopAlarm()">🛑 STOP ALARM</button><p id="alarmApproveMsg" class="small">Status: Waiting...</p></div></div>
 <div id="adminLinks" class="hidden"><h2>🔗 My Share Links</h2><p class="small" id="linksRoleTitle">SUPER</p><div id="adminShareLinks"></div></div>
 <div id="adminWithdraw" class="hidden"><h2>💸 My Withdraw - <span id="withdrawRoleTitle">SUPER</span></h2><div style="background:#fff7ed;border:2px solid #f59e0b;border-radius:12px;padding:12px"><b>How withdraw works:</b><br>1. Type amount + MoMo, tap ASK<br>2. Go to Approve Payments > Tap APPROVE WITHDRAW<br>3. Send money manually via MoMo</div><input id="adminWithAmt" type="number" placeholder="Amount"><input id="adminWithPhone" placeholder="Your MoMo"><select id="adminWithMethod"><option>MTN MoMo</option><option>Airtel Money</option><option>Bank Transfer</option><option>Stripe Payout</option></select><button class="btn btn2" onclick="requestWithdrawAdmin(event)">ASK TO TAKE MONEY OUT</button><p id="adminWithMsg" class="msg" style="display:none"></p><h3>📋 My Withdraw History</h3><div id="adminWithdrawList"></div></div>
 <div id="adminPassSec" class="hidden"><h2>🔑 Change My Password</h2><input id="newPassInput" type="password" placeholder="New Password"><input id="newPass2Input" type="password" placeholder="Confirm New Password"><button class="btn" style="background:#16a34a" onclick="changeAdminPassword()">CHANGE MY PASSWORD</button><p id="pwdMsg" class="msg" style="display:none"></p><button class="btn" style="background:#e2e8f0;color:#111;margin-top:8px" onclick="resetAdminPasswords()">🔄 Reset Admin Passwords</button></div>
@@ -85,6 +88,68 @@ const ADMIN_USERS={
   JOY:{phone:"0771218437",pass:"1111",name:"JOY CHELANGAT",duty:"Nurse Forms - Approves Nurses with SUPER",canPayments:false,canBookings:false,canNurses:true,canClientLink:false,canNurseForm:true},
   JABETH:{phone:"0771218437",pass:"2222",name:"JABETH KIMTAI",duty:"Client Link Form - Manages Bookings with SUPER",canPayments:false,canBookings:true,canNurses:false,canClientLink:true,canNurseForm:false}
 };
+// ===== RELIABLE ALARM =====
+let alarmEnabled=false, alarmPlaying=false, alarmCtx=null, alarmOsc=null, alarmGain=null, alarmTimer=null, alarmVibeTimer=null;
+let lastBookingCount=-1, lastPaymentCount=-1, lastNurseCount=-1;
+function unlockAudio(){try{if(!alarmCtx){alarmCtx=new (window.AudioContext||window.webkitAudioContext)();} if(alarmCtx.state==='suspended') alarmCtx.resume();}catch(e){}}
+function startSirenLoop(){
+  if(alarmPlaying) return; unlockAudio(); if(!alarmCtx) return;
+  alarmPlaying=true;
+  try{
+    alarmOsc=alarmCtx.createOscillator(); alarmGain=alarmCtx.createGain();
+    alarmOsc.type='sawtooth'; alarmOsc.frequency.setValueAtTime(880,alarmCtx.currentTime);
+    alarmGain.gain.setValueAtTime(0.25,alarmCtx.currentTime);
+    alarmOsc.connect(alarmGain); alarmGain.connect(alarmCtx.destination); alarmOsc.start();
+    let high=true;
+    alarmTimer=setInterval(()=>{if(!alarmOsc) return; high=!high; try{alarmOsc.frequency.setValueAtTime(high?880:440,alarmCtx.currentTime);}catch(e){}},400);
+  }catch(e){}
+  try{if(navigator.vibrate) alarmVibeTimer=setInterval(()=>navigator.vibrate([500,200,500,200]),1200);}
+  catch(e){}
+  document.body.classList.add('alarmOn');
+  let b=document.getElementById('alarmBanner'); if(b) b.style.display='block';
+}
+function stopAlarm(){
+  alarmPlaying=false;
+  try{if(alarmTimer) clearInterval(alarmTimer);}catch(e){}
+  try{if(alarmVibeTimer) clearInterval(alarmVibeTimer);}catch(e){}
+  try{if(alarmOsc){alarmOsc.stop(); alarmOsc.disconnect();} if(alarmGain) alarmGain.disconnect();}catch(e){}
+  alarmOsc=null; alarmGain=null; alarmTimer=null;
+  try{if(navigator.vibrate) navigator.vibrate(0);}catch(e){}
+  document.body.classList.remove('alarmOn');
+  let b=document.getElementById('alarmBanner'); if(b) b.style.display='none';
+  setTxt('alarmStatusLabel','OFF - Alarm stopped');
+}
+function triggerAlarm(reason){
+  if(!alarmEnabled || !currentAdmin) return;
+  setTxt('alarmApproveMsg','Status: 🔔 ALARM! '+reason);
+  setTxt('alarmStatusLabel','🔔 RINGING - '+reason);
+  startSirenLoop();
+  try{if('Notification' in window && Notification.permission==='granted'){ new Notification('🏠 Home Care Hero - NEW ORDER!',{body:reason,requireInteraction:true}); }}catch(e){}
+  try{if(navigator.vibrate) navigator.vibrate([500,200,500,200,500]);}catch(e){}
+}
+async function enableAlarm(){
+  alarmEnabled=true; unlockAudio();
+  try{if('Notification' in window){ let p=await Notification.requestPermission(); if(p!=='granted') alert('Please Allow Notifications for alarm to work in background'); }}catch(e){}
+  setTxt('alarmStatusLabel','✅ ON - Alarm is armed. New Booking / Payment / Nurse will ring.');
+  setTxt('alarmApproveMsg','Status: Alarm ON - Waiting for new order...');
+  alert('✅ Alarm ON! Now keep this tab OPEN. Test it with TEST LOUD SIREN.');
+}
+function testAlarm(){
+  alarmEnabled=true; unlockAudio();
+  setTxt('alarmStatusLabel','🔔 TESTING SIREN - Tap STOP to stop');
+  startSirenLoop();
+  try{if('Notification' in window && Notification.permission==='granted'){ new Notification('🔔 Test Alarm',{body:'If you hear siren + vibrate, alarm works'}); }}catch(e){}
+  setTimeout(()=>{ if(alarmPlaying) { stopAlarm(); setTxt('alarmStatusLabel','✅ Test done - Siren worked. Tap Turn On to arm it.'); } },10000);
+}
+function testAlarmApprove(){setTxt('alarmApproveMsg','Status: APPROVED ✅ - Alarm test passed'); triggerAlarm('Test Approve - Manual trigger');}
+function checkAutoAlarm(){
+  if(!currentAdmin || !alarmEnabled) return;
+  if(lastBookingCount!==-1 && allBookings.length>lastBookingCount) triggerAlarm('New Booking! '+allBookings.length+' bookings');
+  if(lastPaymentCount!==-1 && allPayments.length>lastPaymentCount) triggerAlarm('New Payment! Check Approve Payments');
+  if(lastNurseCount!==-1 && allNurses.length>lastNurseCount) triggerAlarm('New Nurse Application!');
+  lastBookingCount=allBookings.length; lastPaymentCount=allPayments.length; lastNurseCount=allNurses.length;
+}
+document.addEventListener('click',unlockAudio,{once:false});
 function tapHiddenAdmin(){tapCount++;clearTimeout(tapTimer);tapTimer=setTimeout(()=>tapCount=0,1500);if(tapCount>=3){tapCount=0;let code=prompt("Admin Gate - Enter Gate Code:");if(code!==GATE_CODE){alert("Wrong gate code");return;}document.getElementById('adminGateModal').classList.remove('hidden');}}
 function closeAdminGate(){document.getElementById('adminGateModal').classList.add('hidden');selectedAdmin=null;setTxt('selectedAdminLabel','None')}
 function selectAdmin(n){selectedAdmin=n;setTxt('selectedAdminLabel',ADMIN_USERS[n].name+" - "+n)}
@@ -97,7 +162,8 @@ async function confirmAdminPassword(){
   currentAdmin=selectedAdmin;currentUser={phone:ADMIN_USERS[selectedAdmin].phone,name:ADMIN_USERS[selectedAdmin].name,role:'admin',adminRole:selectedAdmin,balance:0};
   document.getElementById('adminGateModal').classList.add('hidden');document.getElementById('authPage').style.display='none';document.getElementById('whoPopup').style.display='none';
   document.getElementById('navAdmin').classList.remove('hidden');document.getElementById('navApprovals').classList.remove('hidden');
-  setupAdminWorkspace();show('admin');alert("Welcome "+ADMIN_USERS[selectedAdmin].name);
+  lastBookingCount=-1; lastPaymentCount=-1; lastNurseCount=-1;
+  setupAdminWorkspace();show('admin');alert("Welcome "+ADMIN_USERS[selectedAdmin].name+" - Go to Test Alarm and tap Turn On Alarm");
 }
 let currentUser=null,currentAdmin=null,currentRole=null,who='CLIENT',allNurses=[],allBookings=[],allUsers=[],allPayments=[],allWithdrawals=[];
 function pickWho(w){who=w;setTxt('whoLabelTop',w);setTxt('whoPickedLabel',w)}
@@ -135,15 +201,17 @@ window.resetUserPassword = async function(){
     alert("✅ Password RESET for "+count+" account(s)! Now tap LOGIN");
   }catch(e){ showMsg('resetMsg','Reset failed: '+e.message); }
 };
-function fixPaymentText(p){let method=p.paymentMethod||p.method||p.type||p.payMethod||'Payment';let name=p.name||p.clientName||p.phone||p.clientPhone||'Guest';let amt=p.amt||p.amount||p.total||0;return name+" - UGX "+amt+" - "+method+" - "+(p.status||'');}
+function fixPaymentText(p){let method=p.paymentMethod||p.method||p.type||p.payMethod||'Payment';let name=p.name||p.clientName||p.phone||p.clientPhone||'Guest';let amt=p.amt||p.amount||p.total||0;let isTest=String(method).toLowerCase().includes('stripe')?' (TEST - Not Real)':'';return name+" - UGX "+amt+" - "+method+isTest+" - "+(p.status||'');}
 function calcJabeth(b){if(b.jabethShare!=null) return b.jabethShare;let amt=b.amount||b.total||0;let n=b.nurseShare!=null?b.nurseShare:Math.round(amt*0.80);let s=b.superShare!=null?b.superShare:Math.round(amt*0.16);let j=b.joyShare!=null?b.joyShare:Math.round(amt*0.02);return amt-n-s-j;}
 function getWithdrawnFor(role){return allWithdrawals.filter(w=>String(w.status||'').toLowerCase().includes('approv') && (w.adminRole===role || (role==='SUPER'&&w.name==='SUPER') || (role==='JOY'&&w.name && w.name.includes('JOY')) || (role==='JABETH'&&w.name && w.name.includes('JABETH')))).reduce((a,w)=>a+Number(w.amt||0),0);}
+function getRealMoney(){let approvedPayments=allPayments.filter(p=>String(p.status||'').toLowerCase().includes('approv'));let total=approvedPayments.reduce((a,p)=>a+Number(p.amt||p.amount||0),0);let pesapalOnly=approvedPayments.filter(p=>String(p.paymentMethod||'').toLowerCase().includes('pesapal')).reduce((a,p)=>a+Number(p.amt||p.amount||0),0);return {total,pesapalOnly,approvedPayments};}
+function getApprovedBookings(){return allBookings.filter(b=>String(b.status||'').toLowerCase().includes('approv'));}
 function finishLogin(){
   document.getElementById('authPage').style.display='none';document.getElementById('whoPopup').style.display='none';document.getElementById('navAdmin').classList.add('hidden');document.getElementById('navApprovals').classList.add('hidden');
   setTxt('topUser',currentUser.name);setTxt('homeName',currentUser.name);setTxt('walletUser',currentUser.name);setTxt('topBal','Balance: UGX '+(currentUser.balance||0).toLocaleString());
   if(currentUser.role==='NURSE') show('nurse');else show('home');startListeners();loadViewerCount();
 }
-function logoutUser(){currentUser=null;currentAdmin=null;currentRole=null;document.getElementById('authPage').style.display='flex';document.getElementById('whoPopup').style.display='flex';document.getElementById('navAdmin').classList.add('hidden');document.getElementById('navApprovals').classList.add('hidden');}
+function logoutUser(){stopAlarm();currentUser=null;currentAdmin=null;currentRole=null;alarmEnabled=false;document.getElementById('authPage').style.display='flex';document.getElementById('whoPopup').style.display='flex';document.getElementById('navAdmin').classList.add('hidden');document.getElementById('navApprovals').classList.add('hidden');}
 function show(id,btn){['home','book','wallet','nurse','myAccount','track','pharmacy','rate','admin','approvals'].forEach(x=>{let e=document.getElementById(x);if(e)e.classList.add('hidden')});let t=document.getElementById(id);if(t)t.classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='admin')setupAdminWorkspace();if(id==='approvals')loadApprovals();if(id==='wallet')initStripeCard();window.scrollTo(0,0)}
 function showAdminSection(s){['adminDash','adminMoney','adminApprove','adminPayApprove','adminNursesSec','adminAlarm','adminLinks','adminWithdraw','adminPassSec','adminGpsSec'].forEach(x=>document.getElementById(x).classList.add('hidden'));let m={dash:'adminDash',money:'adminMoney',approve:'adminApprove',payApprove:'adminPayApprove',nurses:'adminNursesSec',alarm:'adminAlarm',links:'adminLinks',withdraw:'adminWithdraw',password:'adminPassSec',gps:'adminGpsSec'}[s];if(m)document.getElementById(m).classList.remove('hidden');if(s==='money')renderAdminMoney();if(s==='approve')renderApproveBookings();if(s==='payApprove')loadPayApprovals();if(s==='nurses')renderApproveNurses();if(s==='links')renderAdminLinks();if(s==='gps')renderAdminGps();if(s==='withdraw')renderWithdrawLists();}
 function setupAdminWorkspace(){
@@ -155,10 +223,10 @@ function setupAdminWorkspace(){
   renderAdminSplit();renderAdminMoney();renderAdminLinks();renderWithdrawLists();
 }
 function startListeners(){
-  db.collection('nurses').onSnapshot(s=>{allNurses=[];s.forEach(d=>{let x=d.data();x._id=d.id;allNurses.push(x)});renderNurses();renderApproveNurses();});
-  db.collection('bookings').onSnapshot(s=>{allBookings=[];s.forEach(d=>{let x=d.data();x._id=d.id;allBookings.push(x)});renderMyBookings();renderApproveBookings();});
+  db.collection('nurses').onSnapshot(s=>{allNurses=[];s.forEach(d=>{let x=d.data();x._id=d.id;allNurses.push(x)});renderNurses();renderApproveNurses();checkAutoAlarm();});
+  db.collection('bookings').onSnapshot(s=>{allBookings=[];s.forEach(d=>{let x=d.data();x._id=d.id;allBookings.push(x)});renderMyBookings();renderApproveBookings();renderAdminSplit();checkAutoAlarm();});
   db.collection('users').onSnapshot(s=>{allUsers=[];s.forEach(d=>{let x=d.data();x._id=d.id;allUsers.push(x)});if(currentUser&&!currentAdmin){let me=allUsers.find(u=>u._id===currentUser._id||u.phone===currentUser.phone);if(me){currentUser=me;setTxt('topBal','Balance: UGX '+(me.balance||0).toLocaleString());setTxt('bal','UGX '+(me.balance||0).toLocaleString());setTxt('myBal2','UGX '+(me.balance||0).toLocaleString());setTxt('bookDeposit','UGX '+(me.balance||0).toLocaleString());setTxt('nurseWalletBal','UGX '+(me.wallet||0).toLocaleString());setTxt('nurseEarned','UGX '+(me.earned||0).toLocaleString());}}});
-  db.collection('payments').onSnapshot(s=>{allPayments=[];s.forEach(d=>{let x=d.data();x._id=d.id;allPayments.push(x)});renderAdminMoney();});
+  db.collection('payments').onSnapshot(s=>{allPayments=[];s.forEach(d=>{let x=d.data();x._id=d.id;allPayments.push(x)});renderAdminMoney();renderAdminSplit();checkAutoAlarm();});
   db.collection('withdrawals').onSnapshot(s=>{allWithdrawals=[];s.forEach(d=>{let x=d.data();x._id=d.id;allWithdrawals.push(x)});renderWithdrawLists();renderAdminSplit();renderAdminMoney();});
   db.collection('ratings').onSnapshot(s=>{let h='';s.forEach(d=>{let r=d.data();h+=`<div class="item">⭐ ${r.stars} - ${r.name}<br>${r.comment||''}</div>`});setHtml('ratingsBox',h||'<p class="small">No ratings yet.</p>');});
   db.collection('pharmacy').onSnapshot(s=>{let h='';s.forEach(d=>{let p=d.data();h+=`<div class="item"><b>${p.med} - UGX ${p.price}</b><br>${p.pharm} • ${p.loc} • ${p.phone}<br>${p.desc||''}</div>`});setHtml('pharmacyAds',h)});
@@ -185,11 +253,11 @@ async function saveBooking(){
   let amt=Number(document.getElementById('bookAmount').value||0);if(!amt) return alert('Enter Amount');
   let name=document.getElementById('bookName').value||currentUser.name,phone=document.getElementById('bookPhone').value||currentUser.phone;
   let nurseShare=Math.round(amt*0.80),superShare=Math.round(amt*0.16),joyShare=Math.round(amt*0.02),jabethShare=amt-nurseShare-superShare-joyShare;
-  try{await db.collection('bookings').add({clientName:name,clientPhone:phone,clientUid:currentUser._id||'',location:document.getElementById('bookLocation').value,amount:amt,total:amt,nursePhone:document.getElementById('bookNursePhone').value,service:document.getElementById('bookService').value,time:document.getElementById('bookTime').value,notes:document.getElementById('bookNotes').value,lat:document.getElementById('bookClientLat').value,lng:document.getElementById('bookLng').value,status:'Pending - To Admin - Deposit Paid',paymentMethod:'Wallet / Pesapal / Stripe',nurseShare,superShare,joyShare,jabethShare,companyFee:Math.round(amt*0.20),createdAt:Date.now()});showMsg('bookMsg','Booking saved! SUPER + JABETH will approve. Split: Nurse '+nurseShare+' | SUPER '+superShare+' | JOY '+joyShare+' | JABETH '+jabethShare);}catch(e){showMsg('bookMsg',e.message)}
+  try{await db.collection('bookings').add({clientName:name,clientPhone:phone,clientUid:currentUser._id||'',location:document.getElementById('bookLocation').value,amount:amt,total:amt,nursePhone:document.getElementById('bookNursePhone').value,service:document.getElementById('bookService').value,time:document.getElementById('bookTime').value,notes:document.getElementById('bookNotes').value,lat:document.getElementById('bookClientLat').value,lng:document.getElementById('bookLng').value,status:'Pending - To Admin - Deposit Paid',paymentMethod:'Wallet / Pesapal / Stripe',nurseShare,superShare,joyShare,jabethShare,companyFee:Math.round(amt*0.20),createdAt:Date.now()});showMsg('bookMsg','Booking saved! It is EXPECTED money only - NOT real until SUPER approves payment. Split if paid: Nurse '+nurseShare+' | SUPER '+superShare+' | JOY '+joyShare+' | JABETH '+jabethShare);}catch(e){showMsg('bookMsg',e.message)}
 }
 function renderMyBookings(){
   if(!currentUser) return;let list=allBookings.filter(b=>b.clientPhone===currentUser.phone||b.clientUid===currentUser._id);
-  setHtml('bookingsList',list.map(b=>`<div class="item"><b>${b.service}</b> - UGX ${b.amount||b.total||0} - <span class="badgeP">${b.status}</span><br>Nurse: ${b.nursePhone||'Any'} • ${b.location||''}<br>Split: Nurse ${b.nurseShare!=null?b.nurseShare:Math.round((b.amount||0)*0.8)} | SUPER ${b.superShare!=null?b.superShare:Math.round((b.amount||0)*0.16)} | JOY ${b.joyShare!=null?b.joyShare:Math.round((b.amount||0)*0.02)} | JABETH ${calcJabeth(b)}</div>`).join('')||'<p class="small">No bookings yet.</p>');
+  setHtml('bookingsList',list.map(b=>`<div class="item"><b>${b.service}</b> - UGX ${b.amount||b.total||0} - <span class="badgeP">${b.status}</span><br>Nurse: ${b.nursePhone||'Any'} • ${b.location||''}<br>Expected Split (only if paid): Nurse ${b.nurseShare!=null?b.nurseShare:Math.round((b.amount||0)*0.8)} | SUPER ${b.superShare!=null?b.superShare:Math.round((b.amount||0)*0.16)} | JOY ${b.joyShare!=null?b.joyShare:Math.round((b.amount||0)*0.02)} | JABETH ${calcJabeth(b)}</div>`).join('')||'<p class="small">No bookings yet.</p>');
   setHtml('trackList',list.map(b=>`<div class="item">${b.service} - ${b.status} - ${b.location||''}</div>`).join('')||'');
 }
 async function payWithStripe(){
@@ -197,11 +265,11 @@ async function payWithStripe(){
   if(!amt) return alert('Type amount');if(!cardElement) return alert('Card box did not load');
   document.getElementById('stripePayBtn').textContent='Please wait...';
   try{let r=await stripe.createPaymentMethod({type:'card',card:cardElement,billing_details:{email:email||undefined}});if(r.error){document.getElementById('card-errors').textContent=r.error.message;alert(r.error.message);document.getElementById('stripePayBtn').textContent='PAY WITH CARD NOW';return;}
-  await db.collection('payments').add({phone:currentUser?currentUser.phone:'',name:currentUser?currentUser.name:'Guest',amt,paymentMethod:'Stripe - Card',status:'Pending - SUPER to Approve',stripeId:r.paymentMethod.id,createdAt:Date.now()});alert('Card recorded. SUPER will approve your deposit.');document.getElementById('stripePayBtn').textContent='PAY WITH CARD NOW';}catch(e){alert(e.message);document.getElementById('stripePayBtn').textContent='PAY WITH CARD NOW'}
+  await db.collection('payments').add({phone:currentUser?currentUser.phone:'',name:currentUser?currentUser.name:'Guest',amt,paymentMethod:'Stripe - Card - TEST',status:'Pending - SUPER to Approve',stripeId:r.paymentMethod.id,createdAt:Date.now()});alert('Card recorded - TEST ONLY, not real money. SUPER will approve.');document.getElementById('stripePayBtn').textContent='PAY WITH CARD NOW';}catch(e){alert(e.message);document.getElementById('stripePayBtn').textContent='PAY WITH CARD NOW'}
 }
 async function realDeposit(){
   if(!currentUser) return alert('Login first');let amt=Number(document.getElementById('depAmt').value||0);if(!amt) return alert('Enter amount you paid');
-  await db.collection('payments').add({phone:currentUser.phone,name:currentUser.name,amt,paymentMethod:document.getElementById('depMethod').value,tx:document.getElementById('depTx').value,status:'Pending - SUPER to Approve',createdAt:Date.now()});showMsg('depMsg','Deposit sent for SUPER approval.');
+  await db.collection('payments').add({phone:currentUser.phone,name:currentUser.name,amt,paymentMethod:document.getElementById('depMethod').value,tx:document.getElementById('depTx').value,status:'Pending - SUPER to Approve',createdAt:Date.now()});showMsg('depMsg','Deposit sent for SUPER approval. It becomes REAL only after SUPER approves it.');
 }
 let withSending=false;
 async function requestWithdraw(){
@@ -226,42 +294,46 @@ async function joinNurse(){
 }
 function renderAdminSplit(){
   if(!currentAdmin) return;
-  let total=allBookings.reduce((a,b)=>a+(b.amount||b.total||0),0);
-  let nurseTot=allBookings.reduce((a,b)=>a+(b.nurseShare||Math.round((b.amount||b.total||0)*0.8)),0);
-  let superTot=allBookings.reduce((a,b)=>a+(b.superShare||Math.round((b.amount||b.total||0)*0.16)),0);
-  let joyTot=allBookings.reduce((a,b)=>a+(b.joyShare||Math.round((b.amount||b.total||0)*0.02)),0);
-  let jabethTot=allBookings.reduce((a,b)=>a+calcJabeth(b),0);
+  let real=getRealMoney();
+  let approvedBooks=getApprovedBookings();
+  let totalAll=allBookings.reduce((a,b)=>a+(b.amount||b.total||0),0);
+  let totalApproved=approvedBooks.reduce((a,b)=>a+(b.amount||b.total||0),0);
+  let nurseTot=approvedBooks.reduce((a,b)=>a+(b.nurseShare||Math.round((b.amount||b.total||0)*0.8)),0);
+  let superTot=approvedBooks.reduce((a,b)=>a+(b.superShare||Math.round((b.amount||b.total||0)*0.16)),0);
+  let joyTot=approvedBooks.reduce((a,b)=>a+(b.joyShare||Math.round((b.amount||b.total||0)*0.02)),0);
+  let jabethTot=approvedBooks.reduce((a,b)=>a+calcJabeth(b),0);
   if(currentAdmin==='SUPER'){
     let wOut=getWithdrawnFor('SUPER');
-    setHtml('adminSplitBox',`<h3>💰 Automatic Split - 20% Deduction - SUPER ONLY</h3><p>Total Bookings: <b>UGX ${total.toLocaleString()}</b></p><p>Nurses (80%): <b>UGX ${nurseTot.toLocaleString()}</b></p><p>SUPER (16%): <b>UGX ${superTot.toLocaleString()}</b></p><p>JOY (2%): <b>UGX ${joyTot.toLocaleString()}</b></p><p>JABETH (2%): <b>UGX ${jabethTot.toLocaleString()}</b></p><p>💸 SUPER Withdrawn (Approved): <b>UGX ${wOut.toLocaleString()}</b></p><p>💰 SUPER Net Left: <b>UGX ${Math.max(0,superTot-wOut).toLocaleString()}</b></p>`);
+    setHtml('adminSplitBox',`<div class="realBox"><h3 style="margin:0">💰 REAL MONEY - Approved Payments Only</h3><p>Total Real Received: <b>UGX ${real.total.toLocaleString()}</b></p><p>Pesapal Real: <b>UGX ${real.pesapalOnly.toLocaleString()}</b> (Stripe 2000 is TEST, not real)</p><p>Approved Bookings Total: <b>UGX ${totalApproved.toLocaleString()}</b> from ${approvedBooks.length} bookings</p></div><div class="fakeBox"><b>⚠️ EXPECTED / NOT REAL YET:</b> All typed bookings = UGX ${totalAll.toLocaleString()} - Do NOT count this as cash. Only Approved counts.</div><h3>💰 Split - From APPROVED Bookings Only - SUPER ONLY</h3><p>Nurses (80%): <b>UGX ${nurseTot.toLocaleString()}</b></p><p>SUPER (16%): <b>UGX ${superTot.toLocaleString()}</b></p><p>JOY (2%): <b>UGX ${joyTot.toLocaleString()}</b></p><p>JABETH (2%): <b>UGX ${jabethTot.toLocaleString()}</b></p><p>💸 SUPER Withdrawn (Approved): <b>UGX ${wOut.toLocaleString()}</b></p><p>💰 SUPER Net Left: <b>UGX ${Math.max(0,superTot-wOut).toLocaleString()}</b></p>`);
     return;
   }
   if(currentAdmin==='JOY'){
     let pendingNurses=allNurses.filter(n=>String(n.status||'').toLowerCase().includes('pend')).length;
     let approvedNurses=allNurses.filter(n=>String(n.status||'').toLowerCase().includes('approv')).length;
     let wOut=getWithdrawnFor('JOY');
-    setHtml('adminSplitBox',`<h3>💛 My Money - JOY ONLY</h3><p>My Share (2%): <b>UGX ${joyTot.toLocaleString()}</b></p><p>Withdrawn: <b>UGX ${wOut.toLocaleString()}</b> | Net Left: <b>UGX ${Math.max(0,joyTot-wOut).toLocaleString()}</b></p><p class="small">You do NOT see SUPER / JABETH / Nurses money.</p><h3>👩‍⚕️ My Tasks - Nurses</h3><p>⏳ Waiting Nurses: <b>${pendingNurses}</b></p><p>✅ Approved Nurses: <b>${approvedNurses}</b></p><button class="btn" style="background:#16a34a" onclick="showAdminSection('nurses')">Go To Approve Nurses</button>`);
+    setHtml('adminSplitBox',`<div class="realBox"><b>💰 REAL: Your share is from APPROVED bookings only</b></div><h3>💛 My Money - JOY ONLY</h3><p>My Share (2% of Approved): <b>UGX ${joyTot.toLocaleString()}</b></p><p>Withdrawn: <b>UGX ${wOut.toLocaleString()}</b> | Net Left: <b>UGX ${Math.max(0,joyTot-wOut).toLocaleString()}</b></p><p class="small">You do NOT see SUPER / JABETH / Nurses money.</p><h3>👩‍⚕️ My Tasks - Nurses</h3><p>⏳ Waiting Nurses: <b>${pendingNurses}</b></p><p>✅ Approved Nurses: <b>${approvedNurses}</b></p><button class="btn" style="background:#16a34a" onclick="showAdminSection('nurses')">Go To Approve Nurses</button>`);
     return;
   }
   if(currentAdmin==='JABETH'){
     let pendingBooks=allBookings.filter(b=>String(b.status||'').toLowerCase().includes('pend')).length;
-    let approvedBooks=allBookings.filter(b=>String(b.status||'').toLowerCase().includes('approv')).length;
+    let approvedBooks2=allBookings.filter(b=>String(b.status||'').toLowerCase().includes('approv')).length;
     let wOut=getWithdrawnFor('JABETH');
-    setHtml('adminSplitBox',`<h3>💙 My Money - JABETH ONLY</h3><p>My Share (2%): <b>UGX ${jabethTot.toLocaleString()}</b></p><p>Withdrawn: <b>UGX ${wOut.toLocaleString()}</b> | Net Left: <b>UGX ${Math.max(0,jabethTot-wOut).toLocaleString()}</b></p><p class="small">You do NOT see SUPER / JOY / Nurses money.</p><h3>📝 My Tasks - Bookings</h3><p>⏳ Waiting Bookings: <b>${pendingBooks}</b></p><p>✅ Approved Bookings: <b>${approvedBooks}</b></p><button class="btn btn2" onclick="showAdminSection('approve')">Go To Approve Bookings</button>`);
+    setHtml('adminSplitBox',`<div class="realBox"><b>💰 REAL: Your share is from APPROVED bookings only</b></div><h3>💙 My Money - JABETH ONLY</h3><p>My Share (2% of Approved): <b>UGX ${jabethTot.toLocaleString()}</b></p><p>Withdrawn: <b>UGX ${wOut.toLocaleString()}</b> | Net Left: <b>UGX ${Math.max(0,jabethTot-wOut).toLocaleString()}</b></p><p class="small">You do NOT see SUPER / JOY / Nurses money.</p><h3>📝 My Tasks - Bookings</h3><p>⏳ Waiting Bookings: <b>${pendingBooks}</b></p><p>✅ Approved Bookings: <b>${approvedBooks2}</b></p><button class="btn btn2" onclick="showAdminSection('approve')">Go To Approve Bookings</button>`);
     return;
   }
 }
 function renderAdminMoney(){
   if(!currentAdmin) return;
-  let gross=currentAdmin==='SUPER'?allBookings.reduce((a,b)=>a+(b.superShare||Math.round((b.amount||b.total||0)*0.16)),0):currentAdmin==='JOY'?allBookings.reduce((a,b)=>a+(b.joyShare||Math.round((b.amount||b.total||0)*0.02)),0):allBookings.reduce((a,b)=>a+calcJabeth(b),0);
+  let real=getRealMoney(); let approvedBooks=getApprovedBookings();
+  let gross=currentAdmin==='SUPER'?approvedBooks.reduce((a,b)=>a+(b.superShare||Math.round((b.amount||b.total||0)*0.16)),0):currentAdmin==='JOY'?approvedBooks.reduce((a,b)=>a+(b.joyShare||Math.round((b.amount||b.total||0)*0.02)),0):approvedBooks.reduce((a,b)=>a+calcJabeth(b),0);
   let wOut=getWithdrawnFor(currentAdmin); let myShare=Math.max(0,gross-wOut);
   if(currentAdmin!=='SUPER'){
-    setHtml('adminMoneyTable',`<div class="item"><b>My Share (${currentAdmin}): UGX ${myShare.toLocaleString()}</b><br>Gross: ${gross.toLocaleString()} - Withdrawn: ${wOut.toLocaleString()} = Net ${myShare.toLocaleString()}<br><span class="small">Only SUPER sees all money. You see only yours.</span></div>`);
-    setTxt('moneyExplain','Your share only.');setHtml('adminMoneySummary',`<p><b>My Share Net: UGX ${myShare.toLocaleString()}</b></p>`);return;
+    setHtml('adminMoneyTable',`<div class="realBox"><b>REAL Approved Payments Total: UGX ${real.total.toLocaleString()}</b><br>Pesapal Real: ${real.pesapalOnly.toLocaleString()}</div><div class="item"><b>My Share (${currentAdmin}) Net: UGX ${myShare.toLocaleString()}</b><br>Gross from Approved Bookings: ${gross.toLocaleString()} - Withdrawn: ${wOut.toLocaleString()}<br><span class="small">Only SUPER sees all money. You see only yours. Pending bookings are NOT counted.</span></div>`);
+    setTxt('moneyExplain','Your share only - from Approved bookings + Approved payments.');setHtml('adminMoneySummary',`<p><b>My Share Net: UGX ${myShare.toLocaleString()}</b></p>`);return;
   }
-  let nurseTot=allBookings.reduce((a,b)=>a+(b.nurseShare||Math.round((b.amount||b.total||0)*0.8)),0);
-  setHtml('adminMoneyTable',`<div class="item"><b>My Share (SUPER) Net: UGX ${myShare.toLocaleString()}</b><br>Gross: ${gross.toLocaleString()} - Withdrawn: ${wOut.toLocaleString()}<br>Total Bookings: ${allBookings.length}<br>Nurses Total: UGX ${nurseTot.toLocaleString()}</div><h3>All Payments</h3>`+allPayments.map(p=>`<div class="item">${fixPaymentText(p)}</div>`).join(''));
-  setTxt('moneyExplain','SUPER sees ALL payments.');setHtml('adminMoneySummary',`<p><b>My Share Net: UGX ${myShare.toLocaleString()}</b></p>`);
+  let nurseTot=approvedBooks.reduce((a,b)=>a+(b.nurseShare||Math.round((b.amount||b.total||0)*0.8)),0);
+  setHtml('adminMoneyTable',`<div class="realBox"><h3 style="margin:0">💰 REAL MONEY</h3><p>Total Approved Payments: <b>UGX ${real.total.toLocaleString()}</b></p><p>Pesapal Real: <b>UGX ${real.pesapalOnly.toLocaleString()}</b></p><p>Approved Bookings: ${approvedBooks.length} bookings = UGX ${approvedBooks.reduce((a,b)=>a+(b.amount||b.total||0),0).toLocaleString()}</p></div><div class="fakeBox"><b>⚠️ All Typed Bookings (Not Real): UGX ${allBookings.reduce((a,b)=>a+(b.amount||b.total||0),0).toLocaleString()} - Ignore this, clients just typed it.</b></div><div class="item"><b>My Share (SUPER) Net: UGX ${myShare.toLocaleString()}</b><br>Gross: ${gross.toLocaleString()} - Withdrawn: ${wOut.toLocaleString()}<br>Total Approved Bookings: ${approvedBooks.length}<br>Nurses Total (Approved Only): UGX ${nurseTot.toLocaleString()}</div><h3>All Payments</h3>`+allPayments.map(p=>`<div class="item">${fixPaymentText(p)}</div>`).join(''));
+  setTxt('moneyExplain','SUPER sees ALL payments. Real = Approved only.');setHtml('adminMoneySummary',`<p><b>My Share Net: UGX ${myShare.toLocaleString()}</b></p>`);
 }
 function renderApproveBookings(){
   if(currentAdmin!=='SUPER'&&currentAdmin!=='JABETH'){setHtml('adminApproveBox','<p class="small">Only SUPER + JABETH can approve bookings.</p>');return;}
@@ -270,10 +342,10 @@ function renderApproveBookings(){
   let hPending=pending.map(b=>{
     let name=b.clientName||b.name||b.clientPhone||b.phone||'Client'; let amt=b.amount||b.total||b.amt||0;
     let nShare=b.nurseShare!=null?b.nurseShare:Math.round(amt*0.80); let sShare=b.superShare!=null?b.superShare:Math.round(amt*0.16); let jShare=b.joyShare!=null?b.joyShare:Math.round(amt*0.02); let jbShare=calcJabeth(b);
-    return `<div class="item"><b>${name}</b> → ${b.service||'General Nursing'} - UGX ${amt} - ${b.status||'Pending'}<br>Split: Nurse ${nShare} | SUPER ${sShare} | JOY ${jShare} | JABETH ${jbShare}<br><button class="btn" style="background:#16a34a" onclick="approveBooking('${b._id}')">✅ APPROVE</button><button class="btn btn4" style="margin-top:6px" onclick="denyBooking('${b._id}')">❌ DENY</button></div>`;
+    return `<div class="item"><b>${name}</b> → ${b.service||'General Nursing'} - UGX ${amt} - ${b.status||'Pending'}<br><span class="small">⚠️ This is EXPECTED only - NOT real until you approve payment too.</span><br>Split if paid: Nurse ${nShare} | SUPER ${sShare} | JOY ${jShare} | JABETH ${jbShare}<br><button class="btn" style="background:#16a34a" onclick="approveBooking('${b._id}')">✅ APPROVE</button><button class="btn btn4" style="margin-top:6px" onclick="denyBooking('${b._id}')">❌ DENY</button></div>`;
   }).join('')||'<p class="small">✅ No pending bookings. All done!</p>';
-  let hApproved=approved.map(b=>{let name=b.clientName||b.name||b.clientPhone||'Client'; let amt=b.amount||b.total||0; return `<div class="item" style="background:#f0fdf4">✅ <b>${name}</b> - ${b.service||''} - UGX ${amt} - <b>APPROVED</b></div>`;}).join('');
-  setHtml('adminApproveBox',`<h3>⏳ Waiting To Approve (${pending.length})</h3>`+hPending+`<h3 style="margin-top:16px">✅ Approved Bookings - Moved Here (${approved.length})</h3>`+(hApproved||'<p class="small">No approved yet.</p>'));
+  let hApproved=approved.map(b=>{let name=b.clientName||b.name||b.clientPhone||'Client'; let amt=b.amount||b.total||0; return `<div class="item" style="background:#f0fdf4">✅ <b>${name}</b> - ${b.service||''} - UGX ${amt} - <b>APPROVED - Now counts as REAL</b></div>`;}).join('');
+  setHtml('adminApproveBox',`<h3>⏳ Waiting To Approve (${pending.length}) - EXPECTED ONLY</h3>`+hPending+`<h3 style="margin-top:16px">✅ Approved Bookings - Moved Here - REAL (${approved.length})</h3>`+(hApproved||'<p class="small">No approved yet.</p>'));
 }
 function renderApproveNurses(){
   if(currentAdmin!=='SUPER'&&currentAdmin!=='JOY'){setHtml('adminNurseApproveBox','<p class="small">Only JOY + SUPER can approve nurses.</p>');return;}
@@ -308,24 +380,24 @@ window.approveBooking = async function(id){
       let q=await db.collection('nurses').where('phone','==',b.nursePhone).get(); q.forEach(async doc=>{let n=doc.data(); await db.collection('nurses').doc(doc.id).update({wallet:(n.wallet||0)+(b.nurseShare||Math.round((b.amount||0)*0.8)),earned:(n.earned||0)+(b.nurseShare||Math.round((b.amount||0)*0.8))})});
       let uq=await db.collection('users').where('phone','==',b.nursePhone).get(); uq.forEach(async doc=>{let u=doc.data(); await db.collection('users').doc(doc.id).update({wallet:(u.wallet||0)+(b.nurseShare||0),earned:(u.earned||0)+(b.nurseShare||0),balance:(u.balance||0)+(b.nurseShare||0)})});
     }
-    alert("✅ Booking APPROVED - Moved to Approved");
+    alert("✅ Booking APPROVED - Now counts as REAL");
   }catch(e){ alert("Approve booking failed: " + e.message); }
 };
 window.denyBooking = async function(id){
   try{ if(!confirm("Deny this booking?")) return;
     await db.collection('bookings').doc(String(id)).update({status:'Denied',denied:true});
-    alert("❌ Booking DENIED");
+    alert("❌ Booking DENIED - Will NOT count as money");
   }catch(e){ alert("Deny failed: " + e.message); }
 };
 window.rejectBooking = window.denyBooking;
 window.approvePayment = async function(id,amt,phone){
   try{ await db.collection('payments').doc(String(id)).update({status:'Approved - SUPER'});
     if(phone && amt){ let q=await db.collection('users').where('phone','==',phone).get(); q.forEach(async doc=>{let u=doc.data(); await db.collection('users').doc(doc.id).update({balance:(u.balance||0)+Number(amt)})}); }
-    alert("✅ Payment Approved - Balance added"); loadPayApprovals();
+    alert("✅ Payment Approved - Now counts as REAL money"); loadPayApprovals();
   }catch(e){ alert("Payment approve failed: " + e.message); }
 };
 window.denyPayment = async function(id){
-  try{ await db.collection('payments').doc(String(id)).update({status:'Denied - SUPER'}); alert("❌ Payment DENIED"); loadPayApprovals(); }catch(e){ alert(e.message); }
+  try{ await db.collection('payments').doc(String(id)).update({status:'Denied - SUPER'}); alert("❌ Payment DENIED - Will NOT count"); loadPayApprovals(); }catch(e){ alert(e.message); }
 };
 window.approveWithdraw = async function(id,amt,phone){
   try{ await db.collection('withdrawals').doc(String(id)).update({status:'Approved - SUPER',approvedAt:Date.now()}); if(phone){ let q=await db.collection('users').where('phone','==',phone).get(); q.forEach(async doc=>{let u=doc.data(); if(u.role!=='admin') await db.collection('users').doc(doc.id).update({balance:Math.max(0,(u.balance||0)-Number(amt))})}); } alert("✅ Withdraw Approved - Now send money manually via MoMo!"); loadPayApprovals(); }catch(e){ alert(e.message); }
@@ -356,10 +428,7 @@ async function postPharmacyAd(){await db.collection('pharmacy').add({pharm:docum
 async function submitRating(){await db.collection('ratings').add({stars:Number(document.getElementById('rateStars').value),name:document.getElementById('rateName').value,comment:document.getElementById('rateComment').value,createdAt:Date.now()});showMsg('rateMsg','Thanks! Rating sent')}
 let _viewCounted=false;
 async function loadViewerCount(){try{if(_viewCounted) return;_viewCounted=true;await db.collection('viewers').add({at:Date.now(),day:new Date().toDateString()});let s=await db.collection('viewers').get();setTxt('viewerTotal',s.size);let today=new Date().toDateString(),t=0;s.forEach(d=>{if(d.data().day===today)t++});setTxt('viewerToday',t);setTxt('viewerWeek',s.size);setTxt('viewerMonth',s.size);}catch(e){}}
-function enableAlarm(){alert('Alarm ON')}
-function testAlarm(){let a=new Audio('https://actions.google.com/sounds/v1/alarms/beep_short.ogg');a.play().catch(()=>alert('Beep - Alarm works'))}
-function testAlarmApprove(){setTxt('alarmApproveMsg','Status: APPROVED ✅ - Alarm test passed')}
-async function changeAdminPassword(){let p1=document.getElementById('newPassInput').value,p2=document.getElementById('newPass2Input').value;if(p1!==p2) return showMsg('pwdMsg','Passwords do not match');await db.collection('settings').doc('admin_passwords').set({[currentAdmin]:p1},{merge:true});showMsg('pwdMsg','Password changed for '+currentAdmin)}
+function changeAdminPassword(){let p1=document.getElementById('newPassInput').value,p2=document.getElementById('newPass2Input').value;if(p1!==p2) return showMsg('pwdMsg','Passwords do not match');db.collection('settings').doc('admin_passwords').set({[currentAdmin]:p1},{merge:true});showMsg('pwdMsg','Password changed for '+currentAdmin)}
 async function resetAdminPasswords(){await db.collection('settings').doc('admin_passwords').set({SUPER:'2215',JOY:'1111',JABETH:'2222'});alert('Reset: SUPER 2215, JOY 1111, JABETH 2222')}
 document.getElementById('shareLink').value=COMPANY_LINK;
 startListeners();initStripeCard();
