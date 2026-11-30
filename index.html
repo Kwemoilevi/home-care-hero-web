@@ -42,7 +42,7 @@
 <h3>👩‍⚕️ Nurses You Can Book</h3><p class="small" id="nurseApproveNote"></p><input id="searchNurse" placeholder="Search nurse / workplace" oninput="renderNurses()"><div id="nurseList"></div></div>
 
 <div id="myAccount" class="card hidden"><h2>👤 My Account</h2><div id="myAccountBox"></div><h3>My Wallet</h3><p>Balance: <b id="myBal2">UGX 0</b></p><button class="btn btn2" onclick="show('wallet')">Go To Wallet - Deposit / Withdraw</button></div>
-<div id="track" class="card hidden"><h2>📍 Track - Where Is Nurse?</h2><div style="background:#ecfdf5;border:2px solid #16a34a;border-radius:12px;padding:12px"><h3 style="margin:0">My Live GPS</h3><p class="small" id="trackGpsStatus">Tap Start to share your place.</p><button class="btn" style="background:#16a34a" onclick="startGpsTracking()">START GPS</button><button class="btn btn3" onclick="stopGpsTracking()">STOP GPS</button><button class="btn btn2" onclick="getMyLocationOnce()">Get My Place One Time</button><p class="small" id="myLatLng"></p></div><h3>Nurses Live</h3><div id="nurseGpsList"><p class="small">No GPS yet.</p></div><h3>Clients Live</h3><div id="clientGpsList"><p class="small">No client GPS yet.</p></div><h3>📋 Bookings</h3><div id="trackList"></div></div>
+<div id="track" class="card hidden"><h2>📍 Track - Where Is Nurse?</h2><div style="background:#ecfdf5;border:2px solid #16a34a;border-radius:12px;padding:12px"><h3 style="margin:0">My Live GPS</h3><p class="small" id="trackGpsStatus">Tap Start to share your place.</p><button class="btn" style="background:#16a34a" onclick="startGpsTracking()">START GPS</button><button class="btn btn3" onclick="stopGpsTracking()">STOP GPS</button><button class="btn btn2" onclick="getMyLocationOnce()">Get My Place One Time</button><p class="small" id="myLatLng"></p></div><h3>📋 Bookings</h3><div id="trackList"></div></div>
 <div id="pharmacy" class="card hidden"><h2>💊 Pharmacy</h2><div style="background:#fffbeb;border:2px dashed #f59e0b;border-radius:12px;padding:12px"><input id="adPharmName" placeholder="Pharmacy Name"><input id="adMedName" placeholder="Medicine"><input id="adMedPrice" type="number" placeholder="Price UGX"><input id="adPharmPhone" placeholder="Pharmacy Phone"><input id="adPharmLoc" placeholder="Location"><textarea id="adPharmDesc" placeholder="Advert text"></textarea><button class="btn btn3" onclick="postPharmacyAd()">📢 POST MY ADVERT</button><p id="adMsg" class="msg" style="display:none"></p></div><div id="pharmacyAds"></div></div>
 <div id="rate" class="card hidden"><h2>⭐ Rate Us</h2><select id="rateStars"><option value="5">⭐⭐⭐⭐⭐ 5 - Very Good</option><option value="4">⭐⭐⭐⭐ 4 - Good</option><option value="3">⭐⭐⭐ 3 - Okay</option><option value="2">⭐⭐ 2 - Bad</option><option value="1">⭐ 1 - Very Bad</option></select><input id="rateName" placeholder="Your Name"><textarea id="rateComment" placeholder="Was nurse good?"></textarea><button class="btn" onclick="submitRating()">⭐ SEND MY RATING</button><p id="rateMsg" class="msg" style="display:none"></p><div id="rateListBox"></div></div>
 
@@ -52,7 +52,7 @@
 <div id="adminMoney" class="hidden"><h2>💰 <span id="moneyTitle">My Money</span></h2><div id="adminMoneyTable"></div><p class="small" id="moneyExplain"></p></div>
 <div id="adminApprove" class="hidden"><h2>✅ Approve Bookings - SUPER + JABETH</h2><div id="adminApproveBox"></div></div>
 <div id="adminPayApprove" class="hidden"><h2>💳 Approve Payments - SUPER For All</h2><p class="small">All payments waiting - SUPER only can approve / deny.</p><button class="btn btn2" onclick="loadPayApprovals()">🔄 Refresh Payments</button><div id="adminPayApproveBox"></div></div>
-<div id="adminNursesSec" class="hidden"><h2>👩‍⚕️ Approve Nurses - JOY + SUPER ONLY</h2><p class="small">If buttons do nothing, check bottom of page for error. This version is fixed.</p><div id="adminNurseApproveBox"></div></div>
+<div id="adminNursesSec" class="hidden"><h2>👩‍⚕️ Approve Nurses - JOY + SUPER ONLY</h2><div id="adminNurseApproveBox"></div></div>
 <div id="adminAlarm" class="hidden"><h2>🔔 Test Alarm</h2><div style="background:#fef2f2;border:3px solid #dc2626;border-radius:14px;padding:14px"><button class="btn btn2" onclick="enableAlarm()">🔔 Turn On Alarm</button><button class="btn btn3" onclick="testAlarm()">Test Alarm Sound</button><button class="btn" style="background:#16a34a" onclick="testAlarmApprove()">✅ TEST ALARM APPROVE</button><p id="alarmApproveMsg" class="small">Status: Waiting...</p></div></div>
 <div id="adminLinks" class="hidden"><h2>🔗 My Share Links</h2><p class="small" id="linksRoleTitle">SUPER</p><div id="adminShareLinks"></div></div>
 <div id="adminWithdraw" class="hidden"><h2>💸 My Withdraw - <span id="withdrawRoleTitle">SUPER</span></h2><input id="adminWithAmt" type="number" placeholder="Amount"><input id="adminWithPhone" placeholder="Your MoMo"><select id="adminWithMethod"><option>MTN MoMo</option><option>Airtel Money</option><option>Bank Transfer</option><option>Stripe Payout</option></select><button class="btn btn2" onclick="requestWithdrawAdmin()">ASK TO TAKE MONEY OUT</button><p id="adminWithMsg" class="msg" style="display:none"></p></div>
@@ -153,7 +153,7 @@ async function saveBooking(){
 }
 function renderMyBookings(){
   if(!currentUser) return;let list=allBookings.filter(b=>b.clientPhone===currentUser.phone||b.clientUid===currentUser._id);
-  setHtml('bookingsList',list.map(b=>`<div class="item"><b>${b.service}</b> - UGX ${b.amount} - <span class="badgeP">${b.status}</span><br>Nurse: ${b.nursePhone||'Any'} • ${b.location||''}<br>Split: Nurse ${b.nurseShare||''} | SUPER ${b.superShare||''} | JOY ${b.joyShare||''} | JABETH ${b.jabethShare||''}</div>`).join('')||'<p class="small">No bookings yet.</p>');
+  setHtml('bookingsList',list.map(b=>`<div class="item"><b>${b.service}</b> - UGX ${b.amount||b.total||0} - <span class="badgeP">${b.status}</span><br>Nurse: ${b.nursePhone||'Any'} • ${b.location||''}<br>Split: Nurse ${b.nurseShare!=null?b.nurseShare:Math.round((b.amount||0)*0.8)} | SUPER ${b.superShare!=null?b.superShare:Math.round((b.amount||0)*0.16)} | JOY ${b.joyShare!=null?b.joyShare:Math.round((b.amount||0)*0.02)} | JABETH ${b.jabethShare!=null?b.jabethShare:''}</div>`).join('')||'<p class="small">No bookings yet.</p>');
   setHtml('trackList',list.map(b=>`<div class="item">${b.service} - ${b.status} - ${b.location||''}</div>`).join('')||'');
 }
 async function payWithStripe(){
@@ -183,70 +183,76 @@ async function joinNurse(){
   try{await db.collection('users').doc(currentUser._id).update({role:'NURSE',who:'NURSE'})}catch(e){}
 }
 function renderAdminSplit(){
-  if(!currentAdmin) return;let total=allBookings.reduce((a,b)=>a+(b.amount||0),0);
-  let nurseTot=allBookings.reduce((a,b)=>a+(b.nurseShare||0),0),superTot=allBookings.reduce((a,b)=>a+(b.superShare||0),0),joyTot=allBookings.reduce((a,b)=>a+(b.joyShare||0),0),jabethTot=allBookings.reduce((a,b)=>a+(b.jabethShare||0),0);
+  if(!currentAdmin) return;let total=allBookings.reduce((a,b)=>a+(b.amount||b.total||0),0);
+  let nurseTot=allBookings.reduce((a,b)=>a+(b.nurseShare||Math.round((b.amount||b.total||0)*0.8)),0),superTot=allBookings.reduce((a,b)=>a+(b.superShare||Math.round((b.amount||b.total||0)*0.16)),0),joyTot=allBookings.reduce((a,b)=>a+(b.joyShare||Math.round((b.amount||b.total||0)*0.02)),0),jabethTot=allBookings.reduce((a,b)=>a+(b.jabethShare||0),0);
   setHtml('adminSplitBox',`<h3>💰 Automatic Split - 20% Deduction</h3><p>Total Bookings: <b>UGX ${total.toLocaleString()}</b></p><p>Nurses (80%): <b>UGX ${nurseTot.toLocaleString()}</b></p><p>SUPER (16%): <b>UGX ${superTot.toLocaleString()}</b></p><p>JOY (2%): <b>UGX ${joyTot.toLocaleString()}</b></p><p>JABETH (2%): <b>UGX ${jabethTot.toLocaleString()}</b></p>`);
 }
 function renderAdminMoney(){
   if(!currentAdmin) return;
-  let myShare=currentAdmin==='SUPER'?allBookings.reduce((a,b)=>a+(b.superShare||0),0):currentAdmin==='JOY'?allBookings.reduce((a,b)=>a+(b.joyShare||0),0):allBookings.reduce((a,b)=>a+(b.jabethShare||0),0);
-  let nurseTot=allBookings.reduce((a,b)=>a+(b.nurseShare||0),0);
-  setHtml('adminMoneyTable',`<div class="item"><b>My Share (${currentAdmin}): UGX ${myShare.toLocaleString()}</b><br>Total Bookings: ${allBookings.length}<br>Nurses Total: UGX ${nurseTot.toLocaleString()}</div><h3>All Payments</h3>`+allPayments.map(p=>`<div class="item">${p.name} - UGX ${p.amt} - ${p.paymentMethod} - ${p.status}</div>`).join(''));
+  let myShare=currentAdmin==='SUPER'?allBookings.reduce((a,b)=>a+(b.superShare||Math.round((b.amount||b.total||0)*0.16)),0):currentAdmin==='JOY'?allBookings.reduce((a,b)=>a+(b.joyShare||Math.round((b.amount||b.total||0)*0.02)),0):allBookings.reduce((a,b)=>a+(b.jabethShare||0),0);
+  let nurseTot=allBookings.reduce((a,b)=>a+(b.nurseShare||Math.round((b.amount||b.total||0)*0.8)),0);
+  setHtml('adminMoneyTable',`<div class="item"><b>My Share (${currentAdmin}): UGX ${myShare.toLocaleString()}</b><br>Total Bookings: ${allBookings.length}<br>Nurses Total: UGX ${nurseTot.toLocaleString()}</div><h3>All Payments</h3>`+allPayments.map(p=>`<div class="item">${p.name||p.phone||'Guest'} - UGX ${p.amt||0} - ${p.paymentMethod} - ${p.status}</div>`).join(''));
   setTxt('moneyExplain',currentAdmin==='SUPER'?'SUPER sees ALL payments.':'Your share only. SUPER manages all payments.');
   setHtml('adminMoneySummary',`<p><b>My Share: UGX ${myShare.toLocaleString()}</b></p>`);
 }
+// ===== FIX: APPROVED DISAPPEARS FROM PENDING, MOVES TO APPROVED PLACE =====
 function renderApproveBookings(){
   if(currentAdmin!=='SUPER'&&currentAdmin!=='JABETH'){setHtml('adminApproveBox','<p class="small">Only SUPER + JABETH can approve bookings.</p>');return;}
-  setHtml('adminApproveBox',allBookings.map(b=>`<div class="item"><b>${b.clientName}</b> → ${b.service} - UGX ${b.amount} - ${b.status}<br>Split: Nurse ${b.nurseShare} | SUPER ${b.superShare} | JOY ${b.joyShare} | JABETH ${b.jabethShare}<br><button class="btn" style="background:#16a34a" onclick="approveBooking('${b._id}')">✅ APPROVE</button><button class="btn btn4" style="margin-top:6px" onclick="denyBooking('${b._id}')">❌ DENY</button></div>`).join('')||'No bookings');
+  let pending=allBookings.filter(b=>{let s=String(b.status||'').toLowerCase(); return s.includes('pend')||s===''||s.includes('deposit');});
+  let approved=allBookings.filter(b=>String(b.status||'').toLowerCase().includes('approv'));
+  let hPending=pending.map(b=>{
+    let name=b.clientName||b.name||b.clientPhone||b.phone||'Client'; let amt=b.amount||b.total||b.amt||0;
+    let nShare=b.nurseShare!=null?b.nurseShare:Math.round(amt*0.80); let sShare=b.superShare!=null?b.superShare:Math.round(amt*0.16); let jShare=b.joyShare!=null?b.joyShare:Math.round(amt*0.02); let jbShare=b.jabethShare!=null?b.jabethShare:(amt-nShare-sShare-jShare);
+    return `<div class="item"><b>${name}</b> → ${b.service||'General Nursing'} - UGX ${amt} - ${b.status||'Pending'}<br>Split: Nurse ${nShare} | SUPER ${sShare} | JOY ${jShare} | JABETH ${jbShare}<br><button class="btn" style="background:#16a34a" onclick="approveBooking('${b._id}')">✅ APPROVE</button><button class="btn btn4" style="margin-top:6px" onclick="denyBooking('${b._id}')">❌ DENY</button></div>`;
+  }).join('')||'<p class="small">✅ No pending bookings. All done!</p>';
+  let hApproved=approved.map(b=>{let name=b.clientName||b.name||b.clientPhone||'Client'; let amt=b.amount||b.total||0; return `<div class="item" style="background:#f0fdf4">✅ <b>${name}</b> - ${b.service||''} - UGX ${amt} - <b>APPROVED</b></div>`;}).join('');
+  setHtml('adminApproveBox',`<h3>⏳ Waiting To Approve (${pending.length})</h3>`+hPending+`<h3 style="margin-top:16px">✅ Approved Bookings - Moved Here (${approved.length})</h3>`+(hApproved||'<p class="small">No approved yet.</p>'));
 }
 function renderApproveNurses(){
   if(currentAdmin!=='SUPER'&&currentAdmin!=='JOY'){setHtml('adminNurseApproveBox','<p class="small">Only JOY + SUPER can approve nurses.</p>');return;}
-  // De-duplicate by phone - so CHELANGAT PATIENCE does not show 3x
   let seen={}; let uniq=allNurses.filter(n=>{if(seen[n.phone]) return false; seen[n.phone]=1; return true;});
-  setHtml('adminNurseApproveBox',uniq.map(n=>`<div class="item">${n.photo?`<img class="nursePic" src="${n.photo}">`:''}<b>${n.name}</b> - ${n.status} - ${n.service} - UGX ${n.price}<br>Wallet: UGX ${n.wallet||0}<br><button class="btn" style="background:#16a34a" onclick="approveNurse('${n._id}')">✅ APPROVE NURSE</button><button class="btn btn4" style="margin-top:6px" onclick="denyNurse('${n._id}')">❌ REJECT</button></div>`).join('')||'No nurse applications');
+  let pending=uniq.filter(n=>{let s=String(n.status||'').toLowerCase(); return s.includes('pend')||s===''||s==='pending';});
+  let approved=uniq.filter(n=>String(n.status||'').toLowerCase().includes('approv')||n.approved===true);
+  let rejected=uniq.filter(n=>String(n.status||'').toLowerCase().includes('reject')||String(n.status||'').toLowerCase().includes('denied'));
+  let hPending=pending.map(n=>`<div class="item">${n.photo?`<img class="nursePic" src="${n.photo}">`:''}<b>${n.name||'Nurse'}</b> - ${n.status||'Pending'} - ${n.service||''} - UGX ${n.price||0}<br>Wallet: UGX ${n.wallet||0}<br><button class="btn" style="background:#16a34a" onclick="approveNurse('${n._id}')">✅ APPROVE NURSE</button><button class="btn btn4" style="margin-top:6px" onclick="denyNurse('${n._id}')">❌ REJECT</button></div>`).join('')||'<p class="small">✅ No pending nurses.</p>';
+  let hApproved=approved.map(n=>`<div class="item" style="background:#f0fdf4">✅ <b>${n.name}</b> - ${n.service||''} - UGX ${n.price||0} - <b>APPROVED - Now visible to clients</b></div>`).join('');
+  let hRejected=rejected.map(n=>`<div class="item" style="background:#fef2f2">❌ <b>${n.name}</b> - REJECTED<br><button class="btn" style="background:#16a34a" onclick="approveNurse('${n._id}')">✅ APPROVE AGAIN</button></div>`).join('');
+  setHtml('adminNurseApproveBox',`<h3>⏳ Waiting Nurses (${pending.length})</h3>`+hPending+`<h3 style="margin-top:16px">✅ Approved Nurses - Moved Here (${approved.length})</h3>`+(hApproved||'<p class="small">No approved yet.</p>')+`<h3 style="margin-top:16px">❌ Rejected (${rejected.length})</h3>`+(hRejected||''));
   setHtml('approvalsNurseBox',document.getElementById('adminNurseApproveBox').innerHTML);
 }
-
-// ===== APPROVE / REJECT - SINGLE DEFINITION - THIS IS THE FIX =====
 window.approveNurse = async function(id){
-  try{
-    alert("Approving nurse...");
-    if(!id) return alert("No nurse ID");
+  try{ alert("Approving nurse...");
     await db.collection('nurses').doc(String(id)).update({status:'Approved',approved:true,approvedBy:currentAdmin||'SUPER',approvedAt:Date.now()});
-    alert("✅ Nurse APPROVED - Now visible to clients");
-  }catch(e){ alert("Approve failed: " + e.message); console.log(e); }
+    alert("✅ Nurse APPROVED - Moved to Approved");
+  }catch(e){ alert("Approve failed: " + e.message); }
 };
 window.denyNurse = async function(id){
-  try{
-    if(!confirm("Reject this nurse?")) return;
+  try{ if(!confirm("Reject this nurse?")) return;
     await db.collection('nurses').doc(String(id)).update({status:'Rejected',approved:false,rejectedBy:currentAdmin||'SUPER',rejectedAt:Date.now()});
-    alert("❌ Nurse REJECTED");
+    alert("❌ Nurse REJECTED - Moved to Rejected");
   }catch(e){ alert("Reject failed: " + e.message); }
 };
 window.rejectNurse = window.denyNurse;
 window.approveBooking = async function(id){
-  try{
-    alert("Approving booking...");
+  try{ alert("Approving booking...");
     let b=allBookings.find(x=>x._id===id);
     await db.collection('bookings').doc(String(id)).update({status:'Approved',approved:true,approvedBy:currentAdmin||'SUPER',approvedAt:Date.now()});
     if(b && b.nursePhone){
-      let q=await db.collection('nurses').where('phone','==',b.nursePhone).get(); q.forEach(async doc=>{let n=doc.data(); await db.collection('nurses').doc(doc.id).update({wallet:(n.wallet||0)+(b.nurseShare||0),earned:(n.earned||0)+(b.nurseShare||0)})});
+      let q=await db.collection('nurses').where('phone','==',b.nursePhone).get(); q.forEach(async doc=>{let n=doc.data(); await db.collection('nurses').doc(doc.id).update({wallet:(n.wallet||0)+(b.nurseShare||Math.round((b.amount||0)*0.8)),earned:(n.earned||0)+(b.nurseShare||Math.round((b.amount||0)*0.8))})});
       let uq=await db.collection('users').where('phone','==',b.nursePhone).get(); uq.forEach(async doc=>{let u=doc.data(); await db.collection('users').doc(doc.id).update({wallet:(u.wallet||0)+(b.nurseShare||0),earned:(u.earned||0)+(b.nurseShare||0),balance:(u.balance||0)+(b.nurseShare||0)})});
     }
-    alert("✅ Booking APPROVED - Nurse wallet credited");
+    alert("✅ Booking APPROVED - Moved to Approved");
   }catch(e){ alert("Approve booking failed: " + e.message); }
 };
 window.denyBooking = async function(id){
-  try{
-    if(!confirm("Deny this booking?")) return;
+  try{ if(!confirm("Deny this booking?")) return;
     await db.collection('bookings').doc(String(id)).update({status:'Denied',denied:true});
     alert("❌ Booking DENIED");
   }catch(e){ alert("Deny failed: " + e.message); }
 };
 window.rejectBooking = window.denyBooking;
 window.approvePayment = async function(id,amt,phone){
-  try{
-    await db.collection('payments').doc(String(id)).update({status:'Approved - SUPER'});
+  try{ await db.collection('payments').doc(String(id)).update({status:'Approved - SUPER'});
     if(phone && amt){ let q=await db.collection('users').where('phone','==',phone).get(); q.forEach(async doc=>{let u=doc.data(); await db.collection('users').doc(doc.id).update({balance:(u.balance||0)+Number(amt)})}); }
     alert("✅ Payment Approved - Balance added"); loadPayApprovals();
   }catch(e){ alert("Payment approve failed: " + e.message); }
@@ -257,10 +263,9 @@ window.denyPayment = async function(id){
 window.approveWithdraw = async function(id,amt,phone){
   try{ await db.collection('withdrawals').doc(String(id)).update({status:'Approved - SUPER'}); if(phone){ let q=await db.collection('users').where('phone','==',phone).get(); q.forEach(async doc=>{let u=doc.data(); await db.collection('users').doc(doc.id).update({balance:Math.max(0,(u.balance||0)-Number(amt))})}); } alert("✅ Withdraw Approved"); loadPayApprovals(); }catch(e){ alert(e.message); }
 };
-
 async function loadPayApprovals(){
   if(currentAdmin!=='SUPER'){setHtml('adminPayApproveBox','Only SUPER can approve payments');return;}
-  let s=await db.collection('payments').where('status','==','Pending - SUPER to Approve').get();let h='';s.forEach(d=>{let p=d.data();h+=`<div class="item">${p.name} - UGX ${p.amt} - ${p.paymentMethod} - Tx: ${p.tx||p.stripeId||''}<br><button class="btn" style="background:#16a34a" onclick="approvePayment('${d.id}',${p.amt},'${p.phone}')">✅ APPROVE - ADD MONEY</button><button class="btn btn4" style="margin-top:6px" onclick="denyPayment('${d.id}')">❌ DENY</button></div>`});
+  let s=await db.collection('payments').where('status','==','Pending - SUPER to Approve').get();let h='';s.forEach(d=>{let p=d.data();h+=`<div class="item">${p.name||p.phone||'Guest'} - UGX ${p.amt} - ${p.paymentMethod} - Tx: ${p.tx||p.stripeId||''}<br><button class="btn" style="background:#16a34a" onclick="approvePayment('${d.id}',${p.amt},'${p.phone}')">✅ APPROVE - ADD MONEY</button><button class="btn btn4" style="margin-top:6px" onclick="denyPayment('${d.id}')">❌ DENY</button></div>`});
   let w=await db.collection('withdrawals').where('status','==','Pending - SUPER to Approve').get();w.forEach(d=>{let x=d.data();h+=`<div class="item">WITHDRAW: ${x.name} - UGX ${x.amt} - ${x.method} - ${x.moMo||''}<br><button class="btn btn3" onclick="approveWithdraw('${d.id}',${x.amt},'${x.phone}')">✅ APPROVE WITHDRAW</button></div>`});
   setHtml('adminPayApproveBox',h||'No pending payments');
 }
