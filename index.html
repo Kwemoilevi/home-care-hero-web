@@ -3,20 +3,19 @@
 <title>Home Care Hero - Book A Nurse</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://js.stripe.com/v3/"></script>
-<style>*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f1f5f9;padding-bottom:90px}header{background:#0f766e;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:#fff;padding:8px;position:sticky;top:70px;z-index:9}nav button{border:0;background:#e2e8f0;padding:8px 12px;border-radius:20px;font-weight:700;cursor:pointer}.card{background:#fff;margin:12px;padding:16px;border-radius:14px;box-shadow:0 2px 8px #0001}h2{margin:0 0 10px}input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}.btn{width:100%;padding:14px;border:0;border-radius:12px;background:#0f766e;color:#fff;font-weight:800;cursor:pointer}.btn2{background:#2563eb}.btn3{background:#f59e0b;color:#111}.btn4{background:#dc2626}.hidden{display:none!important}.badge{display:inline-block;background:#dcfce7;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}.badgeP{display:inline-block;background:#fef3c7;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}.item{border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin:8px 0}.small{font-size:14px;color:#475569}.msg{background:#fef3c7;padding:10px;border-radius:10px;margin-top:8px;font-weight:700}#authPage{position:fixed;inset:0;background:#0f766e;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}.gateBox{background:#fff;width:100%;max-width:430px;padding:20px;border-radius:16px}#adminGateModal{position:fixed;inset:0;background:#0f766e;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px}.bottom-admin{position:fixed;bottom:4px;left:0;right:0;text-align:center;z-index:200}.bottom-admin button{border:0;background:transparent;color:#cbd5e1;opacity:.22;font-size:10px;padding:10px 20px;letter-spacing:3px;cursor:pointer}.workspace{display:flex;gap:12px}.aside{width:220px;min-width:220px;background:#0f766e;color:#fff;border-radius:14px;padding:14px}.aside button{width:100%;padding:10px;margin:5px 0;border:0;border-radius:10px;background:#fff;color:#0f766e;font-weight:800;cursor:pointer;text-align:left}.splitBox{background:#eff6ff;border:2px solid #2563eb;border-radius:14px;padding:12px;margin:10px 0}.pctBox{background:#f0fdfa;border:2px solid #0f766e;border-radius:14px;padding:12px;margin:10px 0}.resetBox{background:#fff7ed;border:3px solid #f59e0b;border-radius:12px;padding:12px;margin-top:12px}.realBox{background:#f0fdf4;border:3px solid #16a34a;border-radius:14px;padding:12px;margin:10px 0}.fakeBox{background:#fef2f2;border:2px dashed #dc2626;border-radius:12px;padding:12px;margin:10px 0}.momoBox{background:#ffcc00;border:3px solid #111;border-radius:14px;padding:12px;margin:10px 0;color:#111}.cfgBox{background:#eff6ff;border:3px solid #2563eb;border-radius:14px;padding:12px;margin:10px 0}#whoPopup{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px}.whoCard{background:#fff;width:100%;max-width:400px;padding:22px;border-radius:18px;text-align:center}#alarmBanner{position:fixed;top:0;left:0;right:0;background:#dc2626;color:#fff;z-index:5000;padding:14px;text-align:center;font-weight:800;display:none;animation:flashAlarm 0.6s infinite}@keyframes flashAlarm{0%{background:#dc2626}50%{background:#7f1d1d}100%{background:#dc2626}}.alarmOn{animation:flashAlarm 0.6s infinite}img.nursePic{width:100%;height:180px;object-fit:cover;border-radius:12px}@media(max-width:700px){.workspace{flex-direction:column}.aside{width:100%;min-width:0}}</style></head><body>
+<style>*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f1f5f9;padding-bottom:90px}header{background:#0f766e;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:#fff;padding:8px;position:sticky;top:70px;z-index:9}nav button{border:0;background:#e2e8f0;padding:8px 12px;border-radius:20px;font-weight:700;cursor:pointer}.card{background:#fff;margin:12px;padding:16px;border-radius:14px;box-shadow:0 2px 8px #0001}h2{margin:0 0 10px}input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}.btn{width:100%;padding:14px;border:0;border-radius:12px;background:#0f766e;color:#fff;font-weight:800;cursor:pointer}.btn2{background:#2563eb}.btn3{background:#f59e0b;color:#111}.btn4{background:#dc2626}.hidden{display:none!important}.badge{display:inline-block;background:#dcfce7;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}.badgeP{display:inline-block;background:#fef3c7;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}.item{border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin:8px 0}.small{font-size:14px;color:#475569}.msg{background:#fef3c7;padding:10px;border-radius:10px;margin-top:8px;font-weight:700}#authPage{position:fixed;inset:0;background:#0f766e;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}.gateBox{background:#fff;width:100%;max-width:430px;padding:20px;border-radius:16px}#adminGateModal{position:fixed;inset:0;background:#0f766e;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px}.bottom-admin{position:fixed;bottom:4px;left:0;right:0;text-align:center;z-index:200}.bottom-admin button{border:0;background:transparent;color:#cbd5e1;opacity:.22;font-size:10px;padding:10px 20px;letter-spacing:3px;cursor:pointer}.workspace{display:flex;gap:12px}.aside{width:220px;min-width:220px;background:#0f766e;color:#fff;border-radius:14px;padding:14px}.aside button{width:100%;padding:10px;margin:5px 0;border:0;border-radius:10px;background:#fff;color:#0f766e;font-weight:800;cursor:pointer;text-align:left}.splitBox{background:#eff6ff;border:2px solid #2563eb;border-radius:14px;padding:12px;margin:10px 0}.pctBox{background:#f0fdfa;border:2px solid #0f766e;border-radius:14px;padding:12px;margin:10px 0}.resetBox{background:#fff7ed;border:3px solid #f59e0b;border-radius:12px;padding:12px;margin-top:12px}.realBox{background:#f0fdf4;border:3px solid #16a34a;border-radius:14px;padding:12px;margin:10px 0}.fakeBox{background:#fef2f2;border:2px dashed #dc2626;border-radius:12px;padding:12px;margin:10px 0}.momoBox{background:#ffcc00;border:3px solid #111;border-radius:14px;padding:12px;margin:10px 0;color:#111}.cfgBox{background:#eff6ff;border:3px solid #2563eb;border-radius:14px;padding:12px;margin:10px 0}.truthBox{background:#fff;border:3px solid #111;border-radius:14px;padding:12px;margin:10px 0}#whoPopup{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px}.whoCard{background:#fff;width:100%;max-width:400px;padding:22px;border-radius:18px;text-align:center}#alarmBanner{position:fixed;top:0;left:0;right:0;background:#dc2626;color:#fff;z-index:5000;padding:14px;text-align:center;font-weight:800;display:none;animation:flashAlarm 0.6s infinite}@keyframes flashAlarm{0%{background:#dc2626}50%{background:#7f1d1d}100%{background:#dc2626}}.alarmOn{animation:flashAlarm 0.6s infinite}img.nursePic{width:100%;height:180px;object-fit:cover;border-radius:12px}@media(max-width:700px){.workspace{flex-direction:column}.aside{width:100%;min-width:0}}</style></head><body>
 
 <div id="alarmBanner">🔔🔔 NEW ORDER! TAP TO STOP ALARM <button onclick="stopAlarm()" style="background:#fff;color:#dc2626;border:0;padding:10px 18px;border-radius:10px;font-weight:800;margin-left:8px">STOP ALARM</button></div>
 
-<div id="whoPopup"><div class="whoCard"><h2>🏠 Home Care Hero</h2><p><b>Who are you?</b><br><span class="small">Pick one to continue</span></p><button class="btn" style="padding:18px;font-size:18px" onclick="chooseWho('CLIENT')">🧑‍🦱 I AM A CLIENT<br><span style="font-size:13px;font-weight:400">I want to book a nurse</span></button><button class="btn btn2" style="padding:18px;font-size:18px;margin-top:12px" onclick="chooseWho('NURSE')">👩‍⚕️ I WANT WORK - NURSE<br><span style="font-size:13px;font-weight:400">I want a nursing job</span></button><p class="small" style="margin-top:12px">You picked: <b id="whoPickedLabel">None yet</b></p></div></div>
+<div id="whoPopup"><div class="whoCard"><h2>🏠 Home Care Hero</h2><p><b>Who are you?</b></p><button class="btn" style="padding:18px;font-size:18px" onclick="chooseWho('CLIENT')">🧑‍🦱 I AM A CLIENT<br><span style="font-size:13px;font-weight:400">I want to book a nurse</span></button><button class="btn btn2" style="padding:18px;font-size:18px;margin-top:12px" onclick="chooseWho('NURSE')">👩‍⚕️ I WANT WORK - NURSE<br><span style="font-size:13px;font-weight:400">I want a nursing job</span></button><p class="small">You picked: <b id="whoPickedLabel">None yet</b></p></div></div>
 
 <div id="authPage"><div class="gateBox" style="text-align:center">
-<h2>🏠 Home Care Hero</h2><p class="small">Trusted Nurses To Your Home<br><b>Easy - 3 steps only</b></p>
+<h2>🏠 Home Care Hero</h2><p class="small">Trusted Nurses To Your Home</p>
 <div style="text-align:left"><p><b>1. Create account with phone<br>2. Deposit money<br>3. Book a nurse</b></p>
 <p><b>You are: <span id="whoLabelTop">CLIENT</span></b> <a href="#" onclick="showWhoPopup();return false;">Change</a></p>
 <div id="createForm" style="text-align:left"><input id="authName" placeholder="Your Full Name"><input id="authPhone" placeholder="Your Phone - e.g. 0771218437"><input id="authPass" type="password" placeholder="Make a Password"><input id="authPass2" type="password" placeholder="Type Password Again"><button class="btn" onclick="createAccount()">✅ CREATE MY ACCOUNT</button><p class="small" style="text-align:center">Already have account?</p><button class="btn btn2" onclick="switchAuth('login')">🔐 I HAVE ACCOUNT - LOGIN</button></div>
 <div id="loginForm" class="hidden" style="text-align:left"><p><b>Welcome back!</b></p><input id="loginPhone" placeholder="Your Phone"><input id="loginPass" type="password" placeholder="Your Password"><button class="btn btn2" onclick="loginAccount()">🔐 LOGIN - ENTER APP</button><button class="btn" style="background:#e2e8f0;color:#111;margin-top:8px" onclick="switchAuth('create')">Back To Create Account</button></div>
-<div class="resetBox"><p style="margin:0;text-align:center;font-size:18px"><b>🔄 Forgot Password? RESET HERE</b></p><p class="small" style="text-align:center">Always here - under Login. Type phone + NEW password 2x, tap Reset.</p><input id="resetPhone" placeholder="Your Phone for Reset - e.g. 0771218437"><input id="resetNewPass" type="password" placeholder="Type NEW Password"><input id="resetNewPass2" type="password" placeholder="Type NEW Password Again"><button class="btn btn3" style="border:3px solid #111" onclick="resetUserPassword()">🔄 RESET MY PASSWORD - TAP HERE</button><p id="resetMsg" class="msg" style="display:none"></p></div>
+<div class="resetBox"><p style="margin:0;text-align:center;font-size:18px"><b>🔄 Forgot Password? RESET HERE</b></p><input id="resetPhone" placeholder="Your Phone for Reset"><input id="resetNewPass" type="password" placeholder="Type NEW Password"><input id="resetNewPass2" type="password" placeholder="Type NEW Password Again"><button class="btn btn3" style="border:3px solid #111" onclick="resetUserPassword()">🔄 RESET MY PASSWORD - TAP HERE</button><p id="resetMsg" class="msg" style="display:none"></p></div>
 <p id="authMsg" class="msg" style="display:none"></p><p class="small">No email needed. Phone only. Easy.</p></div></div></div>
 
 <header><h1 style="margin:0;font-size:22px">🏠 Home Care Hero</h1><p style="margin:4px 0 0">Trusted Nurses To Your Home</p></header>
@@ -24,7 +23,7 @@
 
 <nav><button onclick="show('home',this)">🏠 Home</button><button onclick="show('book',this)">📝 Book</button><button onclick="show('wallet',this)">💰 Pay / Wallet</button><button onclick="show('nurse',this)">👩‍⚕️ Nurse Job</button><button onclick="show('myAccount',this)">👤 My Account</button><button onclick="show('track',this)">📍 Track</button><button onclick="show('pharmacy',this)">💊 Pharmacy</button><button onclick="show('rate',this)">⭐ Rate Us</button><button onclick="show('admin',this)" id="navAdmin" class="hidden">⚡ Workspace</button><button onclick="show('approvals',this)" id="navApprovals" class="hidden">✅ Approvals</button></nav>
 
-<div id="home" class="card"><h2>Hello, <span id="homeName">Guest</span> 👋</h2><div class="pctBox"><b>Do it in order:</b><br>1 - Pay first<br>2 - Book a nurse<br>3 - Confirm - Say nurse is done</div>
+<div id="home" class="card"><h2>Hello, <span id="homeName">Guest</span> 👋</h2><div class="pctBox"><b>Do it in order:</b><br>1 - Pay first<br>2 - Book a nurse<br>3 - Confirm</div>
 <button class="btn btn2" onclick="show('wallet')">1. PAY FIRST - TAP HERE</button><button class="btn" style="margin-top:8px" onclick="show('book')">2. BOOK A NURSE - TAP HERE</button><button class="btn btn3" style="margin-top:8px" onclick="show('track')">3. TRACK NURSE - GPS</button>
 <h3>Our Services</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="item">General Nursing</div><div class="item">Elderly Care</div><div class="item">Post-Surgery</div><div class="item">Physiotherapy</div><div class="item">Wound Care</div><div class="item">Broken Bones</div></div>
 <h3>⭐ What People Say</h3><div id="ratingsBox"><p class="small">No ratings yet.</p></div>
@@ -33,17 +32,15 @@
 <div id="book" class="card hidden"><h2>📝 Book A Nurse</h2><div style="background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;padding:12px"><b>First pay, then book.</b><br>Your Balance: <b id="bookDeposit">UGX 0</b></div>
 <button class="btn btn2" onclick="show('wallet')">GO TO PAY - Deposit</button><input id="bookName" placeholder="Your Name"><input id="bookPhone" placeholder="Your Phone"><input id="bookLocation" placeholder="Where are you? e.g. Kampala, Ntinda"><input id="bookAmount" type="number" placeholder="Amount e.g. 50000"><input id="bookNursePhone" placeholder="Nurse Phone (if you know one)"><select id="bookService"><option>General Nursing</option><option>Elderly Care</option><option>Post-Surgery</option><option>Physiotherapy</option><option>Wound Care</option><option>Broken Bones</option></select><input id="bookTime" placeholder="When? e.g. Tomorrow 10am"><textarea id="bookNotes" placeholder="What help do you need?"></textarea><input id="bookClientLat" placeholder="Your GPS Lat"><input id="bookLng" placeholder="Your GPS Lng"><button class="btn" onclick="getMyLocationForBooking()">📍 Get My GPS</button><button class="btn" style="background:#16a34a" onclick="saveBooking()">📝 BOOK NOW</button><p id="bookMsg" class="msg" style="display:none"></p><h3>📋 My Bookings</h3><div id="bookingsList"></div></div>
 
-<div id="wallet" class="card hidden"><h2>💰 Pay / Wallet</h2><p>You: <b id="walletUser">Guest</b> | Balance: <b id="bal">UGX 0</b></p>
+<div id="wallet" class="card hidden"><h2>💰 Pay / Wallet - REAL ONLY</h2><p>You: <b id="walletUser">Guest</b> | Balance: <b id="bal">UGX 0</b></p>
+<div class="truthBox"><b>TRUTH - READ THIS:</b><br>App does NOT send money by itself.<br>APPROVED = only approved in Firebase, NOT SENT.<br>SENT = you dialled MoMo + entered PIN + got MTN SMS + typed MTN code here.<br>Only SENT-CONFIRMED counts as Withdrawn.</div>
 <div id="walletConfigBox" class="cfgBox"></div>
-<div class="realBox"><b>💰 REAL Money = Only Approved Payments in Firebase > payments</b></div>
-<h3>Deposit - From Firebase Config</h3><a id="pesapalLinkBtn" href="https://store.pesapal.com/homecareheropayment" target="_blank"><button class="btn btn2">PAY WITH PESAPAL - TAP HERE</button></a>
-<p class="small" id="depositInfo">Min Deposit: 1000 | Pay to MoMo: 0771218437</p>
-<h3 style="margin-top:14px">Pay With Card - Stripe (TEST MODE)</h3><input id="stripeAmt" type="number" placeholder="Amount e.g. 50000"><input id="stripeEmail" placeholder="Email for receipt (optional)"><div id="card-element" style="border:1px solid #cbd5e1;padding:12px;border-radius:10px"></div><p id="card-errors" style="color:#dc2626"></p><button class="btn" style="background:#635bff" id="stripePayBtn" onclick="payWithStripe()">PAY WITH CARD NOW</button><p class="small">Test Card: 4242 4242 4242 4242 = TEST ONLY</p>
-<input id="depAmt" type="number" placeholder="Amount you paid"><select id="depMethod"><option>Pesapal</option><option>Stripe</option><option>MTN MoMo</option><option>Airtel Money</option></select><input id="depTx" placeholder="Transaction ID / Code"><button class="btn" onclick="realDeposit()">✅ I HAVE PAID - ADD MY MONEY</button><p id="depMsg" class="msg" style="display:none"></p>
-<h3>💸 WITHDRAW CASH - From Firebase Config</h3><div class="momoBox"><b>📱 HOW TO SEND MONEY TO PHONE:</b><br>1. Tap ASK > Tap APPROVE WITHDRAW<br>2. Tap <b>SEND VIA MOMO NOW</b> - Dialer opens with number + amount<br>3. Tap Call, enter MoMo PIN - Money sent!</div><p class="small" id="withdrawInfo">Min Withdraw: 1000 | Max Withdraw: 500000</p><input id="withAmt" type="number" placeholder="Amount"><input id="withPhone" placeholder="Your MoMo Number"><select id="withMethod"><option>MTN MoMo</option><option>Airtel Money</option><option>Bank Transfer</option><option>Stripe Payout</option></select><button class="btn btn3" onclick="requestWithdraw()">💸 WITHDRAW CASH</button><p id="withMsg" class="msg" style="display:none"></p><h3>📋 My Withdraw History - Firebase > withdrawals</h3><div id="myWithdrawList"></div></div>
+<h3>Deposit - REAL</h3><a id="pesapalLinkBtn" href="https://store.pesapal.com/homecareheropayment" target="_blank"><button class="btn btn2">PAY WITH PESAPAL - TAP HERE - REAL MONEY</button></a>
+<p class="small" id="depositInfo">Min Deposit: 1000</p>
+<input id="depAmt" type="number" placeholder="Amount you paid"><select id="depMethod"><option>Pesapal</option><option>MTN MoMo</option><option>Airtel Money</option></select><input id="depTx" placeholder="Transaction ID / Code from SMS - MUST"><button class="btn" onclick="realDeposit()">✅ I HAVE PAID - ADD MY MONEY</button><p id="depMsg" class="msg" style="display:none"></p>
+<h3>💸 WITHDRAW CASH - REAL</h3><div class="momoBox"><b>📱 REAL STEPS:</b><br>1. ASK > 2. APPROVE (NOT SENT YET) > 3. SEND VIA MOMO (dialer opens) > 4. Enter PIN > 5. Check MTN SMS > 6. Tap CONFIRM I GOT SMS + type MTN code</div><p class="small" id="withdrawInfo">Min Withdraw: 1000</p><input id="withAmt" type="number" placeholder="Amount"><input id="withPhone" placeholder="Your MoMo Number"><select id="withMethod"><option>MTN MoMo</option><option>Airtel Money</option><option>Bank Transfer</option></select><button class="btn btn3" onclick="requestWithdraw()">💸 WITHDRAW CASH</button><p id="withMsg" class="msg" style="display:none"></p><h3>📋 My Withdraw History - TRUTH</h3><div id="myWithdrawList"></div></div>
 
-<div id="nurse" class="card hidden"><h2>👩‍⚕️ Nurse Application - Photo MUST</h2><p class="small">Fill all. Photo is compulsory. You will appear only after JOY or SUPER approves you.</p>
-<input id="nurseName" placeholder="Your Full Name"><input id="nursePhone" placeholder="Your Phone"><input id="nurseService" placeholder="Service e.g. Elderly Care"><input id="nursePrice" type="number" placeholder="Your Price per Day UGX"><input id="nurseLocation" placeholder="Your Location"><textarea id="nurseBio" placeholder="Your Experience"></textarea>
+<div id="nurse" class="card hidden"><h2>👩‍⚕️ Nurse Application - Photo MUST</h2><input id="nurseName" placeholder="Your Full Name"><input id="nursePhone" placeholder="Your Phone"><input id="nurseService" placeholder="Service e.g. Elderly Care"><input id="nursePrice" type="number" placeholder="Your Price per Day UGX"><input id="nurseLocation" placeholder="Your Location"><textarea id="nurseBio" placeholder="Your Experience"></textarea>
 <p><b>Your Photo - MUST:</b></p><input id="nursePhoto" type="file" accept="image/*"><img id="nursePhotoPreview" class="hidden" style="width:110px;height:110px;object-fit:cover;border-radius:50%">
 <p class="small">Your Wallet: <b id="nurseWalletBal">UGX 0</b> • Total Earned: <b id="nurseEarned">UGX 0</b></p>
 <button class="btn" style="background:#16a34a" onclick="joinNurse()">✅ SEND MY APPLICATION</button><p id="nurseMsg" class="msg" style="display:none"></p>
@@ -56,15 +53,15 @@
 
 <div id="admin" class="card hidden"><div class="workspace"><div class="aside"><div>⚡ <span id="asideName">SUPER</span> Workspace</div><p class="small" style="color:#fff" id="asideDuty"></p><p class="small" style="color:#fff" id="asidePhone"></p>
 <button onclick="showAdminSection('dash')">📊 Dashboard</button><button onclick="showAdminSection('money')">💰 My Money</button><button id="btnApproveBookings" onclick="showAdminSection('approve')">✅ Approve Bookings - SUPER + JABETH</button><button id="btnApprovePayments" onclick="showAdminSection('payApprove')">💳 Approve Payments - SUPER For All</button><button id="btnApproveNurses" onclick="showAdminSection('nurses')">👩‍⚕️ Approve Nurses - JOY + SUPER</button><button onclick="showAdminSection('alarm')">🔔 Test Alarm</button><button onclick="showAdminSection('links')">🔗 My Share Links</button><button onclick="showAdminSection('withdraw')">💸 My Withdraw</button><button onclick="showAdminSection('config')">⚙️ Config Deposit & Withdraw - Firebase</button><button onclick="showAdminSection('password')">🔑 Change My Password</button><button onclick="showAdminSection('gps')">📍 Track All - GPS</button><button onclick="show('home')">Back To Home</button><button style="background:#dc2626;color:#fff" onclick="logoutUser()">Logout Admin</button></div>
-<div class="adminMain"><div id="adminDash"><h2>Dashboard - <span id="dashName">SUPER</span></h2><p class="small" id="dashPhone"></p><p class="small" id="dashRole"></p><div class="card" style="background:#eff6ff;border:2px solid #2563eb;margin:0"><h3 style="margin:0">👁️ App Viewers - LIVE</h3><p>People Visited App: <b id="viewerTotal">0</b></p><p class="small">Today: <b id="viewerToday">0</b> • This Week: <b id="viewerWeek">0</b> • This Month: <b id="viewerMonth">0</b></p><button class="btn btn2" onclick="loadViewerCount()">Refresh Viewers</button></div><div id="adminSplitBox" class="splitBox"></div><div id="adminMoneySummary"></div></div>
-<div id="adminMoney" class="hidden"><h2>💰 <span id="moneyTitle">My Money</span></h2><div style="background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;padding:12px"><b>🔧 FIX OLD DATA - Tap Once:</b><br><button class="btn btn2" onclick="fixOldData()">🔧 FIX OLD DATA - TAP ONCE</button><button class="btn btn3" style="margin-top:8px" onclick="cancelFakeWithdraws()">❌ CANCEL FAKE WITHDRAWS - Tap If You Never Got Money</button><p class="small" id="fixMsg"></p></div><div id="adminMoneyTable"></div><p class="small" id="moneyExplain"></p></div>
+<div class="adminMain"><div id="adminDash"><h2>Dashboard - <span id="dashName">SUPER</span></h2><p class="small" id="dashPhone"></p><p class="small" id="dashRole"></p><div class="card" style="background:#eff6ff;border:2px solid #2563eb;margin:0"><h3 style="margin:0">👁️ App Viewers</h3><p>People Visited App: <b id="viewerTotal">0</b></p><p class="small">Today: <b id="viewerToday">0</b> • This Week: <b id="viewerWeek">0</b> • This Month: <b id="viewerMonth">0</b></p><button class="btn btn2" onclick="loadViewerCount()">Refresh Viewers</button></div><div id="adminSplitBox" class="splitBox"></div><div id="adminMoneySummary"></div></div>
+<div id="adminMoney" class="hidden"><h2>💰 <span id="moneyTitle">My Money</span></h2><div class="truthBox"><b>TRUTH:</b> Withdrawn = Only SENT-CONFIRMED with MTN code. Approved but not sent = <b>NOT counted</b>.</div><div style="background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;padding:12px"><b>🔧 FIX OLD DATA - DO THIS FIRST:</b><br><button class="btn btn2" onclick="fixOldData()">🔧 FIX OLD PAYMENTS</button><button class="btn btn3" style="margin-top:8px" onclick="cancelFakeWithdraws()">❌ CANCEL FAKE WITHDRAWS - Never Got Money</button><button class="btn" style="background:#111;margin-top:8px" onclick="fixUndefinedWithdraws()">🧹 FIX UGX UNDEFINED</button><p class="small" id="fixMsg"></p></div><div id="adminMoneyTable"></div><p class="small" id="moneyExplain"></p></div>
 <div id="adminApprove" class="hidden"><h2>✅ Approve Bookings - SUPER + JABETH</h2><div id="adminApproveBox"></div></div>
-<div id="adminPayApprove" class="hidden"><h2>💳 Approve Payments - SUPER For All</h2><p class="small">After you tap APPROVE WITHDRAW, tap <b>SEND VIA MOMO NOW</b> - dialer opens, enter PIN, money sent.</p><button class="btn btn2" onclick="loadPayApprovals()">🔄 Refresh Payments</button><div id="adminPayApproveBox"></div></div>
+<div id="adminPayApprove" class="hidden"><h2>💳 Approve Payments - SUPER For All</h2><p class="small">Approved = NOT sent. Sent = after MoMo dialer + PIN + MTN SMS + Confirm.</p><button class="btn btn2" onclick="loadPayApprovals()">🔄 Refresh Payments</button><div id="adminPayApproveBox"></div></div>
 <div id="adminNursesSec" class="hidden"><h2>👩‍⚕️ Approve Nurses - JOY + SUPER ONLY</h2><div id="adminNurseApproveBox"></div></div>
-<div id="adminAlarm" class="hidden"><h2>🔔 Test Alarm - RELIABLE</h2><div style="background:#fef2f2;border:3px solid #dc2626;border-radius:14px;padding:14px"><p class="small">New alarm = loud siren + vibrate + flashing + notification, loops until you tap STOP.<br><b>Keep this tab OPEN for auto-alarm.</b></p><p>Alarm Status: <b id="alarmStatusLabel">OFF - Tap Turn On</b></p><button class="btn btn2" onclick="enableAlarm()">🔔 Turn On Alarm + Allow Notifications</button><button class="btn btn3" style="margin-top:8px" onclick="testAlarm()">🔊 TEST LOUD SIREN - 10 SECONDS</button><button class="btn" style="background:#16a34a;margin-top:8px" onclick="testAlarmApprove()">✅ TEST ALARM APPROVE</button><button class="btn btn4" style="margin-top:8px" onclick="stopAlarm()">🛑 STOP ALARM</button><p id="alarmApproveMsg" class="small">Status: Waiting...</p></div></div>
+<div id="adminAlarm" class="hidden"><h2>🔔 Test Alarm</h2><div style="background:#fef2f2;border:3px solid #dc2626;border-radius:14px;padding:14px"><p>Alarm Status: <b id="alarmStatusLabel">OFF - Tap Turn On</b></p><button class="btn btn2" onclick="enableAlarm()">🔔 Turn On Alarm + Allow Notifications</button><button class="btn btn3" style="margin-top:8px" onclick="testAlarm()">🔊 TEST LOUD SIREN - 10 SECONDS</button><button class="btn" style="background:#16a34a;margin-top:8px" onclick="testAlarmApprove()">✅ TEST ALARM APPROVE</button><button class="btn btn4" style="margin-top:8px" onclick="stopAlarm()">🛑 STOP ALARM</button><p id="alarmApproveMsg" class="small">Status: Waiting...</p></div></div>
 <div id="adminLinks" class="hidden"><h2>🔗 My Share Links</h2><p class="small" id="linksRoleTitle">SUPER</p><div id="adminShareLinks"></div></div>
-<div id="adminWithdraw" class="hidden"><h2>💸 My Withdraw - <span id="withdrawRoleTitle">SUPER</span></h2><div class="momoBox"><b>📱 HOW TO SEND MONEY TO PHONE:</b><br>1. Type amount + MoMo, tap ASK<br>2. Go to Approve Payments > Tap APPROVE WITHDRAW<br>3. Tap <b>SEND VIA MOMO NOW</b> > Tap Call > Enter PIN</div><div id="adminWithdrawConfigBox" class="small"></div><input id="adminWithAmt" type="number" placeholder="Amount"><input id="adminWithPhone" placeholder="Your MoMo"><select id="adminWithMethod"><option>MTN MoMo</option><option>Airtel Money</option><option>Bank Transfer</option><option>Stripe Payout</option></select><button class="btn btn2" onclick="requestWithdrawAdmin(event)">ASK TO TAKE MONEY OUT</button><p id="adminWithMsg" class="msg" style="display:none"></p><h3>📋 My Withdraw History - Firebase > withdrawals</h3><div id="adminWithdrawList"></div></div>
-<div id="adminConfig" class="hidden"><h2>⚙️ Config Deposit & Withdraw - Saved in Firebase</h2><p class="small">This saves to Firebase > settings > payment_config. Change here, all phones update. No code paste needed after this.</p><div class="cfgBox"><label>MoMo Pay Number (where clients send money)</label><input id="cfgMomoPay" placeholder="0771218437"><label>Pesapal Link</label><input id="cfgPesapal" placeholder="https://store.pesapal.com/homecareheropayment"><label>Min Deposit UGX</label><input id="cfgMinDep" type="number" placeholder="1000"><label>Min Withdraw UGX</label><input id="cfgMinWith" type="number" placeholder="1000"><label>Max Withdraw UGX</label><input id="cfgMaxWith" type="number" placeholder="500000"><label>Withdraw Fee % (0 = no fee)</label><input id="cfgFee" type="number" placeholder="0"><label>Deposit Methods (comma separated)</label><input id="cfgDepMethods" placeholder="Pesapal,Stripe,MTN MoMo,Airtel Money"><label>Withdraw Methods (comma separated)</label><input id="cfgWithMethods" placeholder="MTN MoMo,Airtel Money,Bank Transfer"><label><input type="checkbox" id="cfgDepOn" style="width:auto"> Deposit ON?</label><br><label><input type="checkbox" id="cfgWithOn" style="width:auto"> Withdraw ON?</label><br><label>Note to clients</label><textarea id="cfgNote" placeholder="Send money to 0771218437 then tap I HAVE PAID"></textarea><button class="btn" style="background:#16a34a" onclick="savePaymentConfig()">💾 SAVE CONFIG TO FIREBASE</button><p id="cfgMsg" class="msg" style="display:none"></p><button class="btn btn2" style="margin-top:8px" onclick="loadPaymentConfig()">🔄 Reload From Firebase</button><div class="small" id="cfgCurrent"></div></div></div>
+<div id="adminWithdraw" class="hidden"><h2>💸 My Withdraw - <span id="withdrawRoleTitle">SUPER</span></h2><div class="truthBox"><b>TRUTH STEPS:</b><br>ASK > APPROVE (not sent) > SEND VIA MOMO (dialer) > PIN > MTN SMS > CONFIRM I GOT SMS</div><div id="adminWithdrawConfigBox" class="small"></div><input id="adminWithAmt" type="number" placeholder="Amount"><input id="adminWithPhone" placeholder="Your MoMo"><select id="adminWithMethod"><option>MTN MoMo</option><option>Airtel Money</option><option>Bank Transfer</option></select><button class="btn btn2" onclick="requestWithdrawAdmin(event)">ASK TO TAKE MONEY OUT</button><p id="adminWithMsg" class="msg" style="display:none"></p><h3>📋 My Withdraw History - TRUTH</h3><div id="adminWithdrawList"></div></div>
+<div id="adminConfig" class="hidden"><h2>⚙️ Config Deposit & Withdraw - Saved in Firebase</h2><p class="small">Saves to Firebase > settings > payment_config</p><div class="cfgBox"><label>MoMo Pay Number</label><input id="cfgMomoPay" placeholder="0771218437"><label>Pesapal Link</label><input id="cfgPesapal" placeholder="https://store.pesapal.com/homecareheropayment"><label>Min Deposit UGX</label><input id="cfgMinDep" type="number" placeholder="1000"><label>Min Withdraw UGX</label><input id="cfgMinWith" type="number" placeholder="1000"><label>Max Withdraw UGX</label><input id="cfgMaxWith" type="number" placeholder="500000"><label>Withdraw Fee %</label><input id="cfgFee" type="number" placeholder="0"><label>Deposit Methods (comma)</label><input id="cfgDepMethods" placeholder="Pesapal,MTN MoMo,Airtel Money"><label>Withdraw Methods (comma)</label><input id="cfgWithMethods" placeholder="MTN MoMo,Airtel Money,Bank Transfer"><label><input type="checkbox" id="cfgDepOn" style="width:auto"> Deposit ON?</label><br><label><input type="checkbox" id="cfgWithOn" style="width:auto"> Withdraw ON?</label><br><label>Note to clients</label><textarea id="cfgNote" placeholder="Send money to 0771218437 then tap I HAVE PAID"></textarea><button class="btn" style="background:#16a34a" onclick="savePaymentConfig()">💾 SAVE CONFIG TO FIREBASE</button><p id="cfgMsg" class="msg" style="display:none"></p><button class="btn btn2" style="margin-top:8px" onclick="loadPaymentConfig()">🔄 Reload From Firebase</button><div class="small" id="cfgCurrent"></div></div></div>
 <div id="adminPassSec" class="hidden"><h2>🔑 Change My Password</h2><input id="newPassInput" type="password" placeholder="New Password"><input id="newPass2Input" type="password" placeholder="Confirm New Password"><button class="btn" style="background:#16a34a" onclick="changeAdminPassword()">CHANGE MY PASSWORD</button><p id="pwdMsg" class="msg" style="display:none"></p><button class="btn" style="background:#e2e8f0;color:#111;margin-top:8px" onclick="resetAdminPasswords()">🔄 Reset Admin Passwords</button></div>
 <div id="adminGpsSec" class="hidden"><h2>📍 Track All - GPS - Admins Only</h2><div id="adminGpsList"></div></div>
 </div></div></div>
@@ -81,41 +78,66 @@ function setHtml(id,h){try{var e=document.getElementById(id);if(e)e.innerHTML=h}
 function showMsg(id,txt){var e=document.getElementById(id);if(!e)return;e.style.display='block';e.textContent=txt;setTimeout(()=>e.style.display='none',6000)}
 const firebaseConfig={apiKey:"AIzaSyCjPdtPSwfey4H5hxw9xpd_71WIpVF4ne8",authDomain:"home-care-hero.firebaseapp.com",projectId:"home-care-hero",storageBucket:"home-care-hero.firebasestorage.app",messagingSenderId:"38632827016",appId:"1:38632827016:web:0ebcae8c98541d2fb3e573d",measurementId:"G-ZV0Q9NKR90"};
 firebase.initializeApp(firebaseConfig);const db=firebase.firestore();
-const STRIPE_PK="pk_test_51UbhqB58uL2N1MMsq3auvKJu1twys1Jv1VEnzPZ4KWY0GoeelpgNFFt1S0WqKy04IFuV1UaV4g0sM8U33Gy0X0QCuT0N";
-let stripe=null,cardElement=null;try{stripe=Stripe(STRIPE_PK)}catch(e){}
-function initStripeCard(){try{if(!stripe||cardElement)return;let el=document.getElementById('card-element');if(!el)return;cardElement=stripe.elements().create('card',{style:{base:{fontSize:'16px',color:'#111'}}});cardElement.mount('#card-element');cardElement.on('change',e=>{document.getElementById('card-errors').textContent=e.error?e.error.message:''})}catch(e){}}
 let tapCount=0,tapTimer=null,selectedAdmin=null;
 const GATE_CODE="HERO2026";
 const ADMIN_USERS={
-  SUPER:{phone:"0771218437",pass:"2215",name:"SUPER",duty:"Manages ALL - Payments, Bookings, Nurses, Links",canPayments:true,canBookings:true,canNurses:true,canClientLink:true,canNurseForm:true},
-  JOY:{phone:"0771218437",pass:"1111",name:"JOY CHELANGAT",duty:"Nurse Forms - Approves Nurses with SUPER",canPayments:false,canBookings:false,canNurses:true,canClientLink:false,canNurseForm:true},
-  JABETH:{phone:"0771218437",pass:"2222",name:"JABETH KIMTAI",duty:"Client Link Form - Manages Bookings with SUPER",canPayments:false,canBookings:true,canNurses:false,canClientLink:true,canNurseForm:false}
+  SUPER:{phone:"0771218437",pass:"2215",name:"SUPER",duty:"Manages ALL",canPayments:true,canBookings:true,canNurses:true,canClientLink:true,canNurseForm:true},
+  JOY:{phone:"0771218437",pass:"1111",name:"JOY CHELANGAT",duty:"Nurse Forms",canPayments:false,canBookings:false,canNurses:true,canClientLink:false,canNurseForm:true},
+  JABETH:{phone:"0771218437",pass:"2222",name:"JABETH KIMTAI",duty:"Client Link Form",canPayments:false,canBookings:true,canNurses:false,canClientLink:true,canNurseForm:false}
 };
-// ===== FIREBASE CONFIG: Deposit + Withdraw =====
-let payCfg={momoPay:"0771218437",pesapal:"https://store.pesapal.com/homecareheropayment",minDep:1000,minWith:1000,maxWith:500000,feePct:0,depMethods:"Pesapal,Stripe,MTN MoMo,Airtel Money",withMethods:"MTN MoMo,Airtel Money,Bank Transfer",depOn:true,withOn:true,note:"Send money to 0771218437 then tap I HAVE PAID"};
+// ===== TRUTH HELPERS =====
+function getAmt(w){ let a=Number(w.amt ?? w.amount ?? w.total ?? 0); return isNaN(a)?0:a; }
+function isPending(w){ return String(w.status||'').toLowerCase().startsWith('pending'); }
+function isApprovedNotSent(w){ return String(w.status||'')==='Approved - SUPER'; }
+function isDialled(w){ let s=String(w.status||''); return s.includes('MoMo Dialled'); }
+function isSentConfirmed(w){ let s=String(w.status||''); return s.includes('SENT - CONFIRMED'); }
+function truthLabel(w){
+  if(isSentConfirmed(w)) return '💰 SENT - CONFIRMED - Money left (MTN code: '+(w.momoCode||'none')+')';
+  if(isDialled(w)) return '📱 DIALLED - Waiting for PIN / SMS - NOT counted as sent yet';
+  if(isApprovedNotSent(w)) return '✅ APPROVED - NOT SENT YET - Tap SEND VIA MOMO';
+  if(isPending(w)) return '⏳ PENDING - Not approved, NOT sent';
+  if(String(w.status||'').toLowerCase().includes('cancel')) return '❌ CANCELLED - Never Received - NOT counted';
+  if(String(w.status||'').toLowerCase().includes('denied')) return '❌ DENIED - NOT counted';
+  return String(w.status||'Unknown')+' - NOT counted as sent';
+}
+function getWithdrawnFor(role){return allWithdrawals.filter(w=>isSentConfirmed(w) && (w.adminRole===role || (role==='SUPER'&&w.name==='SUPER') || (role==='JOY'&&w.name && w.name.includes('JOY')) || (role==='JABETH'&&w.name && w.name.includes('JABETH')))).reduce((a,w)=>a+getAmt(w),0);}
+async function fixUndefinedWithdraws(){
+  let count=0;
+  for(let w of allWithdrawals){
+    let a=getAmt(w);
+    if(!w.amt || a===0){ await db.collection('withdrawals').doc(w._id).update({status:'Cancelled - Bad Data - UGX undefined - Fixed', amt:0, fixedAt:Date.now()}); count++; }
+    else if(w.amt!==a){ await db.collection('withdrawals').doc(w._id).update({amt:a}); count++; }
+  }
+  alert('🧹 Fixed '+count+' bad withdraws. UGX undefined will be gone.');
+}
+async function confirmSent(wid){
+  let code=prompt("TRUTH CHECK:\n\nDid you get MTN SMS that money was sent?\n\nType the MTN Transaction Code from SMS:");
+  if(!code) return;
+  await db.collection('withdrawals').doc(String(wid)).update({status:'SENT - CONFIRMED - Money Sent', momoCode:code, confirmedAt:Date.now(), sentConfirmed:true});
+  alert('✅ CONFIRMED! Now this counts as Withdrawn.');
+}
+async function markNotReceived(wid){
+  if(!confirm("Mark as NOT RECEIVED? This will cancel it and it will NOT count as Withdrawn.")) return;
+  await db.collection('withdrawals').doc(String(wid)).update({status:'Cancelled - Never Received', cancelledAt:Date.now()});
+  alert('❌ Marked as Never Received. NOT counted.');
+}
+let payCfg={momoPay:"0771218437",pesapal:"https://store.pesapal.com/homecareheropayment",minDep:1000,minWith:1000,maxWith:500000,feePct:0,depMethods:"Pesapal,MTN MoMo,Airtel Money",withMethods:"MTN MoMo,Airtel Money,Bank Transfer",depOn:true,withOn:true,note:"Send money to 0771218437 then tap I HAVE PAID"};
 async function loadPaymentConfig(){
-  try{
-    let d=await db.collection('settings').doc('payment_config').get();
-    if(d.exists){ payCfg={...payCfg,...d.data()}; }
-    else { await db.collection('settings').doc('payment_config').set(payCfg); }
-    applyPaymentConfig();
-  }catch(e){ applyPaymentConfig(); }
+  try{ let d=await db.collection('settings').doc('payment_config').get(); if(d.exists){ payCfg={...payCfg,...d.data()}; } else { await db.collection('settings').doc('payment_config').set(payCfg); } applyPaymentConfig(); }catch(e){ applyPaymentConfig(); }
 }
 function applyPaymentConfig(){
   setTxt('depositInfo','Min Deposit: '+Number(payCfg.minDep||1000).toLocaleString()+' | Pay to MoMo: '+(payCfg.momoPay||'')+' | '+(payCfg.note||''));
-  setTxt('withdrawInfo','Min Withdraw: '+Number(payCfg.minWith||1000).toLocaleString()+' | Max Withdraw: '+Number(payCfg.maxWith||500000).toLocaleString()+' | Fee: '+(payCfg.feePct||0)+'% | Withdraw '+(payCfg.withOn?'ON':'OFF'));
+  setTxt('withdrawInfo','Min Withdraw: '+Number(payCfg.minWith||1000).toLocaleString()+' | Max Withdraw: '+Number(payCfg.maxWith||500000).toLocaleString()+' | Fee: '+(payCfg.feePct||0)+'%');
   let pb=document.getElementById('pesapalLinkBtn'); if(pb) pb.href=payCfg.pesapal||'https://store.pesapal.com/homecareheropayment';
-  // Fill config form if exists
   let setVal=(id,v)=>{let e=document.getElementById(id); if(e) e.value=v;};
   setVal('cfgMomoPay',payCfg.momoPay); setVal('cfgPesapal',payCfg.pesapal); setVal('cfgMinDep',payCfg.minDep); setVal('cfgMinWith',payCfg.minWith); setVal('cfgMaxWith',payCfg.maxWith); setVal('cfgFee',payCfg.feePct); setVal('cfgDepMethods',payCfg.depMethods); setVal('cfgWithMethods',payCfg.withMethods); setVal('cfgNote',payCfg.note);
   let de=document.getElementById('cfgDepOn'); if(de) de.checked=!!payCfg.depOn;
   let we=document.getElementById('cfgWithOn'); if(we) we.checked=!!payCfg.withOn;
-  // Update dropdowns from Firebase
   let depSel=document.getElementById('depMethod'); if(depSel && payCfg.depMethods) depSel.innerHTML=String(payCfg.depMethods).split(',').map(m=>`<option>${m.trim()}</option>`).join('');
   let withSel=document.getElementById('withMethod'); if(withSel && payCfg.withMethods) withSel.innerHTML=String(payCfg.withMethods).split(',').map(m=>`<option>${m.trim()}</option>`).join('');
   let awSel=document.getElementById('adminWithMethod'); if(awSel && payCfg.withMethods) awSel.innerHTML=String(payCfg.withMethods).split(',').map(m=>`<option>${m.trim()}</option>`).join('');
-  setHtml('walletConfigBox','<b>⚙️ Payment Config - From Firebase</b><br>Pay to: <b>'+(payCfg.momoPay||'')+'</b> | Min Dep: '+Number(payCfg.minDep||0).toLocaleString()+' | Min With: '+Number(payCfg.minWith||0).toLocaleString()+' | Max With: '+Number(payCfg.maxWith||0).toLocaleString()+' | Fee: '+(payCfg.feePct||0)+'%<br>Deposit: '+(payCfg.depOn?'✅ ON':'❌ OFF')+' | Withdraw: '+(payCfg.withOn?'✅ ON':'❌ OFF')+'<br><span class="small">'+(payCfg.note||'')+'</span>');
-  setHtml('adminWithdrawConfigBox','Config from Firebase: Min '+Number(payCfg.minWith||0).toLocaleString()+' | Max '+Number(payCfg.maxWith||0).toLocaleString()+' | Fee '+(payCfg.feePct||0)+'% | Withdraw '+(payCfg.withOn?'ON':'OFF'));
+  setHtml('walletConfigBox','<b>⚙️ Payment Config - From Firebase</b><br>Pay to: <b>'+(payCfg.momoPay||'')+'</b> | Min Dep: '+Number(payCfg.minDep||0).toLocaleString()+' | Min With: '+Number(payCfg.minWith||0).toLocaleString()+' | Max With: '+Number(payCfg.maxWith||0).toLocaleString()+' | Fee: '+(payCfg.feePct||0)+'%<br>Deposit: '+(payCfg.depOn?'✅ ON':'❌ OFF')+' | Withdraw: '+(payCfg.withOn?'✅ ON':'❌ OFF'));
+  setHtml('adminWithdrawConfigBox','Config from Firebase: Min '+Number(payCfg.minWith||0).toLocaleString()+' | Max '+Number(payCfg.maxWith||0).toLocaleString()+' | Fee '+(payCfg.feePct||0)+'%');
   setHtml('cfgCurrent','<b>Current in Firebase:</b><br>'+JSON.stringify(payCfg));
 }
 async function savePaymentConfig(){
@@ -123,10 +145,9 @@ async function savePaymentConfig(){
   let cfg={momoPay:document.getElementById('cfgMomoPay').value.trim(),pesapal:document.getElementById('cfgPesapal').value.trim(),minDep:Number(document.getElementById('cfgMinDep').value||1000),minWith:Number(document.getElementById('cfgMinWith').value||1000),maxWith:Number(document.getElementById('cfgMaxWith').value||500000),feePct:Number(document.getElementById('cfgFee').value||0),depMethods:document.getElementById('cfgDepMethods').value, withMethods:document.getElementById('cfgWithMethods').value, depOn:document.getElementById('cfgDepOn').checked, withOn:document.getElementById('cfgWithOn').checked, note:document.getElementById('cfgNote').value, updatedAt:Date.now(), updatedBy:'SUPER'};
   await db.collection('settings').doc('payment_config').set(cfg,{merge:true});
   payCfg={...payCfg,...cfg}; applyPaymentConfig();
-  showMsg('cfgMsg','✅ Saved to Firebase! All phones will use new config now.');
+  showMsg('cfgMsg','✅ Saved to Firebase!');
   alert('✅ Saved to Firebase > settings > payment_config');
 }
-// ===== SEND MONEY TO PHONE VIA MOMO USSD =====
 function cleanPhone(p){return String(p||'').replace(/\D/g,'').replace(/^256/,'0');}
 function sendViaMoMo(phone, amt, method){
   let clean=cleanPhone(phone); if(!clean||!amt) return alert('No phone / amount');
@@ -134,14 +155,14 @@ function sendViaMoMo(phone, amt, method){
   if(String(method||'').toLowerCase().includes('airtel')) code='*185*1*'+clean+'*'+amt+'#';
   else code='*165*1*'+clean+'*'+amt+'#';
   let ussd='tel:'+encodeURIComponent(code);
-  if(confirm('📱 SEND UGX '+amt+' to '+clean+' via '+(method||'MTN MoMo')+'?\n\nDialer will open: '+code+'\nTap CALL, then enter your MoMo PIN to send.')){
+  if(confirm('📱 SEND UGX '+amt+' to '+clean+' via '+(method||'MTN MoMo')+'?\n\nDialer will open: '+code+'\nTap CALL, then enter your MoMo PIN.\n\n⚠️ This does NOT confirm sending - you must tap CONFIRM I GOT SMS after.')){
     window.location.href=ussd;
     setTimeout(()=>{ alert('If dialer did not open, dial manually: '+code); },1500);
   }
 }
 function sendWithdrawViaMoMo(id, phone, amt, method){
   sendViaMoMo(phone, amt, method);
-  db.collection('withdrawals').doc(String(id)).update({momoDialled:true, momoDialledAt:Date.now(), status:'Approved - SUPER - MoMo Dialled'}).catch(()=>{});
+  db.collection('withdrawals').doc(String(id)).update({momoDialled:true, momoDialledAt:Date.now(), status:'Approved - SUPER - MoMo Dialled - NOT SENT YET'}).catch(()=>{});
 }
 let alarmEnabled=false, alarmPlaying=false, alarmCtx=null, alarmOsc=null, alarmGain=null, alarmTimer=null, alarmVibeTimer=null;
 let lastBookingCount=-1, lastPaymentCount=-1, lastNurseCount=-1;
@@ -149,100 +170,33 @@ function unlockAudio(){try{if(!alarmCtx){alarmCtx=new (window.AudioContext||wind
 function startSirenLoop(){
   if(alarmPlaying) return; unlockAudio(); if(!alarmCtx) return;
   alarmPlaying=true;
-  try{
-    alarmOsc=alarmCtx.createOscillator(); alarmGain=alarmCtx.createGain();
-    alarmOsc.type='sawtooth'; alarmOsc.frequency.setValueAtTime(880,alarmCtx.currentTime);
-    alarmGain.gain.setValueAtTime(0.25,alarmCtx.currentTime);
-    alarmOsc.connect(alarmGain); alarmGain.connect(alarmCtx.destination); alarmOsc.start();
-    let high=true;
-    alarmTimer=setInterval(()=>{if(!alarmOsc) return; high=!high; try{alarmOsc.frequency.setValueAtTime(high?880:440,alarmCtx.currentTime);}catch(e){}},400);
-  }catch(e){}
-  try{if(navigator.vibrate) alarmVibeTimer=setInterval(()=>navigator.vibrate([500,200,500,200]),1200);}
-  catch(e){}
-  document.body.classList.add('alarmOn');
-  let b=document.getElementById('alarmBanner'); if(b) b.style.display='block';
+  try{ alarmOsc=alarmCtx.createOscillator(); alarmGain=alarmCtx.createGain(); alarmOsc.type='sawtooth'; alarmOsc.frequency.setValueAtTime(880,alarmCtx.currentTime); alarmGain.gain.setValueAtTime(0.25,alarmCtx.currentTime); alarmOsc.connect(alarmGain); alarmGain.connect(alarmCtx.destination); alarmOsc.start(); let high=true; alarmTimer=setInterval(()=>{if(!alarmOsc) return; high=!high; try{alarmOsc.frequency.setValueAtTime(high?880:440,alarmCtx.currentTime);}catch(e){}},400); }catch(e){}
+  try{if(navigator.vibrate) alarmVibeTimer=setInterval(()=>navigator.vibrate([500,200,500,200]),1200);}catch(e){}
+  document.body.classList.add('alarmOn'); let b=document.getElementById('alarmBanner'); if(b) b.style.display='block';
 }
 function stopAlarm(){
-  alarmPlaying=false;
-  try{if(alarmTimer) clearInterval(alarmTimer);}catch(e){}
-  try{if(alarmVibeTimer) clearInterval(alarmVibeTimer);}catch(e){}
-  try{if(alarmOsc){alarmOsc.stop(); alarmOsc.disconnect();} if(alarmGain) alarmGain.disconnect();}catch(e){}
-  alarmOsc=null; alarmGain=null; alarmTimer=null;
-  try{if(navigator.vibrate) navigator.vibrate(0);}catch(e){}
-  document.body.classList.remove('alarmOn');
-  let b=document.getElementById('alarmBanner'); if(b) b.style.display='none';
-  setTxt('alarmStatusLabel','OFF - Alarm stopped');
+  alarmPlaying=false; try{if(alarmTimer) clearInterval(alarmTimer);}catch(e){} try{if(alarmVibeTimer) clearInterval(alarmVibeTimer);}catch(e){} try{if(alarmOsc){alarmOsc.stop(); alarmOsc.disconnect();} if(alarmGain) alarmGain.disconnect();}catch(e){} alarmOsc=null; alarmGain=null; alarmTimer=null; try{if(navigator.vibrate) navigator.vibrate(0);}catch(e){} document.body.classList.remove('alarmOn'); let b=document.getElementById('alarmBanner'); if(b) b.style.display='none'; setTxt('alarmStatusLabel','OFF - Alarm stopped');
 }
-function triggerAlarm(reason){
-  if(!alarmEnabled || !currentAdmin) return;
-  setTxt('alarmApproveMsg','Status: 🔔 ALARM! '+reason);
-  setTxt('alarmStatusLabel','🔔 RINGING - '+reason);
-  startSirenLoop();
-  try{if('Notification' in window && Notification.permission==='granted'){ new Notification('🏠 Home Care Hero - NEW ORDER!',{body:reason,requireInteraction:true}); }}catch(e){}
-  try{if(navigator.vibrate) navigator.vibrate([500,200,500,200,500]);}catch(e){}
-}
-async function enableAlarm(){
-  alarmEnabled=true; unlockAudio();
-  try{if('Notification' in window){ let p=await Notification.requestPermission(); if(p!=='granted') alert('Please Allow Notifications for alarm to work in background'); }}catch(e){}
-  setTxt('alarmStatusLabel','✅ ON - Alarm is armed. New Booking / Payment / Nurse will ring.');
-  setTxt('alarmApproveMsg','Status: Alarm ON - Waiting for new order...');
-  alert('✅ Alarm ON! Now keep this tab OPEN. Test it with TEST LOUD SIREN.');
-}
-function testAlarm(){
-  alarmEnabled=true; unlockAudio();
-  setTxt('alarmStatusLabel','🔔 TESTING SIREN - Tap STOP to stop');
-  startSirenLoop();
-  try{if('Notification' in window && Notification.permission==='granted'){ new Notification('🔔 Test Alarm',{body:'If you hear siren + vibrate, alarm works'}); }}catch(e){}
-  setTimeout(()=>{ if(alarmPlaying) { stopAlarm(); setTxt('alarmStatusLabel','✅ Test done - Siren worked. Tap Turn On to arm it.'); } },10000);
-}
-function testAlarmApprove(){setTxt('alarmApproveMsg','Status: APPROVED ✅ - Alarm test passed'); triggerAlarm('Test Approve - Manual trigger');}
-function checkAutoAlarm(){
-  if(!currentAdmin || !alarmEnabled) return;
-  if(lastBookingCount!==-1 && allBookings.length>lastBookingCount) triggerAlarm('New Booking! '+allBookings.length+' bookings');
-  if(lastPaymentCount!==-1 && allPayments.length>lastPaymentCount) triggerAlarm('New Payment! Check Approve Payments');
-  if(lastNurseCount!==-1 && allNurses.length>lastNurseCount) triggerAlarm('New Nurse Application!');
-  lastBookingCount=allBookings.length; lastPaymentCount=allPayments.length; lastNurseCount=allNurses.length;
-}
+function triggerAlarm(reason){ if(!alarmEnabled || !currentAdmin) return; setTxt('alarmApproveMsg','Status: 🔔 ALARM! '+reason); setTxt('alarmStatusLabel','🔔 RINGING - '+reason); startSirenLoop(); try{if('Notification' in window && Notification.permission==='granted'){ new Notification('🏠 Home Care Hero - NEW ORDER!',{body:reason,requireInteraction:true}); }}catch(e){} try{if(navigator.vibrate) navigator.vibrate([500,200,500,200,500]);}catch(e){} }
+async function enableAlarm(){ alarmEnabled=true; unlockAudio(); try{if('Notification' in window){ let p=await Notification.requestPermission(); if(p!=='granted') alert('Please Allow Notifications'); }}catch(e){} setTxt('alarmStatusLabel','✅ ON - Alarm is armed.'); setTxt('alarmApproveMsg','Status: Alarm ON - Waiting...'); alert('✅ Alarm ON! Keep this tab OPEN.'); }
+function testAlarm(){ alarmEnabled=true; unlockAudio(); setTxt('alarmStatusLabel','🔔 TESTING SIREN - Tap STOP to stop'); startSirenLoop(); setTimeout(()=>{ if(alarmPlaying) { stopAlarm(); setTxt('alarmStatusLabel','✅ Test done.'); } },10000); }
+function testAlarmApprove(){setTxt('alarmApproveMsg','Status: APPROVED ✅ - Alarm test passed'); triggerAlarm('Test Approve');}
+function checkAutoAlarm(){ if(!currentAdmin || !alarmEnabled) return; if(lastBookingCount!==-1 && allBookings.length>lastBookingCount) triggerAlarm('New Booking!'); if(lastPaymentCount!==-1 && allPayments.length>lastPaymentCount) triggerAlarm('New Payment!'); if(lastNurseCount!==-1 && allNurses.length>lastNurseCount) triggerAlarm('New Nurse!'); lastBookingCount=allBookings.length; lastPaymentCount=allPayments.length; lastNurseCount=allNurses.length; }
 document.addEventListener('click',unlockAudio,{once:false});
-async function fixOldData(){
-  if(!confirm("Fix old payments? This will mark your 2 old payments (2000 + 700) as Approved in Firebase so Real Money shows 2700.")) return;
-  let count=0;
-  for(let p of allPayments){
-    let s=String(p.status||'');
-    if(!s.toLowerCase().includes('approv')){
-      await db.collection('payments').doc(p._id).update({status:'Approved - SUPER',fixedAt:Date.now()});
-      count++;
-    }
-  }
-  setTxt('fixMsg','✅ Fixed '+count+' payments! Real Money should now show 2700. Refresh page.');
-  alert('✅ Fixed '+count+' payments in Firebase! Real Money will now show 2700. Refresh.');
-}
-async function cancelFakeWithdraws(){
-  if(!confirm("Cancel ALL Approved withdraws for SUPER? Tap YES only if you NEVER received that money via MoMo.")) return;
-  let count=0;
-  for(let w of allWithdrawals){
-    if(String(w.status||'').toLowerCase().includes('approv') && (w.adminRole==='SUPER'||w.name==='SUPER')){
-      await db.collection('withdrawals').doc(w._id).update({status:'Cancelled - Never Received',cancelledAt:Date.now()});
-      count++;
-    }
-  }
-  setTxt('fixMsg','✅ Cancelled '+count+' fake withdraws! Your Withdrawn will go to 0, Net goes back to Gross.');
-  alert('✅ Cancelled '+count+' withdraws! Withdrawn = 0 now. Net = Gross again.');
-}
+async function fixOldData(){ if(!confirm("Fix old payments? Mark old payments as Approved so Real Money shows correct.")) return; let count=0; for(let p of allPayments){ let s=String(p.status||''); if(!s.toLowerCase().includes('approv')){ await db.collection('payments').doc(p._id).update({status:'Approved - SUPER',fixedAt:Date.now()}); count++; } } alert('✅ Fixed '+count+' payments!'); }
+async function cancelFakeWithdraws(){ if(!confirm("Cancel ALL Approved-but-not-sent withdraws for SUPER? Tap YES only if you NEVER got money.")) return; let count=0; for(let w of allWithdrawals){ if((isApprovedNotSent(w)||isDialled(w)) && (w.adminRole==='SUPER'||w.name==='SUPER')){ await db.collection('withdrawals').doc(w._id).update({status:'Cancelled - Never Received',cancelledAt:Date.now()}); count++; } } alert('✅ Cancelled '+count+' fake withdraws!'); }
 function tapHiddenAdmin(){tapCount++;clearTimeout(tapTimer);tapTimer=setTimeout(()=>tapCount=0,1500);if(tapCount>=3){tapCount=0;let code=prompt("Admin Gate - Enter Gate Code:");if(code!==GATE_CODE){alert("Wrong gate code");return;}document.getElementById('adminGateModal').classList.remove('hidden');}}
 function closeAdminGate(){document.getElementById('adminGateModal').classList.add('hidden');selectedAdmin=null;setTxt('selectedAdminLabel','None')}
 function selectAdmin(n){selectedAdmin=n;setTxt('selectedAdminLabel',ADMIN_USERS[n].name+" - "+n)}
 async function confirmAdminPassword(){
   if(!selectedAdmin) return showMsg('adminPassMsg','Tap your name first');
-  let p=document.getElementById('adminPassInput').value.trim();
-  let realPass=ADMIN_USERS[selectedAdmin].pass;
+  let p=document.getElementById('adminPassInput').value.trim(); let realPass=ADMIN_USERS[selectedAdmin].pass;
   try{let d=await db.collection('settings').doc('admin_passwords').get();if(d.exists&&d.data()[selectedAdmin])realPass=String(d.data()[selectedAdmin]);}catch(e){}
   if(p!==realPass) return showMsg('adminPassMsg','Wrong password for '+selectedAdmin);
   currentAdmin=selectedAdmin;currentUser={phone:ADMIN_USERS[selectedAdmin].phone,name:ADMIN_USERS[selectedAdmin].name,role:'admin',adminRole:selectedAdmin,balance:0};
   document.getElementById('adminGateModal').classList.add('hidden');document.getElementById('authPage').style.display='none';document.getElementById('whoPopup').style.display='none';
   document.getElementById('navAdmin').classList.remove('hidden');document.getElementById('navApprovals').classList.remove('hidden');
-  lastBookingCount=-1; lastPaymentCount=-1; lastNurseCount=-1;
-  setupAdminWorkspace();show('admin');alert("Welcome "+ADMIN_USERS[selectedAdmin].name);
+  lastBookingCount=-1; lastPaymentCount=-1; lastNurseCount=-1; setupAdminWorkspace();show('admin');alert("Welcome "+ADMIN_USERS[selectedAdmin].name);
 }
 let currentUser=null,currentAdmin=null,currentRole=null,who='CLIENT',allNurses=[],allBookings=[],allUsers=[],allPayments=[],allWithdrawals=[];
 function pickWho(w){who=w;setTxt('whoLabelTop',w);setTxt('whoPickedLabel',w)}
@@ -257,50 +211,20 @@ async function createAccount(){
 }
 async function loginAccount(){
   let phone=document.getElementById('loginPhone').value.trim(),p=document.getElementById('loginPass').value;
-  try{
-    let q=await db.collection('users').where('phone','==',phone).get();
-    if(q.empty) return showMsg('authMsg','No account for '+phone+' - Create one');
-    let found=null; q.forEach(doc=>{let d={id:doc.id,...doc.data()}; if(String(d.pass)===String(p)) found=d;});
-    if(!found) return showMsg('authMsg','Wrong password - Use RESET box below');
-    currentUser=found;currentAdmin=null;currentRole=found.role;finishLogin();
-  }catch(e){showMsg('authMsg',e.message)}
+  try{ let q=await db.collection('users').where('phone','==',phone).get(); if(q.empty) return showMsg('authMsg','No account for '+phone+' - Create one'); let found=null; q.forEach(doc=>{let d={id:doc.id,...doc.data()}; if(String(d.pass)===String(p)) found=d;}); if(!found) return showMsg('authMsg','Wrong password - Use RESET box below'); currentUser=found;currentAdmin=null;currentRole=found.role;finishLogin(); }catch(e){showMsg('authMsg',e.message)}
 }
 window.resetUserPassword = async function(){
-  try{
-    let phone=(document.getElementById('resetPhone').value||'').trim() || (document.getElementById('loginPhone').value||'').trim();
-    let p1=document.getElementById('resetNewPass').value.trim(); let p2=document.getElementById('resetNewPass2').value.trim();
-    if(!phone) return showMsg('resetMsg','❌ Type your phone in Reset box');
-    if(!p1||p1.length<4) return showMsg('resetMsg','❌ New password must be at least 4');
-    if(p1!==p2) return showMsg('resetMsg','❌ New passwords do not match');
-    let q=await db.collection('users').where('phone','==',phone).get();
-    if(q.empty){let phone2='+256'+phone.replace(/^0/,'');let q2=await db.collection('users').where('phone','==',phone2).get();if(q2.empty) return showMsg('resetMsg','❌ No account for '+phone);q=q2;}
-    let count=0; for(let doc of q.docs){ await db.collection('users').doc(doc.id).update({pass:p1}); count++; }
-    showMsg('resetMsg','✅ Password RESET for '+count+' account(s)! Now login with: '+p1);
-    document.getElementById('loginPass').value=p1;document.getElementById('loginPhone').value=phone;
-    alert("✅ Password RESET for "+count+" account(s)! Now tap LOGIN");
-  }catch(e){ showMsg('resetMsg','Reset failed: '+e.message); }
+  try{ let phone=(document.getElementById('resetPhone').value||'').trim() || (document.getElementById('loginPhone').value||'').trim(); let p1=document.getElementById('resetNewPass').value.trim(); let p2=document.getElementById('resetNewPass2').value.trim(); if(!phone) return showMsg('resetMsg','❌ Type your phone'); if(!p1||p1.length<4) return showMsg('resetMsg','❌ New password must be at least 4'); if(p1!==p2) return showMsg('resetMsg','❌ New passwords do not match'); let q=await db.collection('users').where('phone','==',phone).get(); if(q.empty){let phone2='+256'+phone.replace(/^0/,'');let q2=await db.collection('users').where('phone','==',phone2).get();if(q2.empty) return showMsg('resetMsg','❌ No account for '+phone);q=q2;} let count=0; for(let doc of q.docs){ await db.collection('users').doc(doc.id).update({pass:p1}); count++; } showMsg('resetMsg','✅ Password RESET for '+count+' account(s)!'); document.getElementById('loginPass').value=p1;document.getElementById('loginPhone').value=phone; alert("✅ Password RESET!"); }catch(e){ showMsg('resetMsg','Reset failed: '+e.message); }
 };
-function fixPaymentText(p){let method=p.paymentMethod||p.method||p.type||p.payMethod||'Payment';let name=p.name||p.clientName||p.phone||p.clientPhone||'Guest';let amt=p.amt||p.amount||p.total||0;let isTest=String(method).toLowerCase().includes('stripe')?' (TEST - Not Real)':'';return name+" - UGX "+amt+" - "+method+isTest+" - <b>Status: "+(p.status||'No status')+"</b> - Fee: "+(p.fee||0)+" - Net: "+(p.netAmt||amt);}
+function fixPaymentText(p){let method=p.paymentMethod||p.method||p.type||'Payment';let name=p.name||p.clientName||p.phone||'Guest';let amt=Number(p.amt ?? p.amount ?? p.total ?? 0);return name+" - UGX "+amt+" - "+method+" - <b>Status: "+(p.status||'No status')+"</b>";}
 function calcJabeth(b){if(b.jabethShare!=null) return b.jabethShare;let amt=b.amount||b.total||0;let n=b.nurseShare!=null?b.nurseShare:Math.round(amt*0.80);let s=b.superShare!=null?b.superShare:Math.round(amt*0.16);let j=b.joyShare!=null?b.joyShare:Math.round(amt*0.02);return amt-n-s-j;}
-function getWithdrawnFor(role){return allWithdrawals.filter(w=>String(w.status||'').toLowerCase().includes('approv') && (w.adminRole===role || (role==='SUPER'&&w.name==='SUPER') || (role==='JOY'&&w.name && w.name.includes('JOY')) || (role==='JABETH'&&w.name && w.name.includes('JABETH')))).reduce((a,w)=>a+Number(w.amt||0),0);}
-function getRealMoney(){let approvedPayments=allPayments.filter(p=>String(p.status||'').toLowerCase().includes('approv'));let total=approvedPayments.reduce((a,p)=>a+Number(p.amt||p.amount||0),0);let pesapalOnly=approvedPayments.filter(p=>String(p.paymentMethod||'').toLowerCase().includes('pesapal')).reduce((a,p)=>a+Number(p.amt||p.amount||0),0);return {total,pesapalOnly,approvedPayments};}
+function getRealMoney(){let approvedPayments=allPayments.filter(p=>String(p.status||'').toLowerCase().includes('approv'));let total=approvedPayments.reduce((a,p)=>a+Number(p.amt ?? p.amount ?? 0),0);return {total,approvedPayments};}
 function getApprovedBookings(){return allBookings.filter(b=>String(b.status||'').toLowerCase().includes('approv'));}
-function finishLogin(){
-  document.getElementById('authPage').style.display='none';document.getElementById('whoPopup').style.display='none';document.getElementById('navAdmin').classList.add('hidden');document.getElementById('navApprovals').classList.add('hidden');
-  setTxt('topUser',currentUser.name);setTxt('homeName',currentUser.name);setTxt('walletUser',currentUser.name);setTxt('topBal','Balance: UGX '+(currentUser.balance||0).toLocaleString());
-  if(currentUser.role==='NURSE') show('nurse');else show('home');startListeners();loadViewerCount();loadPaymentConfig();
-}
+function finishLogin(){ document.getElementById('authPage').style.display='none';document.getElementById('whoPopup').style.display='none';document.getElementById('navAdmin').classList.add('hidden');document.getElementById('navApprovals').classList.add('hidden'); setTxt('topUser',currentUser.name);setTxt('homeName',currentUser.name);setTxt('walletUser',currentUser.name);setTxt('topBal','Balance: UGX '+(currentUser.balance||0).toLocaleString()); if(currentUser.role==='NURSE') show('nurse');else show('home');startListeners();loadViewerCount();loadPaymentConfig(); }
 function logoutUser(){stopAlarm();currentUser=null;currentAdmin=null;currentRole=null;alarmEnabled=false;document.getElementById('authPage').style.display='flex';document.getElementById('whoPopup').style.display='flex';document.getElementById('navAdmin').classList.add('hidden');document.getElementById('navApprovals').classList.add('hidden');}
-function show(id,btn){['home','book','wallet','nurse','myAccount','track','pharmacy','rate','admin','approvals'].forEach(x=>{let e=document.getElementById(x);if(e)e.classList.add('hidden')});let t=document.getElementById(id);if(t)t.classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='admin')setupAdminWorkspace();if(id==='approvals')loadApprovals();if(id==='wallet')initStripeCard();window.scrollTo(0,0)}
+function show(id,btn){['home','book','wallet','nurse','myAccount','track','pharmacy','rate','admin','approvals'].forEach(x=>{let e=document.getElementById(x);if(e)e.classList.add('hidden')});let t=document.getElementById(id);if(t)t.classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='admin')setupAdminWorkspace();if(id==='approvals')loadApprovals();window.scrollTo(0,0)}
 function showAdminSection(s){['adminDash','adminMoney','adminApprove','adminPayApprove','adminNursesSec','adminAlarm','adminLinks','adminWithdraw','adminConfig','adminPassSec','adminGpsSec'].forEach(x=>document.getElementById(x).classList.add('hidden'));let m={dash:'adminDash',money:'adminMoney',approve:'adminApprove',payApprove:'adminPayApprove',nurses:'adminNursesSec',alarm:'adminAlarm',links:'adminLinks',withdraw:'adminWithdraw',config:'adminConfig',password:'adminPassSec',gps:'adminGpsSec'}[s];if(m)document.getElementById(m).classList.remove('hidden');if(s==='money')renderAdminMoney();if(s==='approve')renderApproveBookings();if(s==='payApprove')loadPayApprovals();if(s==='nurses')renderApproveNurses();if(s==='links')renderAdminLinks();if(s==='gps')renderAdminGps();if(s==='withdraw')renderWithdrawLists();if(s==='config')loadPaymentConfig();}
-function setupAdminWorkspace(){
-  if(!currentAdmin) return;let A=ADMIN_USERS[currentAdmin];currentRole=currentAdmin;
-  setTxt('asideName',currentAdmin);setTxt('asideDuty',A.duty);setTxt('asidePhone',A.phone);setTxt('dashName',currentAdmin);setTxt('dashPhone',A.phone);setTxt('dashRole',A.duty);setTxt('moneyTitle','My Money - '+currentAdmin);setTxt('linksRoleTitle',currentAdmin);setTxt('withdrawRoleTitle',currentAdmin);setTxt('approvalsRoleTitle',currentAdmin);
-  document.getElementById('btnApproveBookings').style.display=(currentAdmin==='SUPER'||currentAdmin==='JABETH')?'block':'none';
-  document.getElementById('btnApprovePayments').style.display=currentAdmin==='SUPER'?'block':'none';
-  document.getElementById('btnApproveNurses').style.display=(currentAdmin==='SUPER'||currentAdmin==='JOY')?'block':'none';
-  renderAdminSplit();renderAdminMoney();renderAdminLinks();renderWithdrawLists();loadPaymentConfig();
-}
+function setupAdminWorkspace(){ if(!currentAdmin) return;let A=ADMIN_USERS[currentAdmin];currentRole=currentAdmin; setTxt('asideName',currentAdmin);setTxt('asideDuty',A.duty);setTxt('asidePhone',A.phone);setTxt('dashName',currentAdmin);setTxt('dashPhone',A.phone);setTxt('dashRole',A.duty);setTxt('moneyTitle','My Money - '+currentAdmin);setTxt('linksRoleTitle',currentAdmin);setTxt('withdrawRoleTitle',currentAdmin);setTxt('approvalsRoleTitle',currentAdmin); document.getElementById('btnApproveBookings').style.display=(currentAdmin==='SUPER'||currentAdmin==='JABETH')?'block':'none'; document.getElementById('btnApprovePayments').style.display=currentAdmin==='SUPER'?'block':'none'; document.getElementById('btnApproveNurses').style.display=(currentAdmin==='SUPER'||currentAdmin==='JOY')?'block':'none'; renderAdminSplit();renderAdminMoney();renderAdminLinks();renderWithdrawLists();loadPaymentConfig(); }
 function startListeners(){
   db.collection('nurses').onSnapshot(s=>{allNurses=[];s.forEach(d=>{let x=d.data();x._id=d.id;allNurses.push(x)});renderNurses();renderApproveNurses();checkAutoAlarm();});
   db.collection('bookings').onSnapshot(s=>{allBookings=[];s.forEach(d=>{let x=d.data();x._id=d.id;allBookings.push(x)});renderMyBookings();renderApproveBookings();renderAdminSplit();checkAutoAlarm();});
@@ -311,24 +235,33 @@ function startListeners(){
   db.collection('pharmacy').onSnapshot(s=>{let h='';s.forEach(d=>{let p=d.data();h+=`<div class="item"><b>${p.med} - UGX ${p.price}</b><br>${p.pharm} • ${p.loc} • ${p.phone}<br>${p.desc||''}</div>`});setHtml('pharmacyAds',h)});
   db.collection('settings').doc('payment_config').onSnapshot(d=>{ if(d.exists){ payCfg={...payCfg,...d.data()}; applyPaymentConfig(); }});
 }
+function withdrawCard(w){
+  let amt=getAmt(w);
+  let label=truthLabel(w);
+  let btns='';
+  if(isApprovedNotSent(w) || isDialled(w)){
+    btns+=`<button class="btn" style="background:#ffcc00;color:#111;margin-top:6px" onclick="sendWithdrawViaMoMo('${w._id}','${w.moMo||w.phone||''}',${amt},'${w.method||'MTN MoMo'}')">📱 SEND VIA MOMO NOW - UGX ${amt} to ${w.moMo||w.phone||''}</button>`;
+    btns+=`<button class="btn" style="background:#16a34a;margin-top:6px" onclick="confirmSent('${w._id}')">✅ CONFIRM I GOT MTN SMS - Money Sent</button>`;
+    btns+=`<button class="btn btn4" style="margin-top:6px" onclick="markNotReceived('${w._id}')">❌ I DID NOT GET MONEY</button>`;
+  }
+  if(isSentConfirmed(w)){ btns+=`<div class="small" style="color:#16a34a;font-weight:800">✅ TRUE - counts as Withdrawn</div>`; }
+  if(isPending(w)){ btns+=`<div class="small">⏳ Waiting for SUPER to approve - NO Send button (correct)</div>`; }
+  return `<div class="item"><b>UGX ${amt}</b> - ${w.method||'MoMo'} - ${w.moMo||w.phone||''}<br><b>${label}</b><br><span class="small">Fee: ${w.fee||0} - Net: ${w.netAmt ?? amt}</span>${btns}</div>`;
+}
 function renderWithdrawLists(){
   let my = currentAdmin ? allWithdrawals.filter(w=>w.adminRole===currentAdmin || w.name===ADMIN_USERS[currentAdmin].name) : (currentUser ? allWithdrawals.filter(w=>w.phone===currentUser.phone) : []);
-  let h = my.map(w=>{
-    let sendBtn = String(w.status||'').toLowerCase().includes('approv') ? `<button class="btn" style="background:#ffcc00;color:#111;margin-top:6px" onclick="sendWithdrawViaMoMo('${w._id}','${w.moMo||w.phone||''}',${w.amt||0},'${w.method||'MTN MoMo'}')">📱 SEND VIA MOMO NOW - UGX ${w.amt} to ${w.moMo||w.phone||''}</button>` : '';
-    return `<div class="item"><b>UGX ${w.amt}</b> - ${w.method||''} - ${w.moMo||w.phone||''}<br>Status: <b>${w.status||''}</b> - Fee: ${w.fee||0} - Net: ${w.netAmt||w.amt}${sendBtn}</div>`;
-  }).join('') || '<p class="small">No withdraws yet.</p>';
-  setHtml('adminWithdrawList',h);
-  if(currentUser) setHtml('myWithdrawList', allWithdrawals.filter(w=>w.phone===currentUser.phone).map(w=>`<div class="item"><b>UGX ${w.amt}</b> - ${w.method||''}<br>Status: <b>${w.status||''}</b> - Fee: ${w.fee||0}${String(w.status||'').toLowerCase().includes('approv')?`<button class="btn" style="background:#ffcc00;color:#111;margin-top:6px" onclick="sendWithdrawViaMoMo('${w._id}','${w.moMo||w.phone||''}',${w.amt||0},'${w.method||'MTN MoMo'}')">📱 SEND VIA MOMO NOW</button>`:''}</div>`).join('') || '<p class="small">No withdraws yet.</p>');
+  setHtml('adminWithdrawList', my.map(withdrawCard).join('') || '<p class="small">No withdraws yet.</p>');
+  if(currentUser) setHtml('myWithdrawList', allWithdrawals.filter(w=>w.phone===currentUser.phone).map(withdrawCard).join('') || '<p class="small">No withdraws yet.</p>');
 }
 function renderNurses(){
   let q=(document.getElementById('searchNurse').value||'').toLowerCase();
-  let approved=allNurses.filter(n=>String(n.status||'').toLowerCase().includes('approv')||n.approved===true||n.isApproved===true);
+  let approved=allNurses.filter(n=>String(n.status||'').toLowerCase().includes('approv')||n.approved===true);
   let list=approved.filter(n=>(n.name||'').toLowerCase().includes(q)||(n.service||'').toLowerCase().includes(q));
   let h=list.map(n=>`<div class="item">${n.photo?`<img class="nursePic" src="${n.photo}">`:''}<b>${n.name}</b> <span class="badge">Approved</span><br>${n.service} • ${n.location} • UGX ${n.price}/day<br>${n.bio||''}<br>📞 ${n.phone}<br><button class="btn btn2" style="margin-top:8px" onclick="bookThisNurse('${n.phone}','${n.name}')">Book This Nurse</button></div>`).join('');
-  setHtml('nurseList',h||'<p class="small">No approved nurses yet. Nurses: apply above, JOY / SUPER will approve.</p>');
+  setHtml('nurseList',h||'<p class="small">No approved nurses yet.</p>');
   setTxt('nurseApproveNote',approved.length?approved.length+' approved nurse(s) available':'');
 }
-function bookThisNurse(phone,name){document.getElementById('bookNursePhone').value=phone;document.getElementById('bookName').value=currentUser?currentUser.name:'';document.getElementById('bookPhone').value=currentUser?currentUser.phone:'';show('book');alert('Booking '+name+' - Fill amount + location then BOOK NOW')}
+function bookThisNurse(phone,name){document.getElementById('bookNursePhone').value=phone;document.getElementById('bookName').value=currentUser?currentUser.name:'';document.getElementById('bookPhone').value=currentUser?currentUser.phone:'';show('book');alert('Booking '+name)}
 function getMyLocationForBooking(){if(!navigator.geolocation)return alert('No GPS');navigator.geolocation.getCurrentPosition(p=>{document.getElementById('bookClientLat').value=p.coords.latitude;document.getElementById('bookLng').value=p.coords.longitude;alert('GPS added')})}
 function getMyLocationOnce(){if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(p=>{setTxt('myLatLng','Lat: '+p.coords.latitude+' Lng: '+p.coords.longitude)})}
 async function saveBooking(){
@@ -336,28 +269,20 @@ async function saveBooking(){
   let amt=Number(document.getElementById('bookAmount').value||0);if(!amt) return alert('Enter Amount');
   let name=document.getElementById('bookName').value||currentUser.name,phone=document.getElementById('bookPhone').value||currentUser.phone;
   let nurseShare=Math.round(amt*0.80),superShare=Math.round(amt*0.16),joyShare=Math.round(amt*0.02),jabethShare=amt-nurseShare-superShare-joyShare;
-  try{await db.collection('bookings').add({clientName:name,clientPhone:phone,clientUid:currentUser._id||'',location:document.getElementById('bookLocation').value,amount:amt,total:amt,nursePhone:document.getElementById('bookNursePhone').value,service:document.getElementById('bookService').value,time:document.getElementById('bookTime').value,notes:document.getElementById('bookNotes').value,lat:document.getElementById('bookClientLat').value,lng:document.getElementById('bookLng').value,status:'Pending - To Admin - Deposit Paid',paymentMethod:'Wallet / Pesapal / Stripe',nurseShare,superShare,joyShare,jabethShare,companyFee:Math.round(amt*0.20),createdAt:Date.now()});showMsg('bookMsg','Booking saved! It is EXPECTED money only - NOT real until SUPER approves payment. Split if paid: Nurse '+nurseShare+' | SUPER '+superShare+' | JOY '+joyShare+' | JABETH '+jabethShare);}catch(e){showMsg('bookMsg',e.message)}
+  try{await db.collection('bookings').add({clientName:name,clientPhone:phone,clientUid:currentUser._id||'',location:document.getElementById('bookLocation').value,amount:amt,total:amt,nursePhone:document.getElementById('bookNursePhone').value,service:document.getElementById('bookService').value,time:document.getElementById('bookTime').value,notes:document.getElementById('bookNotes').value,lat:document.getElementById('bookClientLat').value,lng:document.getElementById('bookLng').value,status:'Pending - To Admin - Deposit Paid',paymentMethod:'Wallet / Pesapal',nurseShare,superShare,joyShare,jabethShare,companyFee:Math.round(amt*0.20),createdAt:Date.now()});showMsg('bookMsg','Booking saved! EXPECTED only - NOT real until SUPER approves payment.');}catch(e){showMsg('bookMsg',e.message)}
 }
 function renderMyBookings(){
   if(!currentUser) return;let list=allBookings.filter(b=>b.clientPhone===currentUser.phone||b.clientUid===currentUser._id);
-  setHtml('bookingsList',list.map(b=>`<div class="item"><b>${b.service}</b> - UGX ${b.amount||b.total||0} - <span class="badgeP">${b.status}</span><br>Nurse: ${b.nursePhone||'Any'} • ${b.location||''}<br>Expected Split (only if paid): Nurse ${b.nurseShare!=null?b.nurseShare:Math.round((b.amount||0)*0.8)} | SUPER ${b.superShare!=null?b.superShare:Math.round((b.amount||0)*0.16)} | JOY ${b.joyShare!=null?b.joyShare:Math.round((b.amount||0)*0.02)} | JABETH ${calcJabeth(b)}</div>`).join('')||'<p class="small">No bookings yet.</p>');
+  setHtml('bookingsList',list.map(b=>`<div class="item"><b>${b.service}</b> - UGX ${b.amount||b.total||0} - <span class="badgeP">${b.status}</span><br>Nurse: ${b.nursePhone||'Any'} • ${b.location||''}</div>`).join('')||'<p class="small">No bookings yet.</p>');
   setHtml('trackList',list.map(b=>`<div class="item">${b.service} - ${b.status} - ${b.location||''}</div>`).join('')||'');
-}
-async function payWithStripe(){
-  let amt=Number(document.getElementById('stripeAmt').value||0),email=document.getElementById('stripeEmail').value.trim();
-  if(!amt) return alert('Type amount');if(!cardElement) return alert('Card box did not load');
-  if(!payCfg.depOn) return alert('Deposit is OFF in Firebase config');
-  if(amt < Number(payCfg.minDep||0)) return alert('Min Deposit from Firebase is '+payCfg.minDep);
-  document.getElementById('stripePayBtn').textContent='Please wait...';
-  try{let r=await stripe.createPaymentMethod({type:'card',card:cardElement,billing_details:{email:email||undefined}});if(r.error){document.getElementById('card-errors').textContent=r.error.message;alert(r.error.message);document.getElementById('stripePayBtn').textContent='PAY WITH CARD NOW';return;}
-  await db.collection('payments').add({phone:currentUser?currentUser.phone:'',name:currentUser?currentUser.name:'Guest',amt,paymentMethod:'Stripe - Card - TEST',status:'Pending - SUPER to Approve',stripeId:r.paymentMethod.id,configUsed:payCfg,fee:Math.round(amt*(payCfg.feePct||0)/100),netAmt:amt-Math.round(amt*(payCfg.feePct||0)/100),createdAt:Date.now()});alert('Card recorded - TEST ONLY, not real money. Saved in Firebase > payments with config.');document.getElementById('stripePayBtn').textContent='PAY WITH CARD NOW';}catch(e){alert(e.message);document.getElementById('stripePayBtn').textContent='PAY WITH CARD NOW'}
 }
 async function realDeposit(){
   if(!currentUser) return alert('Login first');let amt=Number(document.getElementById('depAmt').value||0);if(!amt) return alert('Enter amount you paid');
-  if(!payCfg.depOn) return alert('Deposit is OFF in Firebase config - SUPER turned it off');
-  if(amt < Number(payCfg.minDep||0)) return alert('Min Deposit from Firebase is '+payCfg.minDep+' - you typed '+amt);
+  let tx=document.getElementById('depTx').value.trim(); if(!tx) return alert('Type Transaction ID from MTN / Pesapal SMS - MUST, no proof = no approval');
+  if(!payCfg.depOn) return alert('Deposit is OFF in Firebase config');
+  if(amt < Number(payCfg.minDep||0)) return alert('Min Deposit from Firebase is '+payCfg.minDep);
   let fee=Math.round(amt*(payCfg.feePct||0)/100);
-  await db.collection('payments').add({phone:currentUser.phone,name:currentUser.name,amt,paymentMethod:document.getElementById('depMethod').value,tx:document.getElementById('depTx').value,status:'Pending - SUPER to Approve',configUsed:payCfg,fee,netAmt:amt-fee,createdAt:Date.now()});showMsg('depMsg','Deposit sent to Firebase > payments. Fee '+fee+' Net '+(amt-fee)+'. SUPER will approve.');
+  await db.collection('payments').add({phone:currentUser.phone,name:currentUser.name,amt,paymentMethod:document.getElementById('depMethod').value,tx,status:'Pending - SUPER to Approve',configUsed:payCfg,fee,netAmt:amt-fee,createdAt:Date.now()});showMsg('depMsg','Deposit sent to Firebase > payments with TX '+tx+'. SUPER will check SMS and approve.');
 }
 let withSending=false;
 async function requestWithdraw(){
@@ -367,82 +292,62 @@ async function requestWithdraw(){
   if(amt > Number(payCfg.maxWith||9999999)) return alert('Max Withdraw from Firebase is '+payCfg.maxWith);
   if(amt>(currentUser.balance||0)) return alert('Not enough balance');withSending=true;
   let fee=Math.round(amt*(payCfg.feePct||0)/100);
-  await db.collection('withdrawals').add({phone:currentUser.phone,name:currentUser.name,amt,method:document.getElementById('withMethod').value,moMo:document.getElementById('withPhone').value,status:'Pending - SUPER to Approve',role:currentUser.role||'client',configUsed:payCfg,fee,netAmt:amt-fee,createdAt:Date.now()});showMsg('withMsg','✅ Withdraw SENT to Firebase > withdrawals! Fee '+fee+' Net '+(amt-fee));withSending=false;
+  await db.collection('withdrawals').add({phone:currentUser.phone,name:currentUser.name,amt,method:document.getElementById('withMethod').value,moMo:document.getElementById('withPhone').value,status:'Pending - SUPER to Approve',role:currentUser.role||'client',configUsed:payCfg,fee,netAmt:amt-fee,createdAt:Date.now()});showMsg('withMsg','✅ Withdraw REQUEST sent - NOT SENT YET. Wait for SUPER approve.');withSending=false;
 }
 async function requestWithdrawAdmin(e){
   if(!currentAdmin) return alert('Admin only');
-  let btn=e?e.target:null; if(btn){btn.disabled=true;btn.textContent='Sending... Please wait';}
+  let btn=e?e.target:null; if(btn){btn.disabled=true;btn.textContent='Sending...';}
   let amt=Number(document.getElementById('adminWithAmt').value||0);if(!amt){if(btn){btn.disabled=false;btn.textContent='ASK TO TAKE MONEY OUT';} return alert('Enter amount');}
-  if(!payCfg.withOn){if(btn){btn.disabled=false;btn.textContent='ASK TO TAKE MONEY OUT';} return alert('Withdraw is OFF in Firebase config');}
-  if(amt < Number(payCfg.minWith||0)){if(btn){btn.disabled=false;btn.textContent='ASK TO TAKE MONEY OUT';} return alert('Min Withdraw from Firebase is '+payCfg.minWith);}
-  if(amt > Number(payCfg.maxWith||9999999)){if(btn){btn.disabled=false;btn.textContent='ASK TO TAKE MONEY OUT';} return alert('Max Withdraw from Firebase is '+payCfg.maxWith);}
+  if(!payCfg.withOn){if(btn){btn.disabled=false;btn.textContent='ASK TO TAKE MONEY OUT';} return alert('Withdraw is OFF');}
+  if(amt < Number(payCfg.minWith||0)){if(btn){btn.disabled=false;btn.textContent='ASK TO TAKE MONEY OUT';} return alert('Min Withdraw is '+payCfg.minWith);}
+  if(amt > Number(payCfg.maxWith||9999999)){if(btn){btn.disabled=false;btn.textContent='ASK TO TAKE MONEY OUT';} return alert('Max Withdraw is '+payCfg.maxWith);}
   let fee=Math.round(amt*(payCfg.feePct||0)/100);
   await db.collection('withdrawals').add({phone:document.getElementById('adminWithPhone').value,name:ADMIN_USERS[currentAdmin].name,amt,method:document.getElementById('adminWithMethod').value,moMo:document.getElementById('adminWithPhone').value,status:'Pending - SUPER to Approve',role:'admin',adminRole:currentAdmin,configUsed:payCfg,fee,netAmt:amt-fee,createdAt:Date.now()});
-  showMsg('adminWithMsg','✅ Withdraw SENT to Firebase > withdrawals! Fee '+fee+' Net '+(amt-fee)+' Go to Approve Payments > SEND VIA MOMO NOW.');
+  showMsg('adminWithMsg','✅ Request SENT - NOT SENT YET.');
   if(btn){btn.disabled=false;btn.textContent='ASK TO TAKE MONEY OUT';}
-  alert('✅ Request SENT to Firebase! Now go to Approve Payments and tap SEND VIA MOMO NOW.');
+  alert('✅ Request SENT! Go to Approve Payments.');
 }
 document.getElementById('nursePhoto').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=ev=>{let img=document.getElementById('nursePhotoPreview');img.src=ev.target.result;img.classList.remove('hidden')};r.readAsDataURL(f)});
 async function joinNurse(){
   if(!currentUser) return alert('Login first');let name=document.getElementById('nurseName').value.trim(),phone=document.getElementById('nursePhone').value.trim(),photo=document.getElementById('nursePhotoPreview').src;
-  if(!name||!phone) return alert('Name + Phone required');if(!photo||document.getElementById('nursePhotoPreview').classList.contains('hidden')) return alert('❌ PHOTO IS A MUST - Add your photo first!');
-  await db.collection('nurses').add({name,phone,service:document.getElementById('nurseService').value,price:Number(document.getElementById('nursePrice').value||0),location:document.getElementById('nurseLocation').value,bio:document.getElementById('nurseBio').value,photo,status:'Pending',approved:false,uid:currentUser._id||'',wallet:0,earned:0,createdAt:Date.now()});showMsg('nurseMsg','Application sent! JOY + SUPER will approve. Photo saved.');
+  if(!name||!phone) return alert('Name + Phone required');if(!photo||document.getElementById('nursePhotoPreview').classList.contains('hidden')) return alert('❌ PHOTO IS A MUST!');
+  await db.collection('nurses').add({name,phone,service:document.getElementById('nurseService').value,price:Number(document.getElementById('nursePrice').value||0),location:document.getElementById('nurseLocation').value,bio:document.getElementById('nurseBio').value,photo,status:'Pending',approved:false,uid:currentUser._id||'',wallet:0,earned:0,createdAt:Date.now()});showMsg('nurseMsg','Application sent! JOY + SUPER will approve.');
   try{await db.collection('users').doc(currentUser._id).update({role:'NURSE',who:'NURSE'})}catch(e){}
 }
 function renderAdminSplit(){
   if(!currentAdmin) return;
-  let real=getRealMoney();
-  let approvedBooks=getApprovedBookings();
-  let totalAll=allBookings.reduce((a,b)=>a+(b.amount||b.total||0),0);
-  let totalApproved=approvedBooks.reduce((a,b)=>a+(b.amount||b.total||0),0);
+  let real=getRealMoney(); let approvedBooks=getApprovedBookings();
+  let totalAll=allBookings.reduce((a,b)=>a+(b.amount||b.total||0),0); let totalApproved=approvedBooks.reduce((a,b)=>a+(b.amount||b.total||0),0);
   let nurseTot=approvedBooks.reduce((a,b)=>a+(b.nurseShare||Math.round((b.amount||b.total||0)*0.8)),0);
   let superTot=approvedBooks.reduce((a,b)=>a+(b.superShare||Math.round((b.amount||b.total||0)*0.16)),0);
   let joyTot=approvedBooks.reduce((a,b)=>a+(b.joyShare||Math.round((b.amount||b.total||0)*0.02)),0);
   let jabethTot=approvedBooks.reduce((a,b)=>a+calcJabeth(b),0);
+  let sentTotal=allWithdrawals.filter(w=>isSentConfirmed(w)).reduce((a,w)=>a+getAmt(w),0);
   if(currentAdmin==='SUPER'){
     let wOut=getWithdrawnFor('SUPER');
-    setHtml('adminSplitBox',`<div class="realBox"><h3 style="margin:0">💰 REAL MONEY - Approved Payments Only in Firebase > payments</h3><p>Total Real Received: <b>UGX ${real.total.toLocaleString()}</b></p><p>Pesapal Real: <b>UGX ${real.pesapalOnly.toLocaleString()}</b></p><p>Approved Bookings Total: <b>UGX ${totalApproved.toLocaleString()}</b> from ${approvedBooks.length} bookings</p><p>Config: Pay to ${payCfg.momoPay} | Min Dep ${payCfg.minDep} | Min With ${payCfg.minWith} | Max With ${payCfg.maxWith} | Fee ${payCfg.feePct}%</p></div><div class="fakeBox"><b>⚠️ EXPECTED / NOT REAL YET:</b> All typed bookings = UGX ${totalAll.toLocaleString()}</div><h3>💰 Split - From APPROVED Bookings Only - SUPER ONLY</h3><p>Nurses (80%): <b>UGX ${nurseTot.toLocaleString()}</b></p><p>SUPER (16%): <b>UGX ${superTot.toLocaleString()}</b></p><p>JOY (2%): <b>UGX ${joyTot.toLocaleString()}</b></p><p>JABETH (2%): <b>UGX ${jabethTot.toLocaleString()}</b></p><p>💸 SUPER Withdrawn (Approved): <b>UGX ${wOut.toLocaleString()}</b></p><p>💰 SUPER Net Left: <b>UGX ${Math.max(0,superTot-wOut).toLocaleString()}</b></p>`);
+    setHtml('adminSplitBox',`<div class="realBox"><h3 style="margin:0">💰 REAL MONEY - Approved Payments Only</h3><p>Total Real: <b>UGX ${real.total.toLocaleString()}</b></p><p>Approved Bookings: <b>UGX ${totalApproved.toLocaleString()}</b></p></div><div class="truthBox"><b>TRUTH: Withdrawn = Only SENT-CONFIRMED</b><br>All SENT-CONFIRMED: UGX ${sentTotal.toLocaleString()}<br>Your SUPER SENT-CONFIRMED: UGX ${wOut.toLocaleString()}<br>Approved-but-not-sent does NOT count.</div><div class="fakeBox"><b>EXPECTED / NOT REAL:</b> All typed bookings = UGX ${totalAll.toLocaleString()}</div><h3>Split - APPROVED Only</h3><p>Nurses (80%): <b>UGX ${nurseTot.toLocaleString()}</b></p><p>SUPER (16%): <b>UGX ${superTot.toLocaleString()}</b></p><p>JOY (2%): <b>UGX ${joyTot.toLocaleString()}</b></p><p>JABETH (2%): <b>UGX ${jabethTot.toLocaleString()}</b></p><p>💸 SUPER Withdrawn (SENT-CONFIRMED ONLY): <b>UGX ${wOut.toLocaleString()}</b></p><p>💰 SUPER Net: <b>UGX ${Math.max(0,superTot-wOut).toLocaleString()}</b></p>`);
     return;
   }
-  if(currentAdmin==='JOY'){
-    let pendingNurses=allNurses.filter(n=>String(n.status||'').toLowerCase().includes('pend')).length;
-    let approvedNurses=allNurses.filter(n=>String(n.status||'').toLowerCase().includes('approv')).length;
-    let wOut=getWithdrawnFor('JOY');
-    setHtml('adminSplitBox',`<div class="realBox"><b>💰 REAL: Your share is from APPROVED bookings only</b></div><h3>💛 My Money - JOY ONLY</h3><p>My Share (2% of Approved): <b>UGX ${joyTot.toLocaleString()}</b></p><p>Withdrawn: <b>UGX ${wOut.toLocaleString()}</b> | Net Left: <b>UGX ${Math.max(0,joyTot-wOut).toLocaleString()}</b></p><h3>👩‍⚕️ My Tasks - Nurses</h3><p>⏳ Waiting Nurses: <b>${pendingNurses}</b></p><p>✅ Approved Nurses: <b>${approvedNurses}</b></p><button class="btn" style="background:#16a34a" onclick="showAdminSection('nurses')">Go To Approve Nurses</button>`);
-    return;
-  }
-  if(currentAdmin==='JABETH'){
-    let pendingBooks=allBookings.filter(b=>String(b.status||'').toLowerCase().includes('pend')).length;
-    let approvedBooks2=allBookings.filter(b=>String(b.status||'').toLowerCase().includes('approv')).length;
-    let wOut=getWithdrawnFor('JABETH');
-    setHtml('adminSplitBox',`<div class="realBox"><b>💰 REAL: Your share is from APPROVED bookings only</b></div><h3>💙 My Money - JABETH ONLY</h3><p>My Share (2% of Approved): <b>UGX ${jabethTot.toLocaleString()}</b></p><p>Withdrawn: <b>UGX ${wOut.toLocaleString()}</b> | Net Left: <b>UGX ${Math.max(0,jabethTot-wOut).toLocaleString()}</b></p><h3>📝 My Tasks - Bookings</h3><p>⏳ Waiting Bookings: <b>${pendingBooks}</b></p><p>✅ Approved Bookings: <b>${approvedBooks2}</b></p><button class="btn btn2" onclick="showAdminSection('approve')">Go To Approve Bookings</button>`);
-    return;
-  }
+  if(currentAdmin==='JOY'){ let wOut=getWithdrawnFor('JOY'); setHtml('adminSplitBox',`<h3>💛 JOY ONLY</h3><p>Share: <b>UGX ${joyTot.toLocaleString()}</b></p><p>Withdrawn SENT-CONFIRMED: <b>UGX ${wOut.toLocaleString()}</b> | Net: <b>UGX ${Math.max(0,joyTot-wOut).toLocaleString()}</b></p>`); return; }
+  if(currentAdmin==='JABETH'){ let wOut=getWithdrawnFor('JABETH'); setHtml('adminSplitBox',`<h3>💙 JABETH ONLY</h3><p>Share: <b>UGX ${jabethTot.toLocaleString()}</b></p><p>Withdrawn SENT-CONFIRMED: <b>UGX ${wOut.toLocaleString()}</b> | Net: <b>UGX ${Math.max(0,jabethTot-wOut).toLocaleString()}</b></p>`); return; }
 }
 function renderAdminMoney(){
   if(!currentAdmin) return;
   let real=getRealMoney(); let approvedBooks=getApprovedBookings();
   let gross=currentAdmin==='SUPER'?approvedBooks.reduce((a,b)=>a+(b.superShare||Math.round((b.amount||b.total||0)*0.16)),0):currentAdmin==='JOY'?approvedBooks.reduce((a,b)=>a+(b.joyShare||Math.round((b.amount||b.total||0)*0.02)),0):approvedBooks.reduce((a,b)=>a+calcJabeth(b),0);
   let wOut=getWithdrawnFor(currentAdmin); let myShare=Math.max(0,gross-wOut);
-  if(currentAdmin!=='SUPER'){
-    setHtml('adminMoneyTable',`<div class="realBox"><b>REAL Approved Payments Total: UGX ${real.total.toLocaleString()}</b><br>Pesapal Real: ${real.pesapalOnly.toLocaleString()}</div><div class="item"><b>My Share (${currentAdmin}) Net: UGX ${myShare.toLocaleString()}</b><br>Gross from Approved Bookings: ${gross.toLocaleString()} - Withdrawn: ${wOut.toLocaleString()}</div>`);
-    setTxt('moneyExplain','Your share only - from Approved bookings + Approved payments.');setHtml('adminMoneySummary',`<p><b>My Share Net: UGX ${myShare.toLocaleString()}</b></p>`);return;
-  }
+  if(currentAdmin!=='SUPER'){ setHtml('adminMoneyTable',`<div class="realBox"><b>REAL Approved Payments: UGX ${real.total.toLocaleString()}</b></div><div class="item"><b>My Share Net: UGX ${myShare.toLocaleString()}</b><br>Gross: ${gross.toLocaleString()} - Withdrawn SENT-CONFIRMED: ${wOut.toLocaleString()}</div>`); setHtml('adminMoneySummary',`<p><b>My Share Net: UGX ${myShare.toLocaleString()}</b></p>`);return; }
   let nurseTot=approvedBooks.reduce((a,b)=>a+(b.nurseShare||Math.round((b.amount||b.total||0)*0.8)),0);
-  setHtml('adminMoneyTable',`<div class="realBox"><h3 style="margin:0">💰 REAL MONEY - Firebase > payments, status Approved - SUPER</h3><p>Total Approved Payments: <b>UGX ${real.total.toLocaleString()}</b></p><p>Pesapal Real: <b>UGX ${real.pesapalOnly.toLocaleString()}</b></p><p>Approved Bookings: ${approvedBooks.length} bookings = UGX ${approvedBooks.reduce((a,b)=>a+(b.amount||b.total||0),0).toLocaleString()}</p></div><div class="fakeBox"><b>⚠️ All Typed Bookings (Not Real): UGX ${allBookings.reduce((a,b)=>a+(b.amount||b.total||0),0).toLocaleString()}</b></div><div class="item"><b>My Share (SUPER) Net: UGX ${myShare.toLocaleString()}</b><br>Gross: ${gross.toLocaleString()} - Withdrawn: ${wOut.toLocaleString()}<br>Total Approved Bookings: ${approvedBooks.length}<br>Nurses Total (Approved Only): UGX ${nurseTot.toLocaleString()}</div><h3>All Payments - Firebase > payments</h3>`+allPayments.map(p=>`<div class="item">${fixPaymentText(p)}</div>`).join('')+`<h3>All Withdraws - Firebase > withdrawals</h3>`+allWithdrawals.map(w=>`<div class="item">WITHDRAW ${w.name} - UGX ${w.amt} - ${w.method} - ${w.status} - Fee ${w.fee||0} - Net ${w.netAmt||w.amt} <button class="btn" style="background:#ffcc00;color:#111;margin-top:6px" onclick="sendWithdrawViaMoMo('${w._id}','${w.moMo||w.phone||''}',${w.amt},'${w.method||'MTN MoMo'}')">📱 SEND VIA MOMO NOW</button></div>`).join(''));
-  setTxt('moneyExplain','SUPER sees ALL payments. Real = Approved only.');setHtml('adminMoneySummary',`<p><b>My Share Net: UGX ${myShare.toLocaleString()}</b></p>`);
+  setHtml('adminMoneyTable',`<div class="realBox"><h3 style="margin:0">💰 REAL MONEY</h3><p>Total Approved Payments: <b>UGX ${real.total.toLocaleString()}</b></p><p>Approved Bookings: ${approvedBooks.length} = UGX ${approvedBooks.reduce((a,b)=>a+(b.amount||b.total||0),0).toLocaleString()}</p></div><div class="truthBox"><b>TRUTH: Withdrawn = Only SENT-CONFIRMED</b><br>Your Withdrawn: ${wOut.toLocaleString()} | Net: ${myShare.toLocaleString()}</div><div class="item"><b>My Share (SUPER) Net: UGX ${myShare.toLocaleString()}</b><br>Gross: ${gross.toLocaleString()} - Withdrawn SENT-CONFIRMED: ${wOut.toLocaleString()}<br>Nurses Total: UGX ${nurseTot.toLocaleString()}</div><h3>All Payments</h3>`+allPayments.map(p=>`<div class="item">${fixPaymentText(p)}</div>`).join('')+`<h3>All Withdraws - TRUTH</h3>`+allWithdrawals.map(withdrawCard).join(''));
+  setHtml('adminMoneySummary',`<p><b>My Share Net: UGX ${myShare.toLocaleString()}</b></p>`);
 }
 function renderApproveBookings(){
   if(currentAdmin!=='SUPER'&&currentAdmin!=='JABETH'){setHtml('adminApproveBox','<p class="small">Only SUPER + JABETH can approve bookings.</p>');return;}
   let pending=allBookings.filter(b=>{let s=String(b.status||'').toLowerCase(); return s.includes('pend')||s===''||s.includes('deposit');});
   let approved=allBookings.filter(b=>String(b.status||'').toLowerCase().includes('approv'));
-  let hPending=pending.map(b=>{
-    let name=b.clientName||b.name||b.clientPhone||b.phone||'Client'; let amt=b.amount||b.total||b.amt||0;
-    let nShare=b.nurseShare!=null?b.nurseShare:Math.round(amt*0.80); let sShare=b.superShare!=null?b.superShare:Math.round(amt*0.16); let jShare=b.joyShare!=null?b.joyShare:Math.round(amt*0.02); let jbShare=calcJabeth(b);
-    return `<div class="item"><b>${name}</b> → ${b.service||'General Nursing'} - UGX ${amt} - ${b.status||'Pending'}<br><span class="small">⚠️ EXPECTED only - NOT real until you approve payment too.</span><br>Split if paid: Nurse ${nShare} | SUPER ${sShare} | JOY ${jShare} | JABETH ${jbShare}<br><button class="btn" style="background:#16a34a" onclick="approveBooking('${b._id}')">✅ APPROVE</button><button class="btn btn4" style="margin-top:6px" onclick="denyBooking('${b._id}')">❌ DENY</button></div>`;
-  }).join('')||'<p class="small">✅ No pending bookings. All done!</p>';
+  let hPending=pending.map(b=>{ let name=b.clientName||b.name||b.clientPhone||'Client'; let amt=b.amount||b.total||0; return `<div class="item"><b>${name}</b> → ${b.service||''} - UGX ${amt} - ${b.status||'Pending'}<br><button class="btn" style="background:#16a34a" onclick="approveBooking('${b._id}')">✅ APPROVE</button><button class="btn btn4" style="margin-top:6px" onclick="denyBooking('${b._id}')">❌ DENY</button></div>`; }).join('')||'<p class="small">✅ No pending bookings.</p>';
   let hApproved=approved.map(b=>{let name=b.clientName||b.name||b.clientPhone||'Client'; let amt=b.amount||b.total||0; return `<div class="item" style="background:#f0fdf4">✅ <b>${name}</b> - ${b.service||''} - UGX ${amt} - <b>APPROVED</b></div>`;}).join('');
-  setHtml('adminApproveBox',`<h3>⏳ Waiting To Approve (${pending.length}) - EXPECTED ONLY</h3>`+hPending+`<h3 style="margin-top:16px">✅ Approved Bookings - REAL (${approved.length})</h3>`+(hApproved||'<p class="small">No approved yet.</p>'));
+  setHtml('adminApproveBox',`<h3>⏳ Waiting (${pending.length})</h3>`+hPending+`<h3 style="margin-top:16px">✅ Approved (${approved.length})</h3>`+(hApproved||'<p class="small">No approved yet.</p>'));
 }
 function renderApproveNurses(){
   if(currentAdmin!=='SUPER'&&currentAdmin!=='JOY'){setHtml('adminNurseApproveBox','<p class="small">Only JOY + SUPER can approve nurses.</p>');return;}
@@ -450,51 +355,39 @@ function renderApproveNurses(){
   let pending=uniq.filter(n=>{let s=String(n.status||'').toLowerCase(); return s.includes('pend')||s===''||s==='pending';});
   let approved=uniq.filter(n=>String(n.status||'').toLowerCase().includes('approv')||n.approved===true);
   let rejected=uniq.filter(n=>String(n.status||'').toLowerCase().includes('reject')||String(n.status||'').toLowerCase().includes('denied'));
-  let hPending=pending.map(n=>`<div class="item">${n.photo?`<img class="nursePic" src="${n.photo}">`:''}<b>${n.name||'Nurse'}</b> - ${n.status||'Pending'} - ${n.service||''} - UGX ${n.price||0}<br>Wallet: UGX ${n.wallet||0}<br><button class="btn" style="background:#16a34a" onclick="approveNurse('${n._id}')">✅ APPROVE NURSE</button><button class="btn btn4" style="margin-top:6px" onclick="denyNurse('${n._id}')">❌ REJECT</button></div>`).join('')||'<p class="small">✅ No pending nurses.</p>';
-  let hApproved=approved.map(n=>`<div class="item" style="background:#f0fdf4">✅ <b>${n.name}</b> - ${n.service||''} - UGX ${n.price||0} - <b>APPROVED</b></div>`).join('');
+  let hPending=pending.map(n=>`<div class="item">${n.photo?`<img class="nursePic" src="${n.photo}">`:''}<b>${n.name||'Nurse'}</b> - ${n.status||'Pending'} - ${n.service||''} - UGX ${n.price||0}<br><button class="btn" style="background:#16a34a" onclick="approveNurse('${n._id}')">✅ APPROVE NURSE</button><button class="btn btn4" style="margin-top:6px" onclick="denyNurse('${n._id}')">❌ REJECT</button></div>`).join('')||'<p class="small">✅ No pending nurses.</p>';
+  let hApproved=approved.map(n=>`<div class="item" style="background:#f0fdf4">✅ <b>${n.name}</b> - ${n.service||''} - UGX ${n.price||0}</div>`).join('');
   let hRejected=rejected.map(n=>`<div class="item" style="background:#fef2f2">❌ <b>${n.name}</b> - REJECTED<br><button class="btn" style="background:#16a34a" onclick="approveNurse('${n._id}')">✅ APPROVE AGAIN</button></div>`).join('');
-  setHtml('adminNurseApproveBox',`<h3>⏳ Waiting Nurses (${pending.length})</h3>`+hPending+`<h3 style="margin-top:16px">✅ Approved Nurses (${approved.length})</h3>`+(hApproved||'<p class="small">No approved yet.</p>')+`<h3 style="margin-top:16px">❌ Rejected (${rejected.length})</h3>`+(hRejected||''));
+  setHtml('adminNurseApproveBox',`<h3>⏳ Waiting Nurses (${pending.length})</h3>`+hPending+`<h3 style="margin-top:16px">✅ Approved (${approved.length})</h3>`+(hApproved||'')+`<h3>❌ Rejected (${rejected.length})</h3>`+(hRejected||''));
   setHtml('approvalsNurseBox',document.getElementById('adminNurseApproveBox').innerHTML);
 }
-window.approveNurse = async function(id){
-  try{ await db.collection('nurses').doc(String(id)).update({status:'Approved',approved:true,approvedBy:currentAdmin||'SUPER',approvedAt:Date.now()}); alert("✅ Nurse APPROVED"); }catch(e){ alert("Approve failed: " + e.message); }
-};
-window.denyNurse = async function(id){
-  try{ if(!confirm("Reject this nurse?")) return; await db.collection('nurses').doc(String(id)).update({status:'Rejected',approved:false,rejectedBy:currentAdmin||'SUPER',rejectedAt:Date.now()}); alert("❌ Nurse REJECTED"); }catch(e){ alert("Reject failed: " + e.message); }
-};
+window.approveNurse = async function(id){ try{ await db.collection('nurses').doc(String(id)).update({status:'Approved',approved:true,approvedBy:currentAdmin||'SUPER',approvedAt:Date.now()}); alert("✅ Nurse APPROVED"); }catch(e){ alert(e.message); } };
+window.denyNurse = async function(id){ try{ if(!confirm("Reject this nurse?")) return; await db.collection('nurses').doc(String(id)).update({status:'Rejected',approved:false}); alert("❌ Nurse REJECTED"); }catch(e){ alert(e.message); } };
 window.rejectNurse = window.denyNurse;
-window.approveBooking = async function(id){
-  try{ let b=allBookings.find(x=>x._id===id); await db.collection('bookings').doc(String(id)).update({status:'Approved',approved:true,approvedBy:currentAdmin||'SUPER',approvedAt:Date.now()}); if(b && b.nursePhone){ let q=await db.collection('nurses').where('phone','==',b.nursePhone).get(); q.forEach(async doc=>{let n=doc.data(); await db.collection('nurses').doc(doc.id).update({wallet:(n.wallet||0)+(b.nurseShare||Math.round((b.amount||0)*0.8)),earned:(n.earned||0)+(b.nurseShare||Math.round((b.amount||0)*0.8))})}); let uq=await db.collection('users').where('phone','==',b.nursePhone).get(); uq.forEach(async doc=>{let u=doc.data(); await db.collection('users').doc(doc.id).update({wallet:(u.wallet||0)+(b.nurseShare||0),earned:(u.earned||0)+(b.nurseShare||0),balance:(u.balance||0)+(b.nurseShare||0)})}); } alert("✅ Booking APPROVED"); }catch(e){ alert("Approve booking failed: " + e.message); }
-};
-window.denyBooking = async function(id){
-  try{ if(!confirm("Deny this booking?")) return; await db.collection('bookings').doc(String(id)).update({status:'Denied',denied:true}); alert("❌ Booking DENIED"); }catch(e){ alert("Deny failed: " + e.message); }
-};
+window.approveBooking = async function(id){ try{ let b=allBookings.find(x=>x._id===id); await db.collection('bookings').doc(String(id)).update({status:'Approved',approved:true,approvedBy:currentAdmin||'SUPER',approvedAt:Date.now()}); if(b && b.nursePhone){ let q=await db.collection('nurses').where('phone','==',b.nursePhone).get(); q.forEach(async doc=>{let n=doc.data(); await db.collection('nurses').doc(doc.id).update({wallet:(n.wallet||0)+(b.nurseShare||0),earned:(n.earned||0)+(b.nurseShare||0)})}); } alert("✅ Booking APPROVED"); }catch(e){ alert(e.message); } };
+window.denyBooking = async function(id){ try{ if(!confirm("Deny this booking?")) return; await db.collection('bookings').doc(String(id)).update({status:'Denied',denied:true}); alert("❌ Booking DENIED"); }catch(e){ alert(e.message); } };
 window.rejectBooking = window.denyBooking;
-window.approvePayment = async function(id,amt,phone){
-  try{ await db.collection('payments').doc(String(id)).update({status:'Approved - SUPER'}); if(phone && amt){ let q=await db.collection('users').where('phone','==',phone).get(); q.forEach(async doc=>{let u=doc.data(); await db.collection('users').doc(doc.id).update({balance:(u.balance||0)+Number(amt)})}); } alert("✅ Payment Approved - Saved in Firebase > payments"); loadPayApprovals(); }catch(e){ alert("Payment approve failed: " + e.message); }
-};
-window.denyPayment = async function(id){
-  try{ await db.collection('payments').doc(String(id)).update({status:'Denied - SUPER'}); alert("❌ Payment DENIED"); loadPayApprovals(); }catch(e){ alert(e.message); }
-};
+window.approvePayment = async function(id,amt,phone){ try{ await db.collection('payments').doc(String(id)).update({status:'Approved - SUPER'}); if(phone && amt){ let q=await db.collection('users').where('phone','==',phone).get(); q.forEach(async doc=>{let u=doc.data(); await db.collection('users').doc(doc.id).update({balance:(u.balance||0)+Number(amt)})}); } alert("✅ Payment Approved - check TX code matches SMS"); loadPayApprovals(); }catch(e){ alert(e.message); } };
+window.denyPayment = async function(id){ try{ await db.collection('payments').doc(String(id)).update({status:'Denied - SUPER'}); alert("❌ Payment DENIED"); loadPayApprovals(); }catch(e){ alert(e.message); } };
 window.approveWithdraw = async function(id,amt,phone,method){
-  try{ await db.collection('withdrawals').doc(String(id)).update({status:'Approved - SUPER',approvedAt:Date.now()}); if(phone){ let q=await db.collection('users').where('phone','==',phone).get(); q.forEach(async doc=>{let u=doc.data(); if(u.role!=='admin') await db.collection('users').doc(doc.id).update({balance:Math.max(0,(u.balance||0)-Number(amt))})}); } loadPayApprovals(); setTimeout(()=>{ sendViaMoMo(phone, amt, method||'MTN MoMo'); }, 500); }catch(e){ alert(e.message); }
+  try{ await db.collection('withdrawals').doc(String(id)).update({status:'Approved - SUPER',approvedAt:Date.now()}); loadPayApprovals(); alert('✅ APPROVED - NOT SENT YET. Now tap SEND VIA MOMO, enter PIN, then CONFIRM I GOT SMS.'); setTimeout(()=>{ sendViaMoMo(phone, amt, method||'MTN MoMo'); }, 500); }catch(e){ alert(e.message); }
 };
 async function loadPayApprovals(){
   if(currentAdmin!=='SUPER'){setHtml('adminPayApproveBox','Only SUPER can approve payments');return;}
-  let s=await db.collection('payments').where('status','==','Pending - SUPER to Approve').get();let h='';s.forEach(d=>{let p=d.data();h+=`<div class="item">${fixPaymentText(p)}<br><button class="btn" style="background:#16a34a" onclick="approvePayment('${d.id}',${p.amt||p.amount||0},'${p.phone||''}')">✅ APPROVE - ADD MONEY</button><button class="btn btn4" style="margin-top:6px" onclick="denyPayment('${d.id}')">❌ DENY</button></div>`});
-  let w=await db.collection('withdrawals').where('status','==','Pending - SUPER to Approve').get();w.forEach(d=>{let x=d.data();h+=`<div class="item">WITHDRAW: ${x.name} - UGX ${x.amt} - ${x.method} - ${x.moMo||''} - Fee ${x.fee||0} - Net ${x.netAmt||x.amt}<br><button class="btn btn3" onclick="approveWithdraw('${d.id}',${x.amt},'${x.moMo||x.phone||''}','${x.method||'MTN MoMo'}')">✅ APPROVE WITHDRAW - Then SEND VIA MOMO</button><button class="btn" style="background:#ffcc00;color:#111;margin-top:6px" onclick="sendWithdrawViaMoMo('${d.id}','${x.moMo||x.phone||''}',${x.amt},'${x.method||'MTN MoMo'}')">📱 SEND VIA MOMO NOW</button></div>`});
+  let s=await db.collection('payments').where('status','==','Pending - SUPER to Approve').get();let h='';s.forEach(d=>{let p=d.data();h+=`<div class="item">${fixPaymentText(p)} - TX: ${p.tx||'NO TX - DO NOT APPROVE'}<br><button class="btn" style="background:#16a34a" onclick="approvePayment('${d.id}',${Number(p.amt ?? p.amount ?? 0)},'${p.phone||''}')">✅ APPROVE - ADD MONEY</button><button class="btn btn4" style="margin-top:6px" onclick="denyPayment('${d.id}')">❌ DENY</button></div>`});
+  let w=await db.collection('withdrawals').where('status','==','Pending - SUPER to Approve').get();w.forEach(d=>{let x=d.data(); let amt=getAmt(x); h+=`<div class="item">WITHDRAW: ${x.name} - UGX ${amt} - ${x.method} - ${x.moMo||''}<br><b>⏳ PENDING - NOT SENT</b><br><button class="btn btn3" onclick="approveWithdraw('${d.id}',${amt},'${x.moMo||x.phone||''}','${x.method||'MTN MoMo'}')">✅ APPROVE - NOT SENT YET</button><div class="small">NO Send button here - approve first</div></div>`});
   setHtml('adminPayApproveBox',h||'No pending payments');
 }
-function loadApprovals(){if(!currentAdmin) return;setTxt('approvalsNote',currentAdmin==='SUPER'?'SUPER sees all':currentAdmin==='JOY'?'JOY: Nurses only':'JABETH: Bookings + Client Link');renderApproveBookings();renderApproveNurses();setHtml('approvalsBox',document.getElementById('adminApproveBox').innerHTML);}
+function loadApprovals(){if(!currentAdmin) return;setTxt('approvalsNote',currentAdmin==='SUPER'?'SUPER sees all':currentAdmin==='JOY'?'JOY: Nurses only':'JABETH: Bookings');renderApproveBookings();renderApproveNurses();setHtml('approvalsBox',document.getElementById('adminApproveBox').innerHTML);}
 const COMPANY_LINK="https://home-care-hero.web.app";
-function copyLink(){let el=document.getElementById('shareLink');el.value=COMPANY_LINK;el.select();document.execCommand('copy');showMsg('shareMsg','Link copied! Paste to clients');}
+function copyLink(){let el=document.getElementById('shareLink');el.value=COMPANY_LINK;el.select();document.execCommand('copy');showMsg('shareMsg','Link copied!');}
 function renderAdminLinks(){
   if(!currentAdmin) return;
   let nurseFormLink=COMPANY_LINK+"?form=nurse&by="+currentAdmin;
   let clientLink=COMPANY_LINK+"?form=client&by="+currentAdmin;
-  let html=`<div class="item"><b>🏢 Company Profile Link:</b><br><input value="${COMPANY_LINK}" readonly><button class="btn btn2" onclick="copyText('${COMPANY_LINK}')">Copy Company Link</button></div>`;
-  if(ADMIN_USERS[currentAdmin].canNurseForm) html+=`<div class="item"><b>👩‍⚕️ Nurse Form Link - JOY + SUPER:</b><br><input value="${nurseFormLink}" readonly><button class="btn" onclick="copyText('${nurseFormLink}')">Copy Nurse Form Link</button></div>`;
-  if(ADMIN_USERS[currentAdmin].canClientLink) html+=`<div class="item"><b>📝 Client Link Form - JABETH + SUPER:</b><br><input value="${clientLink}" readonly><button class="btn btn3" onclick="copyText('${clientLink}')">Copy Client Link Form</button></div>`;
+  let html=`<div class="item"><b>🏢 Company Link:</b><br><input value="${COMPANY_LINK}" readonly><button class="btn btn2" onclick="copyText('${COMPANY_LINK}')">Copy Company Link</button></div>`;
+  if(ADMIN_USERS[currentAdmin].canNurseForm) html+=`<div class="item"><b>👩‍⚕️ Nurse Form Link:</b><br><input value="${nurseFormLink}" readonly><button class="btn" onclick="copyText('${nurseFormLink}')">Copy Nurse Form Link</button></div>`;
+  if(ADMIN_USERS[currentAdmin].canClientLink) html+=`<div class="item"><b>📝 Client Link Form:</b><br><input value="${clientLink}" readonly><button class="btn btn3" onclick="copyText('${clientLink}')">Copy Client Link Form</button></div>`;
   setHtml('adminShareLinks',html);
 }
 function copyText(t){let ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();alert('Copied: '+t)}
@@ -508,5 +401,5 @@ async function loadViewerCount(){try{if(_viewCounted) return;_viewCounted=true;a
 function changeAdminPassword(){let p1=document.getElementById('newPassInput').value,p2=document.getElementById('newPass2Input').value;if(p1!==p2) return showMsg('pwdMsg','Passwords do not match');db.collection('settings').doc('admin_passwords').set({[currentAdmin]:p1},{merge:true});showMsg('pwdMsg','Password changed for '+currentAdmin)}
 async function resetAdminPasswords(){await db.collection('settings').doc('admin_passwords').set({SUPER:'2215',JOY:'1111',JABETH:'2222'});alert('Reset: SUPER 2215, JOY 1111, JABETH 2222')}
 document.getElementById('shareLink').value=COMPANY_LINK;
-startListeners();initStripeCard();loadPaymentConfig();
+startListeners();loadPaymentConfig();
 </script></body></html>
