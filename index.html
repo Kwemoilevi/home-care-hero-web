@@ -6,7 +6,6 @@
 <script src="https://js.stripe.com/v3/"></script>
 <style>*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f1f5f9;padding-bottom:90px}header{background:#0f766e;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:#fff;padding:8px;position:sticky;top:70px;z-index:9}nav button{border:0;background:#e2e8f0;padding:8px 12px;border-radius:20px;font-weight:700;cursor:pointer}.card{background:#fff;margin:12px;padding:16px;border-radius:14px;box-shadow:0 2px 8px #0001}h2{margin:0 0 10px}input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}.btn{width:100%;padding:14px;border:0;border-radius:12px;background:#0f766e;color:#fff;font-weight:800;cursor:pointer}.btn2{background:#2563eb}.btn3{background:#f59e0b;color:#111}.btn4{background:#dc2626}.hidden{display:none!important}.badge{display:inline-block;background:#dcfce7;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}.badgeP{display:inline-block;background:#fef3c7;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}.item{border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin:8px 0}.small{font-size:14px;color:#475569}.msg{background:#fef3c7;padding:10px;border-radius:10px;margin-top:8px;font-weight:700}#authPage{position:fixed;inset:0;background:#0f766e;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}.gateBox{background:#fff;width:100%;max-width:430px;padding:20px;border-radius:16px}#adminGateModal{position:fixed;inset:0;background:#0f766e;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px}.bottom-admin{position:fixed;bottom:4px;left:0;right:0;text-align:center;z-index:200}.bottom-admin button{border:0;background:transparent;color:#cbd5e1;opacity:.22;font-size:10px;padding:10px 20px;letter-spacing:3px;cursor:pointer}.workspace{display:flex;gap:12px}.aside{width:220px;min-width:220px;background:#0f766e;color:#fff;border-radius:14px;padding:14px}.aside button{width:100%;padding:10px;margin:5px 0;border:0;border-radius:10px;background:#fff;color:#0f766e;font-weight:800;cursor:pointer;text-align:left}.splitBox{background:#eff6ff;border:2px solid #2563eb;border-radius:14px;padding:12px;margin:10px 0}.pctBox{background:#f0fdfa;border:2px solid #0f766e;border-radius:14px;padding:12px;margin:10px 0}.resetBox{background:#fff7ed;border:3px solid #f59e0b;border-radius:12px;padding:12px;margin-top:12px}#whoPopup{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px}.whoCard{background:#fff;width:100%;max-width:400px;padding:22px;border-radius:18px;text-align:center}img.nursePic{width:100%;height:180px;object-fit:cover;border-radius:12px}@media(max-width:700px){.workspace{flex-direction:column}.aside{width:100%;min-width:0}}</style></head><body>
 
-<!-- POPUP - SELECTION - SHOWS FIRST -->
 <div id="whoPopup"><div class="whoCard"><h2>🏠 Home Care Hero</h2><p><b>Who are you?</b><br><span class="small">Pick one to continue</span></p><button class="btn" style="padding:18px;font-size:18px" onclick="chooseWho('CLIENT')">🧑‍🦱 I AM A CLIENT<br><span style="font-size:13px;font-weight:400">I want to book a nurse</span></button><button class="btn btn2" style="padding:18px;font-size:18px;margin-top:12px" onclick="chooseWho('NURSE')">👩‍⚕️ I WANT WORK - NURSE<br><span style="font-size:13px;font-weight:400">I want a nursing job</span></button><p class="small" style="margin-top:12px">You picked: <b id="whoPickedLabel">None yet</b></p></div></div>
 
 <div id="authPage"><div class="gateBox" style="text-align:center">
@@ -15,10 +14,7 @@
 <p><b>You are: <span id="whoLabelTop">CLIENT</span></b> <a href="#" onclick="showWhoPopup();return false;">Change</a></p>
 <div id="createForm" style="text-align:left"><input id="authName" placeholder="Your Full Name"><input id="authPhone" placeholder="Your Phone - e.g. 0771218437"><input id="authPass" type="password" placeholder="Make a Password"><input id="authPass2" type="password" placeholder="Type Password Again"><button class="btn" onclick="createAccount()">✅ CREATE MY ACCOUNT</button><p class="small" style="text-align:center">Already have account?</p><button class="btn btn2" onclick="switchAuth('login')">🔐 I HAVE ACCOUNT - LOGIN</button></div>
 <div id="loginForm" class="hidden" style="text-align:left"><p><b>Welcome back!</b></p><input id="loginPhone" placeholder="Your Phone"><input id="loginPass" type="password" placeholder="Your Password"><button class="btn btn2" onclick="loginAccount()">🔐 LOGIN - ENTER APP</button><button class="btn" style="background:#e2e8f0;color:#111;margin-top:8px" onclick="switchAuth('create')">Back To Create Account</button></div>
-
-<!-- RESET BUTTON - ALWAYS VISIBLE UNDER LOGIN - NOT HIDDEN -->
 <div class="resetBox"><p style="margin:0;text-align:center;font-size:18px"><b>🔄 Forgot Password? RESET HERE</b></p><p class="small" style="text-align:center">Always here - under Login. Type phone + NEW password 2x, tap Reset.</p><input id="resetPhone" placeholder="Your Phone for Reset - e.g. 0771218437"><input id="resetNewPass" type="password" placeholder="Type NEW Password"><input id="resetNewPass2" type="password" placeholder="Type NEW Password Again"><button class="btn btn3" style="border:3px solid #111" onclick="resetUserPassword()">🔄 RESET MY PASSWORD - TAP HERE</button><p id="resetMsg" class="msg" style="display:none"></p></div>
-
 <p id="authMsg" class="msg" style="display:none"></p><p class="small">No email needed. Phone only. Easy.</p></div></div></div>
 
 <header><h1 style="margin:0;font-size:22px">🏠 Home Care Hero</h1><p style="margin:4px 0 0">Trusted Nurses To Your Home</p></header>
@@ -114,10 +110,19 @@ async function createAccount(){
   if(!name||!phone||!p) return showMsg('authMsg','Fill Name + Phone + Password');if(p!==p2) return showMsg('authMsg','Passwords do not match');
   try{let q=await db.collection('users').where('phone','==',phone).get();if(!q.empty) return showMsg('authMsg','Phone already exists - Login');await db.collection('users').add({name,phone,pass:p,role:who,who,balance:0,wallet:0,earned:0,createdAt:Date.now()});showMsg('authMsg','Account created! Now Login');switchAuth('login');document.getElementById('loginPhone').value=phone;}catch(e){showMsg('authMsg',e.message)}
 }
+// FIXED LOGIN - checks ALL duplicate accounts
 async function loginAccount(){
   let phone=document.getElementById('loginPhone').value.trim(),p=document.getElementById('loginPass').value;
-  try{let q=await db.collection('users').where('phone','==',phone).get();if(q.empty) return showMsg('authMsg','No account for '+phone+' - Create one');let d=null;q.forEach(doc=>d={id:doc.id,...doc.data()});if(String(d.pass)!==String(p)) return showMsg('authMsg','Wrong password - Use RESET box below to set new password');currentUser=d;currentAdmin=null;currentRole=d.role;finishLogin();}catch(e){showMsg('authMsg',e.message)}
+  try{
+    let q=await db.collection('users').where('phone','==',phone).get();
+    if(q.empty) return showMsg('authMsg','No account for '+phone+' - Create one');
+    let found=null;
+    q.forEach(doc=>{let d={id:doc.id,...doc.data()}; if(String(d.pass)===String(p)) found=d;});
+    if(!found) return showMsg('authMsg','Wrong password - Use RESET box below');
+    currentUser=found;currentAdmin=null;currentRole=found.role;finishLogin();
+  }catch(e){showMsg('authMsg',e.message)}
 }
+// FIXED RESET - updates ALL duplicate accounts
 window.resetUserPassword = async function(){
   try{
     let phone=(document.getElementById('resetPhone').value||'').trim() || (document.getElementById('loginPhone').value||'').trim();
@@ -127,12 +132,16 @@ window.resetUserPassword = async function(){
     if(!p1||p1.length<4) return showMsg('resetMsg','❌ New password must be at least 4');
     if(p1!==p2) return showMsg('resetMsg','❌ New passwords do not match');
     let q=await db.collection('users').where('phone','==',phone).get();
-    if(q.empty){let phone2='+256'+phone.replace(/^0/,'');let q2=await db.collection('users').where('phone','==',phone2).get();if(q2.empty) return showMsg('resetMsg','❌ No account for '+phone+' - Tap Back To Create Account');q=q2;}
-    await db.collection('users').doc(q.docs[0].id).update({pass:p1});
-    showMsg('resetMsg','✅ Password RESET! Now login with: '+p1);document.getElementById('loginPass').value=p1;document.getElementById('loginPhone').value=phone;alert("✅ Password RESET! Now tap LOGIN with your NEW password");
+    if(q.empty){let phone2='+256'+phone.replace(/^0/,'');let q2=await db.collection('users').where('phone','==',phone2).get();if(q2.empty) return showMsg('resetMsg','❌ No account for '+phone);q=q2;}
+    let count=0;
+    for(let doc of q.docs){ await db.collection('users').doc(doc.id).update({pass:p1}); count++; }
+    showMsg('resetMsg','✅ Password RESET for '+count+' account(s)! Now login with: '+p1);
+    document.getElementById('loginPass').value=p1;document.getElementById('loginPhone').value=phone;
+    alert("✅ Password RESET for "+count+" account(s)! Now tap LOGIN");
   }catch(e){ showMsg('resetMsg','Reset failed: '+e.message); }
 };
 function fixPaymentText(p){let method=p.paymentMethod||p.method||p.type||p.payMethod||'Payment';let name=p.name||p.clientName||p.phone||p.clientPhone||'Guest';let amt=p.amt||p.amount||p.total||0;return name+" - UGX "+amt+" - "+method+" - "+(p.status||'');}
+function calcJabeth(b){if(b.jabethShare!=null) return b.jabethShare;let amt=b.amount||b.total||0;let n=b.nurseShare!=null?b.nurseShare:Math.round(amt*0.80);let s=b.superShare!=null?b.superShare:Math.round(amt*0.16);let j=b.joyShare!=null?b.joyShare:Math.round(amt*0.02);return amt-n-s-j;}
 function finishLogin(){
   document.getElementById('authPage').style.display='none';document.getElementById('whoPopup').style.display='none';document.getElementById('navAdmin').classList.add('hidden');document.getElementById('navApprovals').classList.add('hidden');
   setTxt('topUser',currentUser.name);setTxt('homeName',currentUser.name);setTxt('walletUser',currentUser.name);setTxt('topBal','Balance: UGX '+(currentUser.balance||0).toLocaleString());
@@ -177,7 +186,7 @@ async function saveBooking(){
 }
 function renderMyBookings(){
   if(!currentUser) return;let list=allBookings.filter(b=>b.clientPhone===currentUser.phone||b.clientUid===currentUser._id);
-  setHtml('bookingsList',list.map(b=>`<div class="item"><b>${b.service}</b> - UGX ${b.amount||b.total||0} - <span class="badgeP">${b.status}</span><br>Nurse: ${b.nursePhone||'Any'} • ${b.location||''}<br>Split: Nurse ${b.nurseShare!=null?b.nurseShare:Math.round((b.amount||0)*0.8)} | SUPER ${b.superShare!=null?b.superShare:Math.round((b.amount||0)*0.16)} | JOY ${b.joyShare!=null?b.joyShare:Math.round((b.amount||0)*0.02)} | JABETH ${b.jabethShare!=null?b.jabethShare:''}</div>`).join('')||'<p class="small">No bookings yet.</p>');
+  setHtml('bookingsList',list.map(b=>`<div class="item"><b>${b.service}</b> - UGX ${b.amount||b.total||0} - <span class="badgeP">${b.status}</span><br>Nurse: ${b.nursePhone||'Any'} • ${b.location||''}<br>Split: Nurse ${b.nurseShare!=null?b.nurseShare:Math.round((b.amount||0)*0.8)} | SUPER ${b.superShare!=null?b.superShare:Math.round((b.amount||0)*0.16)} | JOY ${b.joyShare!=null?b.joyShare:Math.round((b.amount||0)*0.02)} | JABETH ${calcJabeth(b)}</div>`).join('')||'<p class="small">No bookings yet.</p>');
   setHtml('trackList',list.map(b=>`<div class="item">${b.service} - ${b.status} - ${b.location||''}</div>`).join('')||'');
 }
 async function payWithStripe(){
@@ -212,7 +221,7 @@ function renderAdminSplit(){
   let nurseTot=allBookings.reduce((a,b)=>a+(b.nurseShare||Math.round((b.amount||b.total||0)*0.8)),0);
   let superTot=allBookings.reduce((a,b)=>a+(b.superShare||Math.round((b.amount||b.total||0)*0.16)),0);
   let joyTot=allBookings.reduce((a,b)=>a+(b.joyShare||Math.round((b.amount||b.total||0)*0.02)),0);
-  let jabethTot=allBookings.reduce((a,b)=>a+(b.jabethShare||0),0);
+  let jabethTot=allBookings.reduce((a,b)=>a+calcJabeth(b),0);
   if(currentAdmin==='SUPER'){
     setHtml('adminSplitBox',`<h3>💰 Automatic Split - 20% Deduction - SUPER ONLY</h3><p>Total Bookings: <b>UGX ${total.toLocaleString()}</b></p><p>Nurses (80%): <b>UGX ${nurseTot.toLocaleString()}</b></p><p>SUPER (16%): <b>UGX ${superTot.toLocaleString()}</b></p><p>JOY (2%): <b>UGX ${joyTot.toLocaleString()}</b></p><p>JABETH (2%): <b>UGX ${jabethTot.toLocaleString()}</b></p>`);
     return;
@@ -232,7 +241,7 @@ function renderAdminSplit(){
 }
 function renderAdminMoney(){
   if(!currentAdmin) return;
-  let myShare=currentAdmin==='SUPER'?allBookings.reduce((a,b)=>a+(b.superShare||Math.round((b.amount||b.total||0)*0.16)),0):currentAdmin==='JOY'?allBookings.reduce((a,b)=>a+(b.joyShare||Math.round((b.amount||b.total||0)*0.02)),0):allBookings.reduce((a,b)=>a+(b.jabethShare||0),0);
+  let myShare=currentAdmin==='SUPER'?allBookings.reduce((a,b)=>a+(b.superShare||Math.round((b.amount||b.total||0)*0.16)),0):currentAdmin==='JOY'?allBookings.reduce((a,b)=>a+(b.joyShare||Math.round((b.amount||b.total||0)*0.02)),0):allBookings.reduce((a,b)=>a+calcJabeth(b),0);
   if(currentAdmin!=='SUPER'){
     setHtml('adminMoneyTable',`<div class="item"><b>My Share (${currentAdmin}): UGX ${myShare.toLocaleString()}</b><br><span class="small">Only SUPER sees all money. You see only yours.</span></div>`);
     setTxt('moneyExplain','Your share only.');setHtml('adminMoneySummary',`<p><b>My Share: UGX ${myShare.toLocaleString()}</b></p>`);return;
@@ -247,7 +256,7 @@ function renderApproveBookings(){
   let approved=allBookings.filter(b=>String(b.status||'').toLowerCase().includes('approv'));
   let hPending=pending.map(b=>{
     let name=b.clientName||b.name||b.clientPhone||b.phone||'Client'; let amt=b.amount||b.total||b.amt||0;
-    let nShare=b.nurseShare!=null?b.nurseShare:Math.round(amt*0.80); let sShare=b.superShare!=null?b.superShare:Math.round(amt*0.16); let jShare=b.joyShare!=null?b.joyShare:Math.round(amt*0.02); let jbShare=b.jabethShare!=null?b.jabethShare:(amt-nShare-sShare-jShare);
+    let nShare=b.nurseShare!=null?b.nurseShare:Math.round(amt*0.80); let sShare=b.superShare!=null?b.superShare:Math.round(amt*0.16); let jShare=b.joyShare!=null?b.joyShare:Math.round(amt*0.02); let jbShare=calcJabeth(b);
     return `<div class="item"><b>${name}</b> → ${b.service||'General Nursing'} - UGX ${amt} - ${b.status||'Pending'}<br>Split: Nurse ${nShare} | SUPER ${sShare} | JOY ${jShare} | JABETH ${jbShare}<br><button class="btn" style="background:#16a34a" onclick="approveBooking('${b._id}')">✅ APPROVE</button><button class="btn btn4" style="margin-top:6px" onclick="denyBooking('${b._id}')">❌ DENY</button></div>`;
   }).join('')||'<p class="small">✅ No pending bookings. All done!</p>';
   let hApproved=approved.map(b=>{let name=b.clientName||b.name||b.clientPhone||'Client'; let amt=b.amount||b.total||0; return `<div class="item" style="background:#f0fdf4">✅ <b>${name}</b> - ${b.service||''} - UGX ${amt} - <b>APPROVED</b></div>`;}).join('');
