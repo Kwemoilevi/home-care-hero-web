@@ -42,7 +42,7 @@
 <div id="adminGateModal" class="hidden"><div class="gateBox" style="text-align:center"><h2>🔒 Staff Only</h2><p class="small">Select your name, enter your password.</p><p class="small">Selected: <b id="selectedAdminLabel">None</b></p><button class="btn" onclick="selectAdmin('SUPER')">SUPER</button><button class="btn btn2" style="margin-top:8px" onclick="selectAdmin('JOY')">JOY</button><button class="btn btn3" style="margin-top:8px" onclick="selectAdmin('JABETH')">JABETH</button><div style="position:relative"><input id="adminPassInput" type="password" placeholder="Staff Password"><button onclick="togglePass('adminPassInput')" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent">👁️</button></div><button class="btn" style="background:#16a34a" onclick="confirmAdminPassword()">Enter</button><p id="adminPassMsg" class="msg" style="display:none"></p><button class="btn" style="background:#e2e8f0;color:#111;margin-top:8px" onclick="closeAdminGate()">Cancel</button></div></div>
 <div class="bottom-admin"><button onclick="tapHiddenAdmin()">• • •</button></div>
 <script>
-const ADMIN_EMAIL="homecarehero@gmail.com";
+const ADMIN_EMAIL="kwemoilevi64@gmail.com";
 function sendEmailToAdmin(subject,body){let link="mailto:"+ADMIN_EMAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);window.open(link,"_blank");return link;}
 let currRate=1,currCode='UGX',currCountry='UG';
 function fmt(ugx){let v=Math.round(Number(ugx||0)*currRate);if(currCode==='UGX')return currCode+' '+v.toLocaleString();if(currCode==='USD'||currCode==='GBP')return currCode+' '+v.toFixed(2);return currCode+' '+v.toLocaleString();}
