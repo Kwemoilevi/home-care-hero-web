@@ -178,4 +178,8 @@ function changeLanguage(){let l=document.getElementById('langSelect').value;let 
 function changeAdminPassword(){let p1=document.getElementById('newPassInput').value,p2=document.getElementById('newPass2Input').value;if(p1!==p2)return showMsg('pwdMsg','Passwords do not match');db.collection('settings').doc('admin_passwords').set({[currentAdmin]:p1},{merge:true});showMsg('pwdMsg','Password updated for '+currentAdmin)}
 async function resetAdminPasswords(){await db.collection('settings').doc('admin_passwords').set({SUPER:'2215',JOY:'1111',JABETH:'2222'});alert('Passwords reset: SUPER 2215, JOY 1111, JABETH 2222')}
 document.getElementById('shareLink').value=COMPANY_LINK;document.querySelectorAll('.shareLinkText').forEach(e=>e.textContent=COMPANY_LINK);startListeners();loadPaymentConfig();trackVisitorNow();
-</script></body></html>
+</script></body><script>
+function chooseWho(w){try{window.__who=w;var a=document.getElementById('whoLabelTop');if(a)a.textContent=w;var b=document.getElementById('whoPickedLabel');if(b)b.textContent=w;var c=document.getElementById('emailNote');if(c)c.textContent=(w==='NURSE'?'Nurses: Email is REQUIRED. Use a real email.':'Clients: Phone is enough. Email optional.');var p=document.getElementById('whoPopup');if(p)p.style.display='none';}catch(e){}}
+function showWhoPopup(){try{document.getElementById('whoPopup').style.display='flex';}catch(e){}}
+function pickWho(w){chooseWho(w);}
+</script> </html>
